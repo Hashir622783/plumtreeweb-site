@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /samples/
+Disallow: /_tools/
+Disallow: /_old-
+Disallow: /_previews-
 Sitemap: https://www.plumtreeweb.com/sitemap.xml
