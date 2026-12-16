@@ -535,7 +535,8 @@ footer a { color: #ffffff; }
 .mmp a { color: var(--on-d); text-decoration: none; padding: 12px 14px; border-radius: 12px; }
 .mmp a:hover { background: var(--glass); }
 @media (max-width: 900px) { .tcards { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .mm { display: block; } .nav .btn { margin-left: 8px; padding: 0 16px; } .nav .brand { white-space: nowrap; } }
+@media (max-width: 760px) { .mm { display: block; } .nav .wrap { gap: 6px; } .nav .btn { margin-left: 4px; padding: 0 14px; min-height: 40px; font-size: .88rem; } .nav .brand { white-space: nowrap; font-size: 1rem; gap: 8px; min-width: 0; } .nav .brand img { width: 30px; height: 30px; } .mm summary { padding: 8px 13px; font-size: .88rem; } }
+@media (max-width: 370px) { .nav .brand { font-size: 0; gap: 0; } }
 
 /* ===== Dec 16 motion upgrade (preview) ===== */
 /* 1. Hero glow-up: an old-style site sits over the new one, a scan line rebuilds it */
@@ -650,24 +651,35 @@ footer a { color: #ffffff; }
 }
 
 /* Premium (quote only) card, H Dec 16: green, orange corner badge on fire */
-.pcard.prem { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px 56px; align-items: center; background: linear-gradient(135deg, #33452a, #22301c); color: #eeede8; box-shadow: 0 40px 80px -40px rgba(20, 40, 10, .8); overflow: visible; }
+.pcard.prem { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 56px; align-items: center; background: linear-gradient(135deg, #33452a, #22301c); color: #eeede8; box-shadow: 0 40px 80px -40px rgba(20, 40, 10, .8); overflow: visible; }
 .pcard.prem h3 { color: #d5f04b; }
 .pcard.prem .sub { color: rgba(238, 237, 232, .8); max-width: 42ch; }
 .pcard.prem .pm-q { font-size: clamp(2.4rem, 3.6vw, 3.4rem); white-space: normal; }
-.pcard.prem .fl { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pcard.prem .fl { margin: 26px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; font-size: .95rem; }
+.glimpse { display: block; text-decoration: none; color: inherit; }
+.glimpse .gw { border-radius: 14px; overflow: hidden; background: #eeede8; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .15); transform: rotate(1.5deg); transition: transform .5s var(--ease); }
+.glimpse:hover .gw { transform: rotate(0) scale(1.02); }
+.glimpse .gb { height: 26px; background: #e2e1da; display: flex; align-items: center; gap: 5px; padding: 0 10px; }
+.glimpse .gb i { width: 8px; height: 8px; border-radius: 50%; background: #b9bbb2; }
+.glimpse .gb span { margin-left: 8px; font: 400 .68rem var(--mono); color: #6a6d64; }
+.glimpse .gv { aspect-ratio: 16 / 10; overflow: hidden; position: relative; }
+.glimpse .gv img { width: 100%; height: auto; display: block; animation: gscroll 22s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes gscroll { 0%, 8% { transform: translateY(0); } 18%, 24% { transform: translateY(-16.66%); } 34%, 40% { transform: translateY(-33.33%); } 50%, 56% { transform: translateY(-50%); } 66%, 72% { transform: translateY(-66.66%); } 82%, 92% { transform: translateY(-83.33%); } 100% { transform: translateY(0); } }
+.glimpse .gc { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: .9rem; color: rgba(238, 237, 232, .75); }
+.glimpse .gc b { color: #d5f04b; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .glimpse .gv img { animation: none; } }
 .pcard.prem .fl .i { color: #d5f04b; }
 .pm-btn { margin-top: 26px; background: #d5f04b; color: #1c2410; }
 .pm-btn:hover { background: #e2f77a; }
 .prem-flag { top: -14px !important; right: 28px !important; padding: 8px 18px !important; font-size: .9rem !important; overflow: visible; isolation: isolate; animation: emb 1.6s ease-in-out infinite; }
 @keyframes emb { 50% { box-shadow: 0 0 22px 4px rgba(255, 120, 20, .75); } }
-.fire { position: absolute; left: 0; right: 0; bottom: 45%; height: 52px; z-index: -1; pointer-events: none; }
-.fire i { position: absolute; bottom: 0; width: 24px; height: 34px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: radial-gradient(circle at 60% 60%, #fff3a0 0 18%, #ffb21f 40%, #ff5a1f 75%, transparent 76%); filter: blur(.6px); opacity: 0; animation: flame 1.1s ease-in infinite; }
-.fire i:nth-child(1) { left: 6%; animation-delay: 0s; }
-.fire i:nth-child(2) { left: 26%; animation-delay: .35s; width: 28px; height: 40px; }
-.fire i:nth-child(3) { left: 44%; animation-delay: .15s; width: 32px; height: 46px; }
-.fire i:nth-child(4) { left: 66%; animation-delay: .55s; }
-.fire i:nth-child(5) { left: 82%; animation-delay: .8s; width: 14px; height: 20px; }
-@keyframes flame { 0% { opacity: 0; transform: translateY(16px) rotate(-45deg) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) rotate(-45deg) scale(1.15); } }
+.fire { position: absolute; left: 50%; bottom: 62%; width: 46px; height: 46px; margin-left: -23px; z-index: -1; pointer-events: none; filter: drop-shadow(0 0 10px rgba(255, 130, 20, .7)); }
+.fire i { position: absolute; left: 50%; bottom: 0; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform-origin: 50% 100%; animation: flick 1.8s ease-in-out infinite alternate; }
+.fire i:nth-child(1) { width: 40px; height: 46px; margin-left: -20px; background: radial-gradient(ellipse at 50% 85%, #ff7a1a 30%, #e8430f 70%); }
+.fire i:nth-child(2) { width: 28px; height: 36px; margin-left: -14px; background: radial-gradient(ellipse at 50% 85%, #ffc23a 30%, #ff8a1f 75%); animation-duration: 1.4s; animation-delay: -.4s; }
+.fire i:nth-child(3) { width: 16px; height: 22px; margin-left: -8px; background: radial-gradient(ellipse at 50% 80%, #fff6c8 25%, #ffd65a 80%); animation-duration: 1.1s; animation-delay: -.7s; }
+.fire i:nth-child(n+4) { display: none; }
+@keyframes flick { 0% { transform: scale(1, 1) skewX(0deg); } 35% { transform: scale(.94, 1.06) skewX(2deg); } 70% { transform: scale(1.03, .96) skewX(-2deg); } 100% { transform: scale(.97, 1.04) skewX(1deg); } }
 @media (max-width: 1100px) { .pcard.prem { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .pcard.prem .fl { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .fire { display: none; } .prem-flag { animation: none; } }
@@ -730,10 +742,10 @@ footer a { color: #ffffff; }
       </ul>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
-      <div class="win w1" id="glow"><div class="bar"><b></b><b></b><b></b><span><i class="ns" style="font-style:normal">Not secure</i><em id="gurl">riversideplumbing.example</em></span><span class="glow-tag" id="glowTag">Before</span></div><div class="fit"><iframe src="samples/plumbing/index.html" title="Sample plumbing website, desktop view" tabindex="-1"></iframe>
+      <div class="win w1" id="glow"><div class="bar"><b></b><b></b><b></b><span><i class="ns" style="font-style:normal">Not secure</i><em id="gurl">riversideplumbing.example</em></span><span class="glow-tag" id="glowTag">Before</span></div><div class="fit"><iframe data-src="samples/plumbing/index.html" title="Sample plumbing website, desktop view" tabindex="-1"></iframe>
         <div class="old"><div class="oh"><b>Riverside Plumbing Co.</b><small>~*~ Welcome to our Website!!! ~*~</small></div><div class="on"><a>Home</a>|<a>About Us</a>|<a>Services</a>|<a>Links</a>|<a>Contact Us</a></div><div class="ob"><div class="oi">[ image ]</div><div><h4>Serving You Since 1998</h4><p>We are a family owned business. We do all kinds of plumbing jobs big or small. Please see our Contact Us page for our phone number.</p><p class="ou">Site under construction!</p><p>You are visitor # <span class="ctr">004127</span></p></div></div><div class="of">Best viewed in Internet Explorer 6 at 800x600 &middot; &copy; 2009</div></div>
         <span class="scanline"></span></div></div>
-      <div class="phn"><div class="pfit"><iframe src="samples/plumbing/index.html" title="Sample plumbing website, phone view" tabindex="-1" loading="lazy"></iframe></div></div>
+      <div class="phn"><div class="pfit"><iframe data-src="samples/plumbing/index.html" title="Sample plumbing website, phone view" tabindex="-1"></iframe></div></div>
       <div class="chip c2"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span>One tap to call<small>Customers reach you fast</small></span></div>
       <div class="chip c3"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><span>Built around what you sell<small>Your offer comes first</small></span></div>
       <p class="scap">A sample site we designed, for a made-up plumber. Hover it to see the old version.</p>
@@ -927,14 +939,18 @@ footer a { color: #ffffff; }
         <a class="btn btn-line" href="#contact">Get a free demo</a>
       </div>
       <div class="pcard prem rv">
-        <span class="flag prem-flag"><span class="fire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Premium</span>
+        <span class="flag prem-flag"><span class="fire" aria-hidden="true"><i></i><i></i><i></i></span>Premium</span>
         <div class="pm-l">
           <h3>Premium</h3>
           <div class="price pm-q">Custom quote</div>
           <p class="sub">A one-of-a-kind site with motion: scroll effects, hover reveals and animated sections that make people stop and look.</p>
+          <ul class="fl"><li><svg class="i"><use href="#i-check"/></svg>Everything in Authority</li><li><svg class="i"><use href="#i-check"/></svg>Fully custom design, no templates</li><li><svg class="i"><use href="#i-check"/></svg>Scroll and hover animations, still fast on phones</li><li><svg class="i"><use href="#i-check"/></svg>Photo plan for your jobs, so the site shows your real work</li><li><svg class="i"><use href="#i-check"/></svg>Priority build with a set launch date</li><li><svg class="i"><use href="#i-check"/></svg>Unlimited rounds of changes before launch</li></ul>
           <a class="btn pm-btn" href="#contact">Get a quote <svg class="i go"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="fl"><li><svg class="i"><use href="#i-check"/></svg>Everything in Authority</li><li><svg class="i"><use href="#i-check"/></svg>Fully custom design, no templates</li><li><svg class="i"><use href="#i-check"/></svg>Scroll and hover animations, still fast on phones</li><li><svg class="i"><use href="#i-check"/></svg>Photo plan for your jobs, so the site shows your real work</li><li><svg class="i"><use href="#i-check"/></svg>Priority build with a set launch date</li><li><svg class="i"><use href="#i-check"/></svg>Unlimited rounds of changes before launch</li></ul>
+        <a class="glimpse" href="samples/fernway/index.html" target="_blank" rel="noopener">
+          <div class="gw"><div class="gb"><i></i><i></i><i></i><span>fernwayplumbing.example</span></div><div class="gv"><img src="samples/fernway/glimpse.webp" alt="Scrolling preview of a Premium sample site for a made-up plumber" width="640" height="2400" loading="lazy"></div></div>
+          <div class="gc"><span>A Premium sample, for a made-up plumber</span><b>Open it &rarr;</b></div>
+        </a>
       </div>
     </div>
     <div class="sec-head rv care-head"><h3>Care plans, after launch</h3><p class="sub">Hosting is included for 30 days after launch. After that, pick a plan. Cancel any time.</p></div>
@@ -1092,9 +1108,16 @@ footer a { color: #ffffff; }
   let scanT = 0;
   const runScan = () => {
     clearTimeout(scanT); glow.classList.remove("scan", "peek"); setBuilt(false); void glow.offsetWidth;
-    scanT = setTimeout(() => { glow.classList.add("scan"); glow.classList.add("built"); gtag.textContent = "Rebuilding..."; scanT = setTimeout(() => setBuilt(true), 1700); }, 1100);
+    scanT = setTimeout(() => { fitAll(); fitPh(); glow.classList.add("scan"); glow.classList.add("built"); gtag.textContent = "Rebuilding..."; scanT = setTimeout(() => setBuilt(true), 1700); }, 1100);
   };
-  if (reduce) setBuilt(true); else runScan();
+  // The real sample loads after the page is ready; the old site shows meanwhile, then gets rebuilt
+  const heroFrames = $$("#stage iframe[data-src]");
+  let shown = false; const t0g = performance.now();
+  const startGlow = () => { if (shown) return; shown = true; if (reduce) setBuilt(true); else setTimeout(runScan, Math.max(0, 900 - (performance.now() - t0g))); };
+  heroFrames[0].addEventListener("load", startGlow, { once: true });
+  setTimeout(startGlow, 6000);
+  const loadFrames = () => heroFrames.forEach(f => { f.src = f.dataset.src; });
+  if (document.readyState === "complete") setTimeout(loadFrames, 150); else addEventListener("load", () => setTimeout(loadFrames, 150), { once: true });
   if (!reduce && matchMedia("(hover:hover)").matches) {
     let pr = 0, tgt = 0, praf = 0;
     const anim = () => { pr += (tgt - pr) * .18; glow.style.setProperty("--pr", pr.toFixed(1) + "px"); if (Math.abs(tgt - pr) > .5) praf = requestAnimationFrame(anim); else { praf = 0; if (!tgt) glow.classList.remove("peek"); } };

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernway Plumbing · concept demo</title>
+<meta name="claude:search" content="A concept website for a fictional plumbing company in an editorial, motion-led style. The hero is a pencil sketch that turns into a colour photo under the cursor, followed by scroll-filled text, a job carousel, a sticky step-by-step process on dark green and expanding service strips. Paper white, forest green and lime accents with wide bold type.">
+<meta name="description" content="Concept demo: an editorial, motion-led website style for a plumbing company. Fictional business.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/heater-sketch.webp" as="image">
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2')}
+:root{
+  --paper:#eeede8;--paper-2:#e4e3dc;--ink:#151713;--ink-2:#565a52;--mute:#b9bbb2;
+  --forest:#33452a;--forest-2:#283822;--lime:#d5f04b;--lime-ink:#1c2410;
+  --r:22px;--ease:cubic-bezier(.2,.7,.1,1);
+  --wide:'Archivo',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--wide);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-stretch:115%}
+h1,h2,h3{font-stretch:112%;font-weight:700;letter-spacing:-.025em;line-height:1.02}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:14px;transition:transform .3s var(--ease),background .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill-lime{background:var(--lime);color:var(--lime-ink)}
+.pill-ink{background:var(--ink);color:var(--paper)}
+.pill-line{border:1.5px solid currentColor}
+.pill .arr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.1);font-size:12px}
+
+/* concept bar */
+.concept{background:var(--ink);color:#cfd1c8;font-size:12px;text-align:center;padding:7px 12px}
+.show-s{display:none}
+.concept b{color:var(--lime);font-weight:600}
+
+/* nav */
+.nav{position:fixed;top:34px;left:0;right:0;z-index:50;transition:top .35s var(--ease)}
+.nav.stuck{top:12px}
+.nav-in{background:rgba(238,237,232,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1240px,94vw);margin:0 auto;padding:10px 10px 10px 18px;border-radius:99px;transition:background .35s,backdrop-filter .35s,box-shadow .35s}
+.nav.stuck .nav-in{background:rgba(238,237,232,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(0,0,0,.08)}
+.nav.dark .nav-in{background:rgba(40,56,34,.75);color:var(--paper)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:15px;letter-spacing:.02em}
+.logo svg{width:28px;height:28px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:500}
+.nav ul a{opacity:.75;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .tel{font-weight:600;font-size:14px;margin-right:14px}
+.nav-r{display:flex;align-items:center}
+
+/* hero */
+.hero{position:relative;height:min(100svh,920px);min-height:620px;overflow:hidden;background:var(--paper)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .fade{position:absolute;inset:0;background:linear-gradient(to top,var(--paper) 2%,rgba(238,237,232,.85) 26%,rgba(238,237,232,0) 55%),linear-gradient(to right,rgba(238,237,232,.6),rgba(238,237,232,0) 50%);pointer-events:none}
+.hero-copy{position:absolute;left:0;right:0;bottom:7vh}
+.hero h1{font-size:clamp(40px,6.4vw,92px);max-width:13ch}
+.hero h1 em{font-style:normal;background:var(--lime);padding:0 .12em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{max-width:44ch;margin:22px 0 28px;color:var(--ink-2);font-size:17px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hint{position:absolute;right:4vw;bottom:7vh;font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(213,240,75,.35);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(213,240,75,0)}}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.ready .split .w>span{transform:none}
+
+/* reveal on scroll */
+[data-rise]{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rise].in{opacity:1;transform:none}
+
+/* statement */
+.statement{padding:22vh 0 18vh;position:relative}
+.statement .eyebrow{text-align:center;color:var(--ink-2);margin-bottom:28px}
+.statement p{font-size:clamp(28px,4.1vw,58px);font-weight:700;font-stretch:112%;letter-spacing:-.025em;line-height:1.12;text-align:center;max-width:22ch;margin:0 auto;position:relative}
+.statement .word{color:var(--mute);transition:color .4s}
+.statement .word.on{color:var(--ink)}
+.sticker{position:absolute;background:var(--lime);color:var(--lime-ink);font-size:clamp(11px,1vw,14px);font-weight:700;letter-spacing:0;padding:8px 14px;border-radius:10px;white-space:nowrap;transform:rotate(-7deg) scale(.4);opacity:0;transition:transform .7s cubic-bezier(.3,1.6,.4,1),opacity .4s;box-shadow:0 8px 20px rgba(80,100,20,.25)}
+.sticker.on{opacity:1;transform:rotate(-7deg) scale(1)}
+.sticker.s2{transform:rotate(6deg) scale(.4)}.sticker.s2.on{transform:rotate(6deg) scale(1)}
+
+/* work carousel */
+.work{padding:6vh 0 14vh;overflow:hidden}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+.work h2{font-size:clamp(38px,5vw,72px)}
+.work-head p{color:var(--ink-2);max-width:36ch;margin-top:14px;font-size:15px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .25s,color .25s}
+.arrows button:last-child,.arrows button:hover{background:var(--ink);color:var(--paper)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(4vw,calc((100vw - 1240px)/2)) 30px;scrollbar-width:none;perspective:1400px}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(250px,27vw,380px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;position:relative;scroll-snap-align:center;transform-origin:center;will-change:transform;background:var(--paper-2)}
+.card img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.06)}
+.card .badge{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);font-weight:700;transition:transform .4s var(--ease)}
+.card:hover .badge{transform:rotate(45deg)}
+.card .tag{position:absolute;bottom:14px;left:14px;background:rgba(238,237,232,.9);backdrop-filter:blur(6px);font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px}
+.caption{text-align:center;margin-top:12px;min-height:76px}
+.caption small{display:block;color:var(--ink-2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.caption strong{display:block;font-size:24px;font-stretch:112%;margin-top:6px;letter-spacing:-.02em}
+.caption span{color:var(--ink-2);font-size:14px}
+.caption.swap{animation:cap .5s var(--ease)}
+@keyframes cap{from{opacity:0;transform:translateY(10px)}}
+
+/* process (sticky) */
+.process{background:var(--forest);color:var(--paper);height:400vh;position:relative}
+.process .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.process .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center;width:min(1240px,92vw);margin:0 auto}
+.deck{position:relative;aspect-ratio:5/4}
+.deck .c{position:absolute;inset:8% 10% 8% 6%;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);transition:transform 1s var(--ease),opacity .8s var(--ease);background:var(--paper)}
+.deck .c img{width:100%;height:100%;object-fit:cover}
+.deck .c[data-s="past"]{transform:translateX(-70%) rotate(-14deg) scale(.85);opacity:0}
+.deck .c[data-s="now"]{transform:rotate(-3deg);opacity:1;z-index:3}
+.deck .c[data-s="next"]{transform:translate(14%,-4%) rotate(7deg) scale(.92);opacity:.85;z-index:2}
+.deck .c[data-s="later"]{transform:translate(22%,-6%) rotate(11deg) scale(.86);opacity:0;z-index:1}
+.deck .line{position:absolute;left:-4%;top:12%;width:30%;height:2px;background:var(--lime);transform:rotate(-14deg);z-index:4}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.steps button{height:32px;padding:0 14px;border-radius:99px;border:1px solid rgba(238,237,232,.3);font-size:12px;font-weight:600;color:rgba(238,237,232,.75);transition:all .35s}
+.steps button.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.ptext{position:relative;min-height:230px}
+.ptext article{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s var(--ease);pointer-events:none}
+.ptext article.on{opacity:1;transform:none;pointer-events:auto}
+.ptext h3{font-size:clamp(44px,5.4vw,78px)}
+.ptext p{margin-top:18px;max-width:38ch;color:rgba(238,237,232,.78);font-size:16px}
+.pbar{display:flex;align-items:center;gap:14px;font-size:12px;color:rgba(238,237,232,.6);margin-top:20px}
+.pbar .t{flex:0 0 160px;height:2px;background:rgba(238,237,232,.2);position:relative}
+.pbar .t i{position:absolute;inset:0 auto 0 0;background:var(--lime);width:0}
+
+/* services strips */
+.services{padding:16vh 0}
+.svc-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:44px}
+.svc-head h2{font-size:clamp(38px,5vw,72px)}
+.svc-head p{max-width:40ch;color:var(--ink-2);font-size:15px}
+.strips{display:flex;gap:12px;height:560px}
+.strip{flex:1;border-radius:var(--r);overflow:hidden;position:relative;transition:flex 1s var(--ease);cursor:pointer;background:var(--ink);min-width:0}
+.strip.on{flex:6;cursor:default}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.8);transition:filter 1s var(--ease),transform 1.4s var(--ease)}
+.strip.on img{filter:none;transform:scale(1.02)}
+.strip .v{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;transition:opacity .4s}
+.strip .v b{color:var(--lime);margin-bottom:10px;font-weight:700}
+.strip.on .v{opacity:0}
+.strip .body{position:absolute;left:0;right:0;bottom:0;padding:30px;color:#fff;background:linear-gradient(to top,rgba(10,14,8,.85),transparent);opacity:0;transform:translateY(20px);transition:opacity .5s .25s,transform .6s .25s var(--ease)}
+.strip.on .body{opacity:1;transform:none}
+.strip .body h3{font-size:clamp(28px,3vw,42px)}
+.strip .body p{max-width:42ch;color:rgba(255,255,255,.82);margin:10px 0 18px;font-size:15px}
+
+/* cta */
+.cta{position:relative;color:var(--paper);overflow:hidden}
+.cta .bg{position:absolute;inset:0}
+.cta .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.6)}
+.cta .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(28,40,22,.94) 30%,rgba(40,56,34,.55))}
+.cta-in{position:relative;display:grid;grid-template-columns:1fr 420px;gap:6vw;align-items:center;padding:16vh 0}
+.cta h2{font-size:clamp(40px,5vw,72px);max-width:12ch}
+.cta p{color:rgba(238,237,232,.78);max-width:40ch;margin:20px 0 30px}
+.cta .meta{display:flex;gap:40px;font-size:13px;color:rgba(238,237,232,.6)}
+.cta .meta b{display:block;color:var(--paper);font-size:16px;margin-top:4px}
+.form{background:var(--paper);color:var(--ink);border-radius:26px;padding:28px;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.form h3{font-size:24px;margin-bottom:18px}
+.form label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
+.form input,.form select,.form textarea{width:100%;height:46px;border-radius:12px;border:1px solid #d3d3cb;background:#f7f7f3;padding:0 14px;font:inherit;font-size:15px;color:var(--ink)}
+.form textarea{height:80px;padding:12px 14px;resize:none}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--lime);border-color:transparent}
+.form .pill{width:100%;justify-content:center;margin-top:18px;height:50px}
+.form .ok{display:none;margin-top:12px;font-size:13px;color:var(--forest);font-weight:600}
+
+/* footer */
+footer{background:var(--forest-2);color:rgba(238,237,232,.7);padding:70px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;font-size:14px}
+.fgrid h4{color:var(--paper);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.fgrid li{list-style:none;margin:6px 0}
+footer .logo{color:var(--paper);margin-bottom:14px}
+.giant{font-size:23vw;font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:.8;color:rgba(238,237,232,.06);text-align:center;margin-top:50px;transform:translateY(12%);white-space:nowrap;user-select:none}
+.small{font-size:12px;opacity:.6;margin-top:30px}
+
+/* mobile call bar */
+.callbar{display:none}
+
+@media (max-width:900px){
+  .nav ul,.nav .tel{display:none}
+  .hide-s{display:none}.show-s{display:inline}
+  .nav{top:30px}
+  .hero{min-height:640px}
+  .hint{display:none}
+  .work-head,.svc-head{flex-direction:column;align-items:flex-start}
+  .card{flex-basis:72vw}
+  .process{height:auto}
+  .process .stick{position:relative;height:auto;padding:12vh 0}
+  .process .grid{grid-template-columns:1fr;gap:20px}
+  .strips{flex-direction:column;height:auto}
+  .strip{flex:none;height:76px}
+  .strip.on{height:440px}
+  .strip .v{writing-mode:horizontal-tb;transform:translateY(-50%);left:22px;top:50%;bottom:auto}
+  .strip .v b{margin:0 10px 0 0}
+  .cta-in{grid-template-columns:1fr}
+  .form{transform:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .callbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;gap:8px;padding:8px;border-radius:99px;background:rgba(21,23,19,.92);backdrop-filter:blur(10px)}
+  .callbar a{flex:1;justify-content:center;height:46px}
+  body{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01s!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="concept">Concept demo by <b>Plumtree Web</b>. <span class="hide-s">Fernway Plumbing is a made-up business. Photos are AI-generated.</span><span class="show-s">Fictional business, AI photos.</span></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Fernway Plumbing home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 24V14a5 5 0 0 1 5-5h9" stroke="#d5f04b" stroke-width="3.4" stroke-linecap="round"/><circle cx="23" cy="9" r="2.6" fill="#d5f04b"/></svg>
+      FERNWAY
+    </a>
+    <ul>
+      <li><a href="#crew">The crew</a></li>
+      <li><a href="#work">Jobs</a></li>
+      <li><a href="#process">How it goes</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="tel" href="tel:+17205550142">(720) 555-0142</a>
+      <a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: pencil sketch, the cursor "paints" the real photo through it -->
+<section class="hero" id="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="fade"></div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <h1 class="split" data-split>You find the leak. We fix <em>the rest.</em></h1>
+      <p data-rise>Leaks, drains, water heaters and full repipes. One small crew, upfront prices, and we leave the floor cleaner than we found it.</p>
+      <div class="ctas" data-rise>
+        <a class="pill pill-ink" href="#book">Book a visit <span class="arr" style="background:rgba(255,255,255,.15)">→</span></a>
+        <a class="pill pill-line" href="#work">See recent jobs</a>
+      </div>
+    </div>
+  </div>
+  <div class="hint"><i></i> Move your cursor over the drawing</div>
+</section>
+
+<!-- STATEMENT: words fill in as you scroll -->
+<section class="statement" id="crew">
+  <div class="wrap">
+    <div class="eyebrow">The crew</div>
+    <p id="statement">We think a plumber should explain the problem before fixing it. That's why we show you what we found, give you one price up front, and stay until the water runs clear.
+      <span class="sticker" style="left:-2%;top:46%" data-at=".35">Licensed &amp; insured</span>
+      <span class="sticker s2" style="right:-4%;bottom:-6%" data-at=".8">Same-day slots</span>
+    </p>
+  </div>
+</section>
+
+<!-- WORK CAROUSEL -->
+<section class="work" id="work">
+  <div class="wrap work-head">
+    <div>
+      <h2 data-rise>Recent jobs</h2>
+      <p data-rise>Real problems from the last few months, and what it took to sort them out.</p>
+    </div>
+    <div class="arrows" data-rise>
+      <button aria-label="Previous job" data-dir="-1">←</button>
+      <button aria-label="Next job" data-dir="1">→</button>
+    </div>
+  </div>
+  <div class="track" id="track">
+    <article class="card" data-k="Basement · 2 days" data-t="Whole-house copper repipe" data-d="Forty-year-old galvanized out, new copper in, walls patched."><img src="img/copper.webp" alt="Copper fittings laid out on a basement floor" loading="lazy"><span class="badge">↗</span><span class="tag">Repipe</span></article>
+    <article class="card" data-k="Utility room · 4 hrs" data-t="50-gallon water heater swap" data-d="Old tank was rusting at the seam. New unit, new expansion tank, haul-away."><img src="img/heater.webp" alt="Water heater in a basement" loading="lazy"><span class="badge">↗</span><span class="tag">Water heater</span></article>
+    <article class="card" data-k="Kitchen · 90 min" data-t="Under-sink drain rebuild" data-d="Cracked P-trap and a slow leak into the cabinet floor. Rebuilt in PVC."><img src="img/sink.webp" alt="Pipes under a kitchen sink" loading="lazy"><span class="badge">↗</span><span class="tag">Drain</span></article>
+    <article class="card" data-k="Basement · 1 day" data-t="Main line leak trace" data-d="Damp wall, no visible drip. Found a pinhole behind the drywall."><img src="img/dave-b.webp" alt="Plumber working on a copper line" loading="lazy"><span class="badge">↗</span><span class="tag">Leak</span></article>
+    <article class="card" data-k="Basement · 3 hrs" data-t="Shut-off valve replacement" data-d="Seized main valve swapped for a quarter-turn ball valve."><img src="img/dave-a.webp" alt="Plumber kneeling next to new pipework" loading="lazy"><span class="badge">↗</span><span class="tag">Valves</span></article>
+    <article class="card" data-k="Planning · before work" data-t="Every job starts on paper" data-d="We sketch the run before we cut, so there are no surprises on the bill."><img src="img/heater-sketch.webp" alt="Pencil-style drawing of a water heater install" loading="lazy"><span class="badge">↗</span><span class="tag">Plan</span></article>
+  </div>
+  <div class="caption" id="caption" aria-live="polite"></div>
+</section>
+
+<!-- PROCESS: sticky, scroll moves through 4 steps -->
+<section class="process" id="process">
+  <div class="stick">
+    <div class="grid">
+      <div class="deck" id="deck">
+        <span class="line"></span>
+        <div class="c"><img src="img/sink-sketch.webp" alt="" loading="lazy"></div>
+        <div class="c"><img src="img/heater-sketch.webp" alt="" loading="lazy"></div>
+        <div class="c"><img src="img/copper.webp" alt="" loading="lazy"></div>
+        <div class="c"><img src="img/heater.webp" alt="" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="eyebrow" style="color:var(--lime)">How a job goes</div>
+        <div class="steps" id="steps">
+          <button class="on">Call</button><button>Look</button><button>Price</button><button>Fix</button>
+        </div>
+        <div class="ptext" id="ptext">
+          <article class="on"><h3>Call</h3><p>Tell us what's dripping, backing up or running cold. A real person picks up, and we book you a time slot, not an all-day window.</p></article>
+          <article><h3>Look</h3><p>We find the cause, not just the puddle. You see photos of what we found before anyone picks up a wrench.</p></article>
+          <article><h3>Price</h3><p>One price, written down, before we start. If we find something else, we stop and ask. No surprise lines on the invoice.</p></article>
+          <article><h3>Fix</h3><p>We do the work, test it twice, clean up, and take the old parts away. Every repair comes with a one-year guarantee.</p></article>
+        </div>
+        <div class="pbar"><span class="t"><i id="pfill"></i></span><span id="pnum">01 / 04</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES: expanding strips -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2 data-rise>What we fix</h2>
+      <p data-rise>Pick a service to see what it covers. Not sure what's wrong? Book a visit and we'll tell you on the spot.</p>
+    </div>
+    <div class="strips" id="strips">
+      <div class="strip on" tabindex="0"><img src="img/dave-b.webp" alt="" loading="lazy"><span class="v"><b>01</b>Leaks</span>
+        <div class="body"><h3>Leaks</h3><p>Dripping taps, damp walls, ceiling stains, pinholes in old copper. We trace it and fix it at the source.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0"><img src="img/sink.webp" alt="" loading="lazy"><span class="v"><b>02</b>Drains</span>
+        <div class="body"><h3>Drains</h3><p>Slow sinks, backed-up showers, gurgling toilets. Cleared, camera-checked, and fixed so it stays clear.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0"><img src="img/heater.webp" alt="" loading="lazy"><span class="v"><b>03</b>Water heaters</span>
+        <div class="body"><h3>Water heaters</h3><p>Repairs, tank swaps and tankless upgrades. Most installs done the same day.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0"><img src="img/copper.webp" alt="" loading="lazy"><span class="v"><b>04</b>Repipes</span>
+        <div class="body"><h3>Repipes</h3><p>Old galvanized or polybutylene out, copper or PEX in. Planned room by room, with the drywall patched after.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0"><img src="img/dave-a.webp" alt="" loading="lazy"><span class="v"><b>05</b>Emergencies</span>
+        <div class="body"><h3>Emergencies</h3><p>Burst pipe or water on the floor? Shut the main valve, then call. We answer day and night.</p><a class="pill pill-lime" href="tel:+17205550142">Call (720) 555-0142 <span class="arr">→</span></a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + form -->
+<section class="cta" id="book">
+  <div class="bg"><img src="img/dave-b.webp" alt="" loading="lazy"></div>
+  <div class="wrap cta-in">
+    <div>
+      <div class="eyebrow" style="color:var(--lime)">Start with a visit</div>
+      <h2 data-rise style="margin-top:14px">Water where it shouldn't be? Let us take a look.</h2>
+      <p data-rise>Tell us what's going on and when suits you. We'll call back within the hour with a time slot and a rough price range.</p>
+      <div class="meta" data-rise>
+        <div>Call or text<b>(720) 555-0142</b></div>
+        <div>Hours<b>7am to 7pm, emergencies 24/7</b></div>
+      </div>
+    </div>
+    <form class="form" id="form" data-rise>
+      <h3>Book a visit</h3>
+      <label for="n">Your name</label><input id="n" autocomplete="name" required>
+      <label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" required>
+      <label for="a">Address or ZIP</label><input id="a" autocomplete="postal-code">
+      <label for="w">What's wrong?</label>
+      <select id="w"><option>Leak</option><option>Drain</option><option>Water heater</option><option>Repipe quote</option><option>Something else</option></select>
+      <button class="pill pill-ink" type="submit">Request a visit <span class="arr" style="background:rgba(255,255,255,.15)">→</span></button>
+      <div class="ok" id="ok">Demo only: on a real site this would land in the owner's inbox.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#eeede8"/><path d="M9 24V14a5 5 0 0 1 5-5h9" stroke="#33452a" stroke-width="3.4" stroke-linecap="round"/><circle cx="23" cy="9" r="2.6" fill="#33452a"/></svg>FERNWAY</a>
+      <p style="max-width:32ch">A small plumbing crew that explains first, prices up front and cleans up after.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="#crew">The crew</a></li><li><a href="#work">Jobs</a></li><li><a href="#process">How it goes</a></li><li><a href="#services">Services</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>(720) 555-0142</li><li>hello@example.com</li><li>Mon to Sat, 7am to 7pm</li></ul></div>
+    <div><h4>Follow</h4><ul><li>Instagram</li><li>Facebook</li><li>Google reviews</li></ul></div>
+  </div>
+  <div class="wrap small">Concept demo by Plumtree Web. Fictional business, AI-generated photos, 555 phone number.</div>
+  <div class="giant" aria-hidden="true">FERNWAY</div>
+</footer>
+
+<div class="callbar">
+  <a class="pill pill-lime" href="tel:+17205550142">Call now</a>
+  <a class="pill" style="color:var(--paper);border:1.5px solid rgba(238,237,232,.4)" href="#book">Book a visit</a>
+</div>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* split headline into masked words */
+$$('[data-split]').forEach(el => {
+  const walk = (node) => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.append(t); return; }
+        const w = document.createElement('span'); w.className = 'w';
+        const i = document.createElement('span'); i.textContent = t; w.append(i); frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else walk(n);
+  });
+  walk(el);
+  $$('.w>span', el).forEach((s, i) => s.style.transitionDelay = (0.15 + i * 0.07) + 's');
+});
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('ready'), 80));
+
+/* rise-in */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('[data-rise]').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.08 + 's'; io.observe(el); });
+setTimeout(() => $$('.hero [data-rise]').forEach(e => e.classList.add('in')), 700);
+
+/* nav */
+const nav = $('#nav'), proc = $('#process');
+const navUpdate = () => {
+  nav.classList.toggle('stuck', scrollY > 40);
+  const r = proc.getBoundingClientRect();
+  nav.classList.toggle('dark', r.top < 60 && r.bottom > 60);
+};
+
+/* HERO: sketch canvas with a painted colour reveal following the pointer */
+const cv = $('#heroCanvas'), ctx = cv.getContext('2d');
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const sketch = new Image(), photo = new Image();
+sketch.src = 'img/heater-sketch.webp'; photo.src = 'img/heater.webp';
+let W = 0, H = 0, dpr = 1, ptr = null, lastMove = 0, heroVisible = true, t0 = performance.now();
+const blobs = [];
+const size = () => {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = mask.width = W * dpr; cv.height = mask.height = H * dpr;
+};
+const cover = (img) => {
+  const s = Math.max(W / img.width, H / img.height) * 1.02;
+  const w = img.width * s, h = img.height * s;
+  // bias the crop to the right so the copy sits over empty wall
+  return [(W - w) * (W > 900 ? 0.8 : 0.5), (H - h) * 0.35, w, h];
+};
+const stamp = (x, y, r, a) => {
+  const g = mctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .75})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  mctx.fillStyle = g; mctx.beginPath(); mctx.arc(x, y, r, 0, 7); mctx.fill();
+};
+// a few "patches" bloom on load, like ink soaking into paper
+const seeds = [[.55, .3, .0], [.72, .5, .5], [.86, .26, 1.0], [.64, .66, 1.5]];
+const frame = (now) => {
+  requestAnimationFrame(frame);
+  if (!heroVisible || !sketch.complete || !photo.complete || !W) return;
+  mctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // fade old paint
+  mctx.globalCompositeOperation = 'destination-out';
+  mctx.fillStyle = 'rgba(0,0,0,0.012)'; mctx.fillRect(0, 0, W, H);
+  mctx.globalCompositeOperation = 'source-over';
+  const t = (now - t0) / 1000;
+  seeds.forEach(([x, y, d]) => { if (t > d + .6 && t < d + 1.6) stamp(x * W, y * H, 40 + (t - d - .6) * 120, .22); });
+  // wobble blobs along the pointer trail
+  blobs.forEach(b => { b.life -= 1; stamp(b.x + Math.sin(now / 300 + b.s) * 6, b.y + Math.cos(now / 340 + b.s) * 6, b.r, .28); });
+  while (blobs.length && blobs[0].life <= 0) blobs.shift();
+  // idle wander (touch screens / no pointer)
+  if (now - lastMove > 2500 && !reduce) {
+    const x = W * (.62 + .22 * Math.sin(t * .35)), y = H * (.42 + .2 * Math.sin(t * .53 + 1));
+    stamp(x, y, Math.min(W, H) * .13, .12);
+  }
+  ctx.clearRect(0, 0, W, H);
+  ctx.filter = 'brightness(1.35) saturate(1.25) contrast(1.05)';
+  ctx.drawImage(photo, ...cover(photo));
+  ctx.filter = 'none';
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(mask, 0, 0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalCompositeOperation = 'destination-over';
+  ctx.drawImage(sketch, ...cover(sketch));
+  ctx.globalCompositeOperation = 'source-over';
+};
+const hero = $('#hero');
+hero.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  if (ptr) { const dx = x - ptr.x, dy = y - ptr.y, d = Math.hypot(dx, dy), n = Math.ceil(d / 18);
+    for (let i = 1; i <= n; i++) blobs.push({ x: ptr.x + dx * i / n, y: ptr.y + dy * i / n, r: 55 + Math.random() * 40, life: 16, s: Math.random() * 9 }); }
+  ptr = { x, y }; lastMove = performance.now();
+});
+hero.addEventListener('pointerleave', () => ptr = null);
+new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe(hero);
+addEventListener('resize', size); size(); requestAnimationFrame(frame);
+
+/* STATEMENT: words fill as you scroll */
+const st = $('#statement');
+const textNodes = [...st.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
+textNodes.forEach(n => {
+  const frag = document.createDocumentFragment();
+  n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) frag.append(' '); else { const s = document.createElement('span'); s.className = 'word'; s.textContent = t; frag.append(s); } });
+  n.replaceWith(frag);
+});
+const words = $$('.word', st), stickers = $$('.sticker', st);
+const stUpdate = () => {
+  const r = st.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+  const k = Math.round(p * words.length);
+  words.forEach((w, i) => w.classList.toggle('on', i < k));
+  stickers.forEach(s => s.classList.toggle('on', p >= +s.dataset.at));
+};
+
+/* CAROUSEL */
+const track = $('#track'), cards = $$('.card', track), cap = $('#caption');
+let active = -1;
+const carUpdate = () => {
+  const mid = innerWidth / 2; let best = 0, bd = 1e9;
+  cards.forEach((c, i) => {
+    const r = c.getBoundingClientRect(), cx = r.left + r.width / 2, off = (cx - mid) / innerWidth;
+    if (Math.abs(cx - mid) < bd) { bd = Math.abs(cx - mid); best = i; }
+    if (!reduce) c.style.transform = `rotateY(${(-off * 18).toFixed(2)}deg) scale(${(1 - Math.min(.12, Math.abs(off) * .14)).toFixed(3)})`;
+  });
+  if (best !== active) {
+    active = best; const c = cards[best];
+    cap.innerHTML = `<small>${c.dataset.k}</small><strong>${c.dataset.t}</strong><span>${c.dataset.d}</span>`;
+    cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+  }
+};
+track.addEventListener('scroll', () => requestAnimationFrame(carUpdate), { passive: true });
+$$('.arrows button').forEach(b => b.addEventListener('click', () => {
+  const i = Math.max(0, Math.min(cards.length - 1, active + +b.dataset.dir));
+  cards[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+}));
+requestAnimationFrame(() => { cards[1].scrollIntoView({ inline: 'center', block: 'nearest' }); scrollTo(0, 0); carUpdate(); });
+
+/* PROCESS: sticky steps */
+const deckCards = $$('#deck .c'), stepBtns = $$('#steps button'), arts = $$('#ptext article'), pfill = $('#pfill'), pnum = $('#pnum');
+let step = -1;
+const setStep = (n) => {
+  if (n === step) return; step = n;
+  deckCards.forEach((c, i) => c.dataset.s = i < n ? 'past' : i === n ? 'now' : i === n + 1 ? 'next' : 'later');
+  stepBtns.forEach((b, i) => b.classList.toggle('on', i === n));
+  arts.forEach((a, i) => a.classList.toggle('on', i === n));
+  pnum.textContent = `0${n + 1} / 04`;
+};
+const sticky = () => getComputedStyle($('.process .stick')).position === 'sticky';
+const procUpdate = () => {
+  if (!sticky()) return;
+  const r = proc.getBoundingClientRect(), total = r.height - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / total));
+  pfill.style.width = (p * 100) + '%';
+  setStep(Math.min(3, Math.floor(p * 4)));
+};
+stepBtns.forEach((b, i) => b.addEventListener('click', () => {
+  if (sticky()) { const top = proc.offsetTop + (proc.offsetHeight - innerHeight) * (i + .5) / 4; scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' }); }
+  else { setStep(i); pfill.style.width = ((i + 1) * 25) + '%'; }
+}));
+setStep(0);
+
+/* SERVICES strips */
+const strips = $$('.strip');
+strips.forEach(s => {
+  const open = () => strips.forEach(x => x.classList.toggle('on', x === s));
+  s.addEventListener('click', open);
+  s.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && open());
+  s.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open()));
+});
+
+/* demo form */
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').style.display = 'block'; });
+
+/* one scroll loop */
+let ticking = false;
+const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { navUpdate(); stUpdate(); procUpdate(); ticking = false; }); };
+addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+})();
+</script>
+</body>
+</html>
