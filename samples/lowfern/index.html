@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fernway Plumbing · concept demo</title>
-<meta name="claude:search" content="A concept website for a fictional plumbing company in an editorial, motion-led style. The hero is a pencil sketch that turns into a colour photo under the cursor, followed by scroll-filled text, a job carousel, a sticky step-by-step process on dark green and expanding service strips. Paper white, forest green and lime accents with wide bold type.">
-<meta name="description" content="Concept demo: an editorial, motion-led website style for a plumbing company. Fictional business.">
+<title>Lowfern Coffee · concept demo</title>
+<meta name="claude:search" content="Concept online coffee shop in an editorial, motion-led style: a line drawing of coffee bags that turns to colour under the cursor, scroll-filled text, a product carousel with add-to-cart, a sticky farm-to-cup story on dark green, expanding brew-method panels and a subscription builder. Paper white, forest green and lime.">
+<meta name="description" content="Concept demo: an editorial, motion-led online store for a small coffee roaster. Fictional business.">
 <meta name="robots" content="noindex">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/heater-sketch.webp" as="image">
+<link rel="preload" href="img/hero-line.svg" as="image">
 <style>
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2')}
 :root{
@@ -174,6 +174,28 @@ footer .logo{color:var(--paper);margin-bottom:14px}
 .giant{font-size:23vw;font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:.8;color:rgba(238,237,232,.06);text-align:center;margin-top:50px;transform:translateY(12%);white-space:nowrap;user-select:none}
 .small{font-size:12px;opacity:.6;margin-top:30px}
 
+/* store bits */
+.cart{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:99px;border:1.5px solid currentColor;font-weight:600;font-size:14px;margin-right:10px}
+.cart b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:12px;padding:0 6px;transition:transform .3s cubic-bezier(.3,1.8,.4,1)}
+.nav.dark .cart b{background:var(--lime);color:var(--lime-ink)}
+.cart.bump b{transform:scale(1.5)}
+.card .badge{cursor:pointer;border:0;font-size:20px;line-height:1}
+.card .price{position:absolute;top:14px;right:14px;background:rgba(238,237,232,.92);font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
+.card .badge.added{background:var(--ink);color:var(--lime)}
+.strip{background:var(--c)}
+.strip .ico{position:absolute;left:50%;top:42%;right:auto;bottom:auto;width:min(70%,260px);height:auto;transform:translate(-50%,-50%);opacity:.9;filter:none;transition:all .9s var(--ease)}
+.strip.on .ico{transform:translate(-50%,-50%);filter:none}
+.strip:not(.on) .ico{width:80%;opacity:.55}
+.strip .body{background:none}
+.cta{background:radial-gradient(120% 120% at 100% 0,#3f5534,#1c2816 70%)}
+.cta .beans{position:absolute;inset:0;opacity:.07;background:url("img/hero-line.svg") center/cover;filter:invert(1)}
+.seg2{display:flex;gap:6px}
+.seg2 button{flex:1;height:42px;border-radius:10px;border:1px solid #d3d3cb;background:#f7f7f3;font-size:14px;font-weight:600}
+.seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px dashed #d3d3cb;font-size:14px;color:var(--ink-2)}
+.total b{font-size:26px;color:var(--ink);font-stretch:112%}
+@media (max-width:900px){.strip.on{height:400px}.strip .ico{top:36%;width:min(50%,200px)}.strip:not(.on) .ico{display:none}.cart{display:none}}
+
 /* mobile call bar */
 .callbar{display:none}
 
@@ -208,101 +230,97 @@ footer .logo{color:var(--paper);margin-bottom:14px}
 </head>
 <body>
 
-<div class="concept">Concept demo by <b>Plumtree Web</b>. <span class="hide-s">Fernway Plumbing is a made-up business. Photos are AI-generated.</span><span class="show-s">Fictional business, AI photos.</span></div>
+<div class="concept">Concept demo by <b>Plumtree Web</b>. <span class="hide-s">Lowfern Coffee is a made-up shop. Nothing here is for sale.</span><span class="show-s">Made-up shop, nothing for sale.</span></div>
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="logo" href="#top" aria-label="Fernway Plumbing home">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 24V14a5 5 0 0 1 5-5h9" stroke="#d5f04b" stroke-width="3.4" stroke-linecap="round"/><circle cx="23" cy="9" r="2.6" fill="#d5f04b"/></svg>
-      FERNWAY
+    <a class="logo" href="#top" aria-label="Lowfern Coffee home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><ellipse cx="16" cy="16" rx="6.5" ry="9.5" fill="#d5f04b" transform="rotate(28 16 16)"/><path d="M12.5 8.5c3 4 1 10 7 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      LOWFERN
     </a>
     <ul>
-      <li><a href="#crew">The crew</a></li>
-      <li><a href="#work">Jobs</a></li>
-      <li><a href="#process">How it goes</a></li>
-      <li><a href="#services">Services</a></li>
+      <li><a href="#crew">Our roasts</a></li>
+      <li><a href="#work">Shop</a></li>
+      <li><a href="#process">Farm to cup</a></li>
+      <li><a href="#services">Brew methods</a></li>
     </ul>
     <div class="nav-r">
-      <a class="tel" href="tel:+17205550142">(720) 555-0142</a>
-      <a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a>
+      <a class="cart" id="cart" href="#work">Cart <b id="cartN">0</b></a>
+      <a class="pill pill-lime" href="#book">Subscribe <span class="arr">→</span></a>
     </div>
   </div>
 </header>
 
 <main id="top">
 
-<!-- HERO: pencil sketch, the cursor "paints" the real photo through it -->
 <section class="hero" id="hero">
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="fade"></div>
   <div class="hero-copy">
     <div class="wrap">
-      <h1 class="split" data-split>You find the leak. We fix <em>the rest.</em></h1>
-      <p data-rise>Leaks, drains, water heaters and full repipes. One small crew, upfront prices, and we leave the floor cleaner than we found it.</p>
+      <h1 class="split" data-split>Coffee that tastes like <em>where it grew.</em></h1>
+      <p data-rise>Single-origin beans from twelve small farms, roasted twice a week and shipped the next morning.</p>
       <div class="ctas" data-rise>
-        <a class="pill pill-ink" href="#book">Book a visit <span class="arr" style="background:rgba(255,255,255,.15)">→</span></a>
-        <a class="pill pill-line" href="#work">See recent jobs</a>
+        <a class="pill pill-ink" href="#work">Shop beans <span class="arr" style="background:rgba(255,255,255,.15)">→</span></a>
+        <a class="pill pill-line" href="#book">Start a subscription</a>
       </div>
     </div>
   </div>
   <div class="hint"><i></i> Move your cursor over the drawing</div>
 </section>
 
-<!-- STATEMENT: words fill in as you scroll -->
 <section class="statement" id="crew">
   <div class="wrap">
-    <div class="eyebrow">The crew</div>
-    <p id="statement">We think a plumber should explain the problem before fixing it. That's why we show you what we found, give you one price up front, and stay until the water runs clear.
-      <span class="sticker" style="left:-2%;top:46%" data-at=".35">Licensed &amp; insured</span>
-      <span class="sticker s2" style="right:-4%;bottom:-6%" data-at=".8">Same-day slots</span>
+    <div class="eyebrow">Why it tastes better</div>
+    <p id="statement">We roast on Tuesdays and Fridays and ship the next morning, so the bag on your counter is never older than the milk in your fridge.
+      <span class="sticker" style="left:-2%;top:40%" data-at=".35">Roasted this week</span>
+      <span class="sticker s2" style="right:-4%;bottom:-6%" data-at=".8">Free shipping over $40</span>
     </p>
   </div>
 </section>
 
-<!-- WORK CAROUSEL -->
 <section class="work" id="work">
   <div class="wrap work-head">
     <div>
-      <h2 data-rise>Recent jobs</h2>
-      <p data-rise>Real problems from the last few months, and what it took to sort them out.</p>
+      <h2 data-rise>This week's beans</h2>
+      <p data-rise>Six coffees on the shelf right now. Tap the plus to add a bag.</p>
     </div>
     <div class="arrows" data-rise>
-      <button aria-label="Previous job" data-dir="-1">←</button>
-      <button aria-label="Next job" data-dir="1">→</button>
+      <button aria-label="Previous coffee" data-dir="-1">←</button>
+      <button aria-label="Next coffee" data-dir="1">→</button>
     </div>
   </div>
   <div class="track" id="track">
-    <article class="card" data-k="Basement · 2 days" data-t="Whole-house copper repipe" data-d="Forty-year-old galvanized out, new copper in, walls patched."><img src="img/copper.webp" alt="Copper fittings laid out on a basement floor" loading="lazy"><span class="badge">↗</span><span class="tag">Repipe</span></article>
-    <article class="card" data-k="Utility room · 4 hrs" data-t="50-gallon water heater swap" data-d="Old tank was rusting at the seam. New unit, new expansion tank, haul-away."><img src="img/heater.webp" alt="Water heater in a basement" loading="lazy"><span class="badge">↗</span><span class="tag">Water heater</span></article>
-    <article class="card" data-k="Kitchen · 90 min" data-t="Under-sink drain rebuild" data-d="Cracked P-trap and a slow leak into the cabinet floor. Rebuilt in PVC."><img src="img/sink.webp" alt="Pipes under a kitchen sink" loading="lazy"><span class="badge">↗</span><span class="tag">Drain</span></article>
-    <article class="card" data-k="Basement · 1 day" data-t="Main line leak trace" data-d="Damp wall, no visible drip. Found a pinhole behind the drywall."><img src="img/dave-b.webp" alt="Plumber working on a copper line" loading="lazy"><span class="badge">↗</span><span class="tag">Leak</span></article>
-    <article class="card" data-k="Basement · 3 hrs" data-t="Shut-off valve replacement" data-d="Seized main valve swapped for a quarter-turn ball valve."><img src="img/dave-a.webp" alt="Plumber kneeling next to new pipework" loading="lazy"><span class="badge">↗</span><span class="tag">Valves</span></article>
-    <article class="card" data-k="Planning · before work" data-t="Every job starts on paper" data-d="We sketch the run before we cut, so there are no surprises on the bill."><img src="img/heater-sketch.webp" alt="Pencil-style drawing of a water heater install" loading="lazy"><span class="badge">↗</span><span class="tag">Plan</span></article>
+    <article class="card" data-k="Ethiopia · Light roast" data-t="Guji, $19" data-d="Peach, jasmine and honey. Bright and floral, best as a pour-over."><img src="img/bag-guji.svg" alt="Lime green bag of Guji coffee from Ethiopia" loading="lazy"><button class="badge" aria-label="Add Guji to cart">+</button><span class="price">$19</span><span class="tag">250g</span></article>
+    <article class="card" data-k="Colombia · Medium roast" data-t="Huila, $17" data-d="Red apple, caramel and cocoa. The one to buy if you're not sure."><img src="img/bag-huila.svg" alt="Terracotta bag of Huila coffee from Colombia" loading="lazy"><button class="badge" aria-label="Add Huila to cart">+</button><span class="price">$17</span><span class="tag">250g</span></article>
+    <article class="card" data-k="Kenya · Light roast" data-t="Nyeri, $21" data-d="Blackcurrant and grapefruit. Juicy, a little wild, very good iced."><img src="img/bag-nyeri.svg" alt="Burgundy bag of Nyeri coffee from Kenya" loading="lazy"><button class="badge" aria-label="Add Nyeri to cart">+</button><span class="price">$21</span><span class="tag">250g</span></article>
+    <article class="card" data-k="Blend · Dark roast" data-t="House Espresso, $16" data-d="Dark chocolate and molasses. Built for milk drinks."><img src="img/bag-house.svg" alt="Black bag of House Espresso" loading="lazy"><button class="badge" aria-label="Add House Espresso to cart">+</button><span class="price">$16</span><span class="tag">250g</span></article>
+    <article class="card" data-k="Peru · Medium roast" data-t="Decaf, $17" data-d="Toffee and almond. Swiss Water process, no chemicals."><img src="img/bag-decaf.svg" alt="Cream bag of decaf coffee from Peru" loading="lazy"><button class="badge" aria-label="Add Decaf to cart">+</button><span class="price">$17</span><span class="tag">250g</span></article>
+    <article class="card" data-k="Ready to steep · 4 packs" data-t="Cold Brew Pack, $24" data-d="Smooth, cocoa and cherry. Drop a pack in water, wait overnight."><img src="img/bag-cold.svg" alt="Teal cold brew pack" loading="lazy"><button class="badge" aria-label="Add Cold Brew Pack to cart">+</button><span class="price">$24</span><span class="tag">4 packs</span></article>
   </div>
   <div class="caption" id="caption" aria-live="polite"></div>
 </section>
 
-<!-- PROCESS: sticky, scroll moves through 4 steps -->
 <section class="process" id="process">
   <div class="stick">
     <div class="grid">
       <div class="deck" id="deck">
         <span class="line"></span>
-        <div class="c"><img src="img/sink-sketch.webp" alt="" loading="lazy"></div>
-        <div class="c"><img src="img/heater-sketch.webp" alt="" loading="lazy"></div>
-        <div class="c"><img src="img/copper.webp" alt="" loading="lazy"></div>
-        <div class="c"><img src="img/heater.webp" alt="" loading="lazy"></div>
+        <div class="c"><img src="img/step-grow.svg" alt="" loading="lazy"></div>
+        <div class="c"><img src="img/step-pick.svg" alt="" loading="lazy"></div>
+        <div class="c"><img src="img/step-roast.svg" alt="" loading="lazy"></div>
+        <div class="c"><img src="img/step-brew.svg" alt="" loading="lazy"></div>
       </div>
       <div>
-        <div class="eyebrow" style="color:var(--lime)">How a job goes</div>
+        <div class="eyebrow" style="color:var(--lime)">From farm to cup</div>
         <div class="steps" id="steps">
-          <button class="on">Call</button><button>Look</button><button>Price</button><button>Fix</button>
+          <button class="on">Grow</button><button>Pick</button><button>Roast</button><button>Brew</button>
         </div>
         <div class="ptext" id="ptext">
-          <article class="on"><h3>Call</h3><p>Tell us what's dripping, backing up or running cold. A real person picks up, and we book you a time slot, not an all-day window.</p></article>
-          <article><h3>Look</h3><p>We find the cause, not just the puddle. You see photos of what we found before anyone picks up a wrench.</p></article>
-          <article><h3>Price</h3><p>One price, written down, before we start. If we find something else, we stop and ask. No surprise lines on the invoice.</p></article>
-          <article><h3>Fix</h3><p>We do the work, test it twice, clean up, and take the old parts away. Every repair comes with a one-year guarantee.</p></article>
+          <article class="on"><h3>Grow</h3><p>Every bean comes from a farm we buy from directly, high up, where coffee ripens slowly and tastes better for it.</p></article>
+          <article><h3>Pick</h3><p>Cherries are picked by hand when they're ripe, then washed or sun-dried at the farm.</p></article>
+          <article><h3>Roast</h3><p>Small batches, twice a week. Light enough to taste the farm, never so dark it tastes of smoke.</p></article>
+          <article><h3>Brew</h3><p>Every bag comes with a brew card for your method, so your first cup is a good one.</p></article>
         </div>
         <div class="pbar"><span class="t"><i id="pfill"></i></span><span id="pnum">01 / 04</span></div>
       </div>
@@ -310,50 +328,50 @@ footer .logo{color:var(--paper);margin-bottom:14px}
   </div>
 </section>
 
-<!-- SERVICES: expanding strips -->
 <section class="services" id="services">
   <div class="wrap">
     <div class="svc-head">
-      <h2 data-rise>What we fix</h2>
-      <p data-rise>Pick a service to see what it covers. Not sure what's wrong? Book a visit and we'll tell you on the spot.</p>
+      <h2 data-rise>Shop by how you brew</h2>
+      <p data-rise>Pick your method and we'll grind it to match. Not sure? Whole beans keep the longest.</p>
     </div>
     <div class="strips" id="strips">
-      <div class="strip on" tabindex="0"><img src="img/dave-b.webp" alt="" loading="lazy"><span class="v"><b>01</b>Leaks</span>
-        <div class="body"><h3>Leaks</h3><p>Dripping taps, damp walls, ceiling stains, pinholes in old copper. We trace it and fix it at the source.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
-      <div class="strip" tabindex="0"><img src="img/sink.webp" alt="" loading="lazy"><span class="v"><b>02</b>Drains</span>
-        <div class="body"><h3>Drains</h3><p>Slow sinks, backed-up showers, gurgling toilets. Cleared, camera-checked, and fixed so it stays clear.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
-      <div class="strip" tabindex="0"><img src="img/heater.webp" alt="" loading="lazy"><span class="v"><b>03</b>Water heaters</span>
-        <div class="body"><h3>Water heaters</h3><p>Repairs, tank swaps and tankless upgrades. Most installs done the same day.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
-      <div class="strip" tabindex="0"><img src="img/copper.webp" alt="" loading="lazy"><span class="v"><b>04</b>Repipes</span>
-        <div class="body"><h3>Repipes</h3><p>Old galvanized or polybutylene out, copper or PEX in. Planned room by room, with the drywall patched after.</p><a class="pill pill-lime" href="#book">Book a visit <span class="arr">→</span></a></div></div>
-      <div class="strip" tabindex="0"><img src="img/dave-a.webp" alt="" loading="lazy"><span class="v"><b>05</b>Emergencies</span>
-        <div class="body"><h3>Emergencies</h3><p>Burst pipe or water on the floor? Shut the main valve, then call. We answer day and night.</p><a class="pill pill-lime" href="tel:+17205550142">Call (720) 555-0142 <span class="arr">→</span></a></div></div>
+      <div class="strip on" tabindex="0" style="--c:#33452a"><img class="ico" src="img/m-espresso.svg" alt=""><span class="v"><b>01</b>Espresso</span>
+        <div class="body"><h3>Espresso</h3><p>Dense, sweet roasts that stand up to milk. Ground fine, or whole for your own grinder.</p><a class="pill pill-lime" href="#work">Shop espresso <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0" style="--c:#c8643b"><img class="ico" src="img/m-pourover.svg" alt=""><span class="v"><b>02</b>Pour-over</span>
+        <div class="body"><h3>Pour-over</h3><p>Our lightest, most floral coffees. Medium-fine grind for a clean, bright cup.</p><a class="pill pill-lime" href="#work">Shop pour-over <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0" style="--c:#151713"><img class="ico" src="img/m-press.svg" alt=""><span class="v"><b>03</b>French press</span>
+        <div class="body"><h3>French press</h3><p>Chocolatey, full-bodied roasts. Coarse grind, four minutes, done.</p><a class="pill pill-lime" href="#work">Shop French press <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0" style="--c:#2f5d62"><img class="ico" src="img/m-cold.svg" alt=""><span class="v"><b>04</b>Cold brew</span>
+        <div class="body"><h3>Cold brew</h3><p>Ready-to-steep packs and fruity beans that shine over ice.</p><a class="pill pill-lime" href="#work">Shop cold brew <span class="arr">→</span></a></div></div>
+      <div class="strip" tabindex="0" style="--c:#7a2e3a"><img class="ico" src="img/m-gift.svg" alt=""><span class="v"><b>05</b>Gifts</span>
+        <div class="body"><h3>Gifts</h3><p>Three-bag tasting boxes and gift subscriptions, with a handwritten card.</p><a class="pill pill-lime" href="#book">Shop gifts <span class="arr">→</span></a></div></div>
     </div>
   </div>
 </section>
 
-<!-- CTA + form -->
 <section class="cta" id="book">
-  <div class="bg"><img src="img/dave-b.webp" alt="" loading="lazy"></div>
+  <div class="beans" aria-hidden="true"></div>
   <div class="wrap cta-in">
     <div>
-      <div class="eyebrow" style="color:var(--lime)">Start with a visit</div>
-      <h2 data-rise style="margin-top:14px">Water where it shouldn't be? Let us take a look.</h2>
-      <p data-rise>Tell us what's going on and when suits you. We'll call back within the hour with a time slot and a rough price range.</p>
+      <div class="eyebrow" style="color:var(--lime)">Subscription</div>
+      <h2 data-rise style="margin-top:14px">Never run out of good coffee.</h2>
+      <p data-rise>Fresh bags on your schedule. Skip, swap or cancel any time from your account, no emails needed.</p>
       <div class="meta" data-rise>
-        <div>Call or text<b>(720) 555-0142</b></div>
-        <div>Hours<b>7am to 7pm, emergencies 24/7</b></div>
+        <div>Shipping<b>Free on every subscription</b></div>
+        <div>Roasted<b>Tuesdays and Fridays</b></div>
       </div>
     </div>
     <form class="form" id="form" data-rise>
-      <h3>Book a visit</h3>
-      <label for="n">Your name</label><input id="n" autocomplete="name" required>
-      <label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" required>
-      <label for="a">Address or ZIP</label><input id="a" autocomplete="postal-code">
-      <label for="w">What's wrong?</label>
-      <select id="w"><option>Leak</option><option>Drain</option><option>Water heater</option><option>Repipe quote</option><option>Something else</option></select>
-      <button class="pill pill-ink" type="submit">Request a visit <span class="arr" style="background:rgba(255,255,255,.15)">→</span></button>
-      <div class="ok" id="ok">Demo only: on a real site this would land in the owner's inbox.</div>
+      <h3>Build your subscription</h3>
+      <label>Coffee</label>
+      <select aria-label="Coffee"><option>Roaster's choice, a new one each time</option><option>Guji, Ethiopia</option><option>Huila, Colombia</option><option>House Espresso</option><option>Decaf, Peru</option></select>
+      <label>How often</label>
+      <div class="seg2" data-k="freq"><button type="button" aria-pressed="true" data-v="2">Every 2 weeks</button><button type="button" aria-pressed="false" data-v="1">Monthly</button></div>
+      <label>Grind</label>
+      <select aria-label="Grind"><option>Whole bean</option><option>Espresso</option><option>Pour-over</option><option>French press</option></select>
+      <div class="total"><span id="totl">per month, 2 bags</span><b id="tot">$34</b></div>
+      <button class="pill pill-ink" type="submit">Start subscription <span class="arr" style="background:rgba(255,255,255,.15)">→</span></button>
+      <div class="ok" id="ok">Demo only: this is a made-up shop, so nothing is charged.</div>
     </form>
   </div>
 </section>
@@ -363,20 +381,20 @@ footer .logo{color:var(--paper);margin-bottom:14px}
 <footer>
   <div class="wrap fgrid">
     <div>
-      <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#eeede8"/><path d="M9 24V14a5 5 0 0 1 5-5h9" stroke="#33452a" stroke-width="3.4" stroke-linecap="round"/><circle cx="23" cy="9" r="2.6" fill="#33452a"/></svg>FERNWAY</a>
-      <p style="max-width:32ch">A small plumbing crew that explains first, prices up front and cleans up after.</p>
+      <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#eeede8"/><ellipse cx="16" cy="16" rx="6.5" ry="9.5" fill="#33452a" transform="rotate(28 16 16)"/><path d="M12.5 8.5c3 4 1 10 7 15" stroke="#eeede8" stroke-width="2" stroke-linecap="round"/></svg>LOWFERN</a>
+      <p style="max-width:32ch">Small-batch coffee from farms we know, roasted twice a week.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="#crew">The crew</a></li><li><a href="#work">Jobs</a></li><li><a href="#process">How it goes</a></li><li><a href="#services">Services</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>(720) 555-0142</li><li>hello@example.com</li><li>Mon to Sat, 7am to 7pm</li></ul></div>
-    <div><h4>Follow</h4><ul><li>Instagram</li><li>Facebook</li><li>Google reviews</li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#work">All coffee</a></li><li><a href="#services">Brew methods</a></li><li><a href="#book">Subscriptions</a></li><li>Gift cards</li></ul></div>
+    <div><h4>Help</h4><ul><li>Shipping and returns</li><li>Brew guides</li><li>hello@example.com</li></ul></div>
+    <div><h4>Follow</h4><ul><li>Instagram</li><li>TikTok</li><li>Newsletter</li></ul></div>
   </div>
-  <div class="wrap small">Concept demo by Plumtree Web. Fictional business, AI-generated photos, 555 phone number.</div>
-  <div class="giant" aria-hidden="true">FERNWAY</div>
+  <div class="wrap small">Concept demo by Plumtree Web. Made-up shop, illustrations drawn for this demo, nothing for sale.</div>
+  <div class="giant" aria-hidden="true">LOWFERN</div>
 </footer>
 
 <div class="callbar">
-  <a class="pill pill-lime" href="tel:+17205550142">Call now</a>
-  <a class="pill" style="color:var(--paper);border:1.5px solid rgba(238,237,232,.4)" href="#book">Book a visit</a>
+  <a class="pill pill-lime" href="#work">Shop beans</a>
+  <a class="pill" style="color:var(--paper);border:1.5px solid rgba(238,237,232,.4)" href="#book">Subscribe</a>
 </div>
 
 <script>
@@ -420,7 +438,7 @@ const navUpdate = () => {
 const cv = $('#heroCanvas'), ctx = cv.getContext('2d');
 const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
 const sketch = new Image(), photo = new Image();
-sketch.src = 'img/heater-sketch.webp'; photo.src = 'img/heater.webp';
+sketch.src = 'img/hero-line.svg'; photo.src = 'img/hero-color.svg';
 let W = 0, H = 0, dpr = 1, ptr = null, lastMove = 0, heroVisible = true, t0 = performance.now();
 const blobs = [];
 const size = () => {
@@ -428,11 +446,13 @@ const size = () => {
   W = cv.clientWidth; H = cv.clientHeight;
   cv.width = mask.width = W * dpr; cv.height = mask.height = H * dpr;
 };
-const cover = (img) => {
-  const s = Math.max(W / img.width, H / img.height) * 1.02;
-  const w = img.width * s, h = img.height * s;
-  // bias the crop to the right so the copy sits over empty wall
-  return [(W - w) * (W > 900 ? 0.8 : 0.5), (H - h) * 0.35, w, h];
+const cover = () => {
+  // place the still-life (viewBox x 420..1600, table at y 770) to the right on desktop, above the copy on phones
+  const wide = W > 900;
+  const sc = wide ? Math.min(W * 0.5 / 1180, H * 0.78 / 700) : Math.min(W * 1.05 / 1180, H * 0.42 / 700);
+  const x = wide ? W * 1.0 - 1600 * sc + 10 : W * 0.5 - 1010 * sc;
+  const y = (wide ? H * 0.86 : H * 0.5) - 770 * sc;
+  return [x, y, 1600 * sc, 900 * sc];
 };
 const stamp = (x, y, r, a) => {
   const g = mctx.createRadialGradient(x, y, 0, x, y, r);
@@ -440,7 +460,7 @@ const stamp = (x, y, r, a) => {
   mctx.fillStyle = g; mctx.beginPath(); mctx.arc(x, y, r, 0, 7); mctx.fill();
 };
 // a few "patches" bloom on load, like ink soaking into paper
-const seeds = [[.55, .3, .0], [.72, .5, .5], [.86, .26, 1.0], [.64, .66, 1.5]];
+const seeds = () => W > 900 ? [[.66, .55, 0], [.76, .7, .5], [.88, .5, 1], [.6, .75, 1.5]] : [[.5, .3, 0], [.7, .38, .5], [.35, .4, 1]];
 const frame = (now) => {
   requestAnimationFrame(frame);
   if (!heroVisible || !sketch.complete || !photo.complete || !W) return;
@@ -450,19 +470,17 @@ const frame = (now) => {
   mctx.fillStyle = 'rgba(0,0,0,0.012)'; mctx.fillRect(0, 0, W, H);
   mctx.globalCompositeOperation = 'source-over';
   const t = (now - t0) / 1000;
-  seeds.forEach(([x, y, d]) => { if (t > d + .6 && t < d + 1.6) stamp(x * W, y * H, 40 + (t - d - .6) * 120, .22); });
+  seeds().forEach(([x, y, d]) => { if (t > d + .6 && t < d + 1.6) stamp(x * W, y * H, 40 + (t - d - .6) * 120, .22); });
   // wobble blobs along the pointer trail
   blobs.forEach(b => { b.life -= 1; stamp(b.x + Math.sin(now / 300 + b.s) * 6, b.y + Math.cos(now / 340 + b.s) * 6, b.r, .28); });
   while (blobs.length && blobs[0].life <= 0) blobs.shift();
   // idle wander (touch screens / no pointer)
   if (now - lastMove > 2500 && !reduce) {
-    const x = W * (.62 + .22 * Math.sin(t * .35)), y = H * (.42 + .2 * Math.sin(t * .53 + 1));
+    const wd = W > 900, x = W * ((wd ? .74 : .5) + (wd ? .18 : .3) * Math.sin(t * .35)), y = H * ((wd ? .6 : .32) + (wd ? .14 : .1) * Math.sin(t * .53 + 1));
     stamp(x, y, Math.min(W, H) * .13, .12);
   }
   ctx.clearRect(0, 0, W, H);
-  ctx.filter = 'brightness(1.35) saturate(1.25) contrast(1.05)';
   ctx.drawImage(photo, ...cover(photo));
-  ctx.filter = 'none';
   ctx.globalCompositeOperation = 'destination-in';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(mask, 0, 0);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -519,7 +537,7 @@ $$('.arrows button').forEach(b => b.addEventListener('click', () => {
   const i = Math.max(0, Math.min(cards.length - 1, active + +b.dataset.dir));
   cards[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
 }));
-requestAnimationFrame(() => { cards[1].scrollIntoView({ inline: 'center', block: 'nearest' }); scrollTo(0, 0); carUpdate(); });
+requestAnimationFrame(() => { track.scrollLeft = cards[1].offsetLeft - (track.clientWidth - cards[1].clientWidth) / 2; carUpdate(); });
 
 /* PROCESS: sticky steps */
 const deckCards = $$('#deck .c'), stepBtns = $$('#steps button'), arts = $$('#ptext article'), pfill = $('#pfill'), pnum = $('#pnum');
@@ -554,8 +572,15 @@ strips.forEach(s => {
   s.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open()));
 });
 
-/* demo form */
+/* cart + subscription (demo only) */
+const cartEl = $('#cart'), cartN = $('#cartN'); let n = 0;
+$$('.card .badge').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); n++; cartN.textContent = n; b.classList.add('added'); b.textContent = '✓'; cartEl.classList.add('bump'); setTimeout(() => cartEl.classList.remove('bump'), 300); setTimeout(() => { b.classList.remove('added'); b.textContent = '+'; }, 1400); }));
+const sub = { freq: 2 };
+const upd = () => { $('#tot').textContent = '$' + 17 * sub.freq; $('#totl').textContent = sub.freq === 2 ? 'per month, 2 bags' : 'per month, 1 bag'; };
+$$('.seg2').forEach(g => $$('button', g).forEach(b => b.addEventListener('click', () => { $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b)); sub[g.dataset.k] = +b.dataset.v; upd(); })));
+upd();
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').style.display = 'block'; });
+
 
 /* one scroll loop */
 let ticking = false;
