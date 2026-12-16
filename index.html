@@ -518,6 +518,24 @@ footer a { color: #ffffff; }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form .btn[disabled] { opacity: .6; cursor: progress; }
 @media (max-width: 760px) { .pgrid.care { grid-template-columns: minmax(0, 1fr); } .form .wide { grid-column: auto; } }
+
+/* trades section + mobile menu (Dec 16) */
+.tcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.tcard { display: flex; flex-direction: column; gap: 10px; background: var(--card); border-radius: 24px; padding: 30px; box-shadow: var(--shadow), 0 0 0 1px var(--line); text-decoration: none; color: var(--ink); transition: transform .25s var(--ease), box-shadow .25s; }
+.tcard:hover { transform: translateY(-3px); box-shadow: var(--shadow), 0 0 0 1.5px var(--mag); }
+.tcard h3 { font-size: 1.35rem; }
+.tcard p { color: var(--ink-2); }
+.tcard span { margin-top: auto; padding-top: 8px; color: var(--mag); font-weight: 600; }
+.tmore { margin-top: 26px; color: var(--ink-2); }
+.tmore a { color: var(--plum); }
+.mm { display: none; position: relative; margin-left: auto; }
+.mm summary { list-style: none; cursor: pointer; padding: 9px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); color: #fff; font-weight: 600; font-size: .92rem; }
+.mm summary::-webkit-details-marker { display: none; }
+.mmp { position: fixed; left: 16px; right: 16px; top: 76px; min-width: 220px; background: var(--d0); border-radius: 18px; padding: 8px; box-shadow: 0 20px 50px -10px rgba(0,0,0,.6), 0 0 0 1px var(--line-d); display: grid; }
+.mmp a { color: var(--on-d); text-decoration: none; padding: 12px 14px; border-radius: 12px; }
+.mmp a:hover { background: var(--glass); }
+@media (max-width: 900px) { .tcards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .mm { display: block; } .nav .btn { margin-left: 8px; padding: 0 16px; } .nav .brand { white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -548,10 +566,11 @@ footer a { color: #ffffff; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="logo-mark.webp" alt="" width="38" height="38">Plumtree Web</a>
     <a class="l" href="#samples">Samples</a>
-    <a class="l" href="#deliver">What we build</a>
-    <a class="l" href="#pricing">Pricing</a>
-    <a class="l" href="#faq">FAQ</a>
+    <a class="l" href="#trades">Trades</a>
+    <a class="l" href="/pricing/">Pricing</a>
+    <a class="l" href="/guides/">Guides</a>
     <a class="l" href="/about/">About</a>
+    <details class="mm"><summary>Menu</summary><div class="mmp"><a href="/plumber-websites/">Plumber websites</a><a href="/roofing-websites/">Roofing websites</a><a href="/hvac-websites/">HVAC websites</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/about/">About</a></div></details>
     <a class="btn btn-primary" href="#contact">Free demo</a>
   </div>
 </header>
@@ -695,6 +714,18 @@ footer a { color: #ffffff; }
         <p class="cap">Example content for a made-up plumber.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="trades">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Built for your trade.</h2><p class="lead">Every trade gets calls differently. Pick yours to see what we build in, and why.</p></div>
+    <div class="tcards rv">
+      <a class="tcard" href="/plumber-websites/"><h3>Plumber websites</h3><p>For the 2 a.m. leak: your number first, a page for each job, quote requests with photos.</p><span>See plumber websites &rarr;</span></a>
+      <a class="tcard" href="/roofing-websites/"><h3>Roofing websites</h3><p>For the homeowner comparing three quotes: inspection requests, storm pages, real project photos.</p><span>See roofing websites &rarr;</span></a>
+      <a class="tcard" href="/hvac-websites/"><h3>HVAC websites</h3><p>For every season: no-heat and no-AC calls, maintenance plan sign-ups, financing.</p><span>See HVAC websites &rarr;</span></a>
+    </div>
+    <p class="tmore rv">Not sure what you need? Read <a href="/guides/plumber-website-cost/">what a plumber website costs</a> or run through the <a href="/guides/contractor-website-checklist/">12-point website checklist</a>.</p>
   </div>
 </section>
 
