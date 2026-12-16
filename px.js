@@ -1,6 +1,6 @@
 // Meta Pixel. Paste the Pixel ID from Meta Events Manager below. Empty = the pixel stays off.
 (function () {
-  var PIXEL_ID = "";
+  var PIXEL_ID = "2211806712750252";
   if (!PIXEL_ID) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
