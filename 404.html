@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com; font-src 'self'; connect-src https://www.facebook.com https://connect.facebook.net; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Page not found | Plumtree Web</title>
 <meta name="description" content="This page doesn't exist.">
@@ -27,6 +27,7 @@ a { color: var(--plum); }
 footer { border-top: 1px solid var(--line); text-align: center; padding: 24px; font-size: .9rem; color: var(--ink-2); }
 :focus-visible { outline: 3px solid var(--mag); outline-offset: 3px; }
 </style>
+<script src="/px.js" defer></script>
 </head>
 <body>
 <header><a href="/"><img src="/logo-mark.webp" alt="" width="32" height="32">Plumtree Web</a></header>
