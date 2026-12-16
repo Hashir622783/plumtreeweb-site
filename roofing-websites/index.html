@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com; font-src 'self'; connect-src https://www.facebook.com https://connect.facebook.net; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Roofing Website Design | Websites for roofers | Plumtree Web</title>
 <meta name="description" content="Websites for roofing companies: inspection requests, storm damage pages, financing and real project photos. Built to win the homeowner comparing quotes. From $1,500.">
@@ -133,6 +133,7 @@ footer .small { grid-column:1/-1; border-top:1px solid var(--line-d); padding-to
 @media (max-width:900px) { .mm { display:block; } .grid, .pgrid { grid-template-columns:minmax(0,1fr); } .grid.two, .pgrid.care { grid-template-columns:minmax(0,1fr); } .split { grid-template-columns:minmax(0,1fr); gap:24px; } .nav a.l { display:none; } footer .wrap { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px) { .wrap { padding:0 20px; } .sec { padding:56px 0; } .sample { padding:28px 24px; } .faq details p { padding-right:0; } }
 </style>
+<script src="/px.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
