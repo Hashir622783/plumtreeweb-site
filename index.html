@@ -672,8 +672,8 @@ footer a { color: #ffffff; }
 .pcard.prem .fl .i { color: #d5f04b; }
 .pm-btn { margin-top: 26px; background: #d5f04b; color: #1c2410; }
 .pm-btn:hover { background: #e2f77a; }
-.prem-flag { top: -16px !important; right: 28px !important; padding: 9px 20px !important; font-size: .92rem !important; overflow: visible; isolation: isolate; color: #2b0a1b !important; background: none !important; animation: hot 3s ease-in-out infinite; box-shadow: 0 0 18px 2px rgba(255, 110, 20, .55) !important; }
-.prem-flag::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, #ff7a1a, #ffb02e, #ff7a1a); background-size: 200% 100%; animation: hotbg 3s ease-in-out infinite; }
+.prem-flag { top: -16px !important; right: 28px !important; padding: 9px 20px !important; font-size: .92rem !important; overflow: visible; isolation: isolate; color: #2b0a1b !important; background: none !important;  box-shadow: 0 0 18px 2px rgba(255, 110, 20, .55) !important; }
+.prem-flag::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, #ff7a1a, #ffb02e, #ff7a1a); background-size: 200% 100%;  }
 @keyframes hotbg { 50% { background-position: 100% 0; } }
 @keyframes hot { 50% { box-shadow: 0 0 28px 8px rgba(255, 110, 20, .7); } }
 .fire { position: absolute; inset: -4px -12px 0; z-index: -1; pointer-events: none; filter: blur(1.2px) drop-shadow(0 0 6px rgba(255, 120, 20, .6)); }
@@ -811,24 +811,6 @@ footer a { color: #ffffff; }
   </div>
 </section>
 
-<section class="band dark" id="approach">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="pill">Our approach</span>
-      <h2>We learn your business first. Then we build.</h2>
-      <p class="lead">Every business sells differently, so every site is shaped differently. Pick a business type to see how.</p>
-    </div>
-    <div class="seg rv" id="apSeg" role="group" aria-label="Choose a business type">
-      <button type="button" aria-pressed="true" data-k="0">Plumber</button><button type="button" aria-pressed="false" data-k="1">Roofer</button><button type="button" aria-pressed="false" data-k="2">HVAC</button>
-    </div>
-    <div class="ap rv" id="ap" aria-live="polite">
-      <div class="apc"><span class="n">1</span><small>We learn</small><p id="ap0"></p></div>
-      <div class="apc"><span class="n">2</span><small>We build</small><p id="ap1"></p></div>
-      <div class="apc hot"><span class="n">3</span><small>So customers</small><p id="ap2"></p></div>
-    </div>
-  </div>
-</section>
-
 <section class="hw" id="how">
   <div class="stick">
     <div class="wrap grid">
@@ -942,11 +924,11 @@ footer a { color: #ffffff; }
         <a class="btn btn-line" href="#contact">Get a free demo</a>
       </div>
       <div class="pcard prem rv">
-        <span class="flag prem-flag"><span class="fire" aria-hidden="true"><b class="f1"><i style="--x:2.9%;--w:27px;--h:43px;--d:1.17s;--dl:-0.93s"></i><i style="--x:14.7%;--w:26px;--h:46px;--d:1.13s;--dl:-1.13s"></i><i style="--x:24.4%;--w:25px;--h:49px;--d:1.84s;--dl:-1.75s"></i><i style="--x:36.8%;--w:30px;--h:55px;--d:1.62s;--dl:-1.21s"></i><i style="--x:52.9%;--w:29px;--h:55px;--d:1.36s;--dl:-1.71s"></i><i style="--x:59.2%;--w:29px;--h:54px;--d:1.26s;--dl:-0.84s"></i><i style="--x:73.8%;--w:26px;--h:51px;--d:1.16s;--dl:-1.88s"></i><i style="--x:82.7%;--w:25px;--h:50px;--d:1.38s;--dl:-0.83s"></i><i style="--x:95.7%;--w:28px;--h:45px;--d:1.73s;--dl:-1.51s"></i></b><b class="f2"><i style="--x:4.4%;--w:23px;--h:33px;--d:1.76s;--dl:-1.42s"></i><i style="--x:22.2%;--w:21px;--h:34px;--d:1.78s;--dl:-1.7s"></i><i style="--x:34.6%;--w:22px;--h:36px;--d:1.79s;--dl:-0.85s"></i><i style="--x:52.3%;--w:22px;--h:40px;--d:1.63s;--dl:-0.84s"></i><i style="--x:65.1%;--w:24px;--h:41px;--d:1.53s;--dl:-0.67s"></i><i style="--x:78.0%;--w:22px;--h:38px;--d:1.99s;--dl:-0.36s"></i><i style="--x:94.7%;--w:22px;--h:32px;--d:1.12s;--dl:-1.08s"></i></b><b class="f3"><i style="--x:2.0%;--w:12px;--h:19px;--d:1.79s;--dl:-1.74s"></i><i style="--x:25.5%;--w:15px;--h:24px;--d:1.17s;--dl:-1.1s"></i><i style="--x:50.3%;--w:15px;--h:30px;--d:1.88s;--dl:-1.44s"></i><i style="--x:72.5%;--w:16px;--h:24px;--d:1.96s;--dl:-1.7s"></i><i style="--x:94.1%;--w:13px;--h:21px;--d:1.54s;--dl:-0.82s"></i></b></span>Premium</span>
+        <span class="flag prem-flag">Premium</span>
         <div class="pm-l">
           <h3>Premium</h3>
           <div class="price pm-q">Custom quote</div>
-          <p class="sub">A one-of-a-kind site with motion: scroll effects, hover reveals and animated sections that make people stop and look.</p>
+          <p class="sub">We can build a website for any business, shaped around your needs, in any design you want. Scroll effects, hover reveals and animated sections included.</p>
           <ul class="fl"><li><svg class="i"><use href="#i-check"/></svg>Everything in Authority</li><li><svg class="i"><use href="#i-check"/></svg>Fully custom design, no templates</li><li><svg class="i"><use href="#i-check"/></svg>Scroll and hover animations, still fast on phones</li><li><svg class="i"><use href="#i-check"/></svg>A photo plan, so the site shows your real work</li><li><svg class="i"><use href="#i-check"/></svg>Priority build with a set launch date</li><li><svg class="i"><use href="#i-check"/></svg>Unlimited rounds of changes before launch</li></ul>
           <a class="btn pm-btn" href="#contact">Get a quote <svg class="i go"><use href="#i-arrow"/></svg></a>
         </div>
@@ -1057,18 +1039,6 @@ footer a { color: #ffffff; }
   $$(".ring").forEach(r => ringIO.observe(r));
   if (!("IntersectionObserver" in window)) $$(".ring").forEach(r => { $(".p", r).style.strokeDashoffset = 339.3 * (1 - $(".p", r).dataset.v / 100); $("b", r).textContent = $(".p", r).dataset.v; });
 
-  // Approach tabs
-  const AP = [
-    ["People call when water is on the floor. They search on a phone and want someone there now.", "A big tap-to-call button, a ZIP checker, prices up front and your service area.", "...ring you instead of the next plumber on the list."],
-    ["After a storm, people worry about leaks and whether insurance will pay. They want someone to look first.", "A free inspection form, how a storm claim works, recent jobs with prices and a clear warranty.", "...book an inspection instead of calling three other roofers."],
-    ["Heating or cooling fails on the worst day. People want a time, a price and someone who shows up.", "A visit-time picker, a price for each job, a repair-or-replace guide and a maintenance plan.", "...book the visit before they scroll to the next company."]
-  ];
-  const apB = $$("#apSeg button");
-  const apSet = k => { apB.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === String(k))); [0, 1, 2].forEach(j => { $("#ap" + j).textContent = AP[k][j]; }); const box = $("#ap"); box.classList.toggle("flip", false); void box.offsetWidth; box.classList.toggle("flip", true); };
-  let apAuto = !reduce, apK = 0;
-  apB.forEach(b => b.addEventListener("click", () => { apAuto = false; apSet(+b.dataset.k); }));
-  apSet(0);
-  setInterval(() => { if (!apAuto || document.hidden) return; apK = (apK + 1) % 3; apSet(apK); }, 6000);
 
   // Trust builder
   const mock = $("#mock"), tgs = $$(".tg");
