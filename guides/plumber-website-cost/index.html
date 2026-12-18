@@ -130,7 +130,11 @@ footer .small { grid-column:1/-1; border-top:1px solid var(--line-d); padding-to
 .mmp a { color:var(--on-d); text-decoration:none; padding:12px 14px; border-radius:12px; }
 .mmp a:hover { background:var(--glass); }
 @media (max-width:900px) { .mm { display:block; } .grid, .pgrid { grid-template-columns:minmax(0,1fr); } .grid.two, .pgrid.care { grid-template-columns:minmax(0,1fr); } .split { grid-template-columns:minmax(0,1fr); gap:24px; } .nav a.l { display:none; } footer .wrap { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:520px) { .wrap { padding:0 20px; } .sec { padding:56px 0; } .sample { padding:28px 24px; } .faq details p { padding-right:0; } }
+@media (max-width:520px) { .wrap { padding:0 20px; } .sec { padding:56px 0; } .sample { padding:28px 24px; } .faq details p { padding-right:0; } .nav .wrap { gap:4px; } .brand { font-size:.95rem; gap:7px; min-width:0; } .brand img { width:28px; height:28px; } .mm summary { padding:7px 12px; font-size:.86rem; } .nav .btn { margin-left:4px; padding:0 13px; min-height:38px; font-size:.86rem; } } @media (max-width:370px) { .brand { font-size:0; gap:0; } }
+.mm:not([open]) .mmp { display:none; }
+footer a { overflow-wrap:anywhere; }
+@media (max-width:420px) { footer .wrap { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:600px) { .tbl table tr.th { display:none; } .tbl table, .tbl tbody, .tbl tr, .tbl td { display:block; width:100%; } .tbl tr { padding:14px 18px; border-bottom:1px solid var(--line); } .tbl td { border:0 !important; padding:4px 0 !important; } .tbl td::before { content:attr(data-l); display:block; font-size:.78rem; font-weight:600; color:var(--plum); text-transform:none; } .tbl td:first-child { font-weight:650; font-size:1.05rem; } .tbl td:first-child::before { display:none; } }
 </style>
 <script src="/px.js" defer></script>
 </head>
@@ -147,10 +151,10 @@ footer .small { grid-column:1/-1; border-top:1px solid var(--line-d); padding-to
 <p class="meta">By Hashir Abrar, Plumtree Web &middot; Updated December 14, 2026</p>
 <h2>The three ways to get a plumbing website</h2>
 <div class="tbl"><table>
-<tr><th>Option</th><th>Typical upfront cost</th><th>Ongoing</th><th>Good for</th></tr>
-<tr><td>DIY builder (Wix, Squarespace, GoDaddy)</td><td>$0, plus your evenings</td><td>Monthly subscription</td><td>Brand new businesses with more time than money</td></tr>
-<tr><td>Freelancer or small studio</td><td>Low thousands</td><td>Hosting and care, often $50 to $200 a month</td><td>Established plumbers who want it done properly, once</td></tr>
-<tr><td>Marketing agency</td><td>Several thousand and up, sometimes "free" with a contract</td><td>Often a monthly retainer with ads or SEO bundled in</td><td>Larger shops with a marketing budget</td></tr>
+<tr class="th"><th>Option</th><th>Typical upfront cost</th><th>Ongoing</th><th>Good for</th></tr>
+<tr><td data-l="Option">DIY builder (Wix, Squarespace, GoDaddy)</td><td data-l="Typical upfront cost">$0, plus your evenings</td><td data-l="Ongoing">Monthly subscription</td><td data-l="Good for">Brand new businesses with more time than money</td></tr>
+<tr><td data-l="Option">Freelancer or small studio</td><td data-l="Typical upfront cost">Low thousands</td><td data-l="Ongoing">Hosting and care, often $50 to $200 a month</td><td data-l="Good for">Established plumbers who want it done properly, once</td></tr>
+<tr><td data-l="Option">Marketing agency</td><td data-l="Typical upfront cost">Several thousand and up, sometimes "free" with a contract</td><td data-l="Ongoing">Often a monthly retainer with ads or SEO bundled in</td><td data-l="Good for">Larger shops with a marketing budget</td></tr>
 </table></div>
 <p>These are broad ranges. Prices vary a lot by who builds it and what's included, so compare what you get, not just the number.</p>
 <h2>What actually changes the price</h2>
