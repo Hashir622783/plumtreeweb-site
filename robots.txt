@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /samples/
+Disallow: /demos/
 Disallow: /_tools/
 Disallow: /_old-
 Disallow: /_previews-
