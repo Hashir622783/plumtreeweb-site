@@ -19,6 +19,12 @@ const P = [
 ];
 const COL = [['Yellow','#ffc915'],['Red','#d8281e'],['Blue','#1660c4'],['Orange','#f0641e'],['Green','#2f8f3f'],['Black','#2a2827'],['White','#f2f2ef']];
 const S = {use:'parks',l:30,w:20,h:6,c:0,logo:'YOUR LOGO',cut:false,built:false};
+// Starting point for each use: length, width, height, color, and what is drawn on top. Example sizes only.
+const PRE = {parks:[30,20,6,0],stunts:[44,30,10,3],jobsites:[40,10,5,0],trucks:[53,8,4,0],gymnastics:[24,12,4,1],courts:[60,34,2,3,'court'],rescue:[26,20,11,6,'target'],softplay:[26,26,3,2]};
+const V = {}; let tw = 0; // V = what is on screen right now, glides to S
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+function glide(ms=420){cancelAnimationFrame(tw);const a={...V},b={l:S.l,w:S.w,h:S.h,col:COL[S.c][1]},t0=performance.now();if(!a.l||still||!ms){Object.assign(V,b);return draw()}
+ const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;for(const n of ['l','w','h'])V[n]=a[n]+(b[n]-a[n])*e;V.col=mix(a.col,b.col,e);if(!$('.stage svg'))return;draw();if(k<1)tw=requestAnimationFrame(f)};tw=requestAnimationFrame(f)}
 const $ = (s,r=document)=>r.querySelector(s), app = $('#app');
 const esc = s => s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -28,7 +34,7 @@ const tiles = list => `<div class="grid${list.length<4?' t3':''}">${list.map(p=>
 const dropHtml = `<section class="drop"><h2>Tap anywhere to drop someone</h2><p class="sub">The tubes under them fold, push the air out and stand back up. It works the same in the middle and at the edge. Go on, drop a few.</p><canvas aria-label="Animation: people land on an AirPad and the tubes underneath fold and recover" role="img"></canvas></section>`;
 const HERO = [['parks','Adventure parks','A person swinging above a large printed AirPad'],['jobs','Job sites','A worker falling onto yellow i2k AirPads'],['stunt','Stunts','A skater in the air above an orange AirPad'],['truck','Trucks','A long yellow AirPad beside a flatbed trailer']];
 const heroPic = (i,on) => `<picture class="${on?'on':''}"><source media="(max-width:700px)" srcset="img/h-${HERO[i][0]}-s.webp"><img src="img/h-${HERO[i][0]}.webp" alt="${HERO[i][2]}"${on?' fetchpriority="high"':''}></picture>`;
-const contact = big => `<section class="ct"><div><${big?'h1':'h2'}>Get a quote</${big?'h1':'h2'}><p class="sub">Tell us where it goes and how high the fall is. We will come back with a size and a price.</p><a class="tel" href="tel:+18887337780">(888) 733-7780</a>${S.built?`<div class="sum"><h3>Your design</h3><ul><li>${P.find(p=>p.id===S.use).name}</li><li>${S.l} x ${S.w} ft, ${S.h} ft high</li><li>${COL[S.c][0]}${S.logo?`, printed “${esc(S.logo)}”`:''}</li></ul><a href="#/build">Change it</a></div>`:''}</div>
+const contact = big => `<section class="ct"><div><${big?'h1':'h2'}>Get a quote</${big?'h1':'h2'}><p class="sub">Tell us where it goes and how high the fall is. We will come back with a size and a price.</p><a class="tel" href="tel:+18887337780">(888) 733-7780</a>${S.built?`<div class="sum"><h3>Your design</h3><ul><li class="su">${P.find(p=>p.id===S.use).name}</li><li>${S.l} x ${S.w} ft, ${S.h} ft high</li><li>${COL[S.c][0]}${S.logo?`, printed “${esc(S.logo)}”`:''}</li></ul><a href="#/build">Change it</a></div>`:''}</div>
  <form novalidate><label>Where will it be used?<select name="use">${P.map(p=>`<option${p.id===S.use?' selected':''}>${p.name}</option>`).join('')}</select></label><label>Space available<input type="text" name="space" placeholder="Length x width" value="${S.built?`${S.l} x ${S.w} ft`:''}"></label><label>Your name<input type="text" name="name" autocomplete="off" required></label><label>Work email<input type="email" name="email" autocomplete="off" required></label><label class="w">What are you planning?<textarea name="more" placeholder="Height of the fall, date, anything we should know"></textarea></label><button class="b w">Send</button></form></section>`;
 
 const views = {
@@ -40,8 +46,8 @@ const views = {
  <section class="g"><h2>What customers say</h2><p class="sub">These boxes are waiting for real reviews from i2k customers.</p><div class="rev">${['A park owner on replacing the foam pit','A safety manager on setup time','A stunt coordinator on a custom shape'].map(t=>`<div><p>Your customer’s review goes here</p><span><b>Name, company</b>Suggested: ${t[0].toLowerCase()+t.slice(1)}</span></div>`).join('')}</div></section><section class="faq"><h2>Before you ask</h2>${[['How long does it take to make one?','Typically 2 to 3 weeks or less for trampoline park AirPads. Bigger custom jobs are confirmed with your quote.'],['Do you install it?','Delivery, installation, foam removal and training are available on request.'],['Can it have our logo?','Yes. Over a dozen colors, custom PMS colors, printed logos and full digital printing.'],['How do we keep it clean?','Spray it, mop it or use UV treatment. The top sheet can be replaced by itself.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>${contact()}`,
  products:()=>`<section><h2>What do you need to catch?</h2>${tiles(P)}</section>${contact()}`,
  how:()=>dropHtml+`<section><h2>Inside an AirPad</h2><dl>${[['Top sheet','Coated, rip-stop and wipeable. It takes the wear and can be replaced by itself.'],['Crumple Tubes','Air cylinders under the sheet. They fold around the body and push air down.'],['Base chamber','Takes the air that the tubes push out.'],['Blower','Keeps the bag full. Electric, gas, pneumatic or battery, depending on the job.']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section><section class="two g"><div><h2>More than one at a time</h2><p>Depending on the height of the fall, several people can land at once, as close as 24 inches apart, without bouncing each other off.</p><div class="row"><a class="b" href="#/build">Design yours</a></div></div>${pic('jump','Two people jumping onto a blue AirPad')}</section>`,
- p:id=>{const p=P.find(x=>x.id===id);if(!p)return views.products();return `<section class="two">${''}<div><h1 style="font-size:46px;margin-bottom:14px">${p.h}</h1><p>${p.lead}</p><div class="row"><a class="b" href="#/quote" data-use="${p.id}">Get a quote</a><a class="b k" href="#/build" data-use="${p.id}">Design yours</a></div></div>${pic(p.img,p.name).replace('loading="lazy"','fetchpriority="high"')}</section><section class="g"><h2>Good to know</h2><dl>${p.facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section><section class="two">${pic(p.img2)}<div><h2>${p.h2}</h2><p>${p.t2}</p></div></section>${contact()}<section><h2>Other AirPads</h2>${tiles(P.filter(x=>x!==p).slice(0,4))}</section>`},
- build:()=>`<section class="bld"><div class="stage"><svg viewBox="0 0 760 560" role="img" aria-label="Drawing of your AirPad"></svg><p>The figure is 6 ft tall. The i2k team confirms the final size and height for your fall.</p></div><div class="ctl"><h1>Design your AirPad</h1>
+ p:id=>{const p=P.find(x=>x.id===id);if(!p)return views.products();return `<section class="two">${''}<div><h1 style="font-size:46px;margin-bottom:14px">${p.h}</h1><p>${p.lead}</p><div class="row"><a class="b" href="#/quote" data-use="${p.id}">Get a quote</a><a class="b k" href="#/build" data-use="${p.id}" data-pre>Design yours</a></div></div>${pic(p.img,p.name).replace('loading="lazy"','fetchpriority="high"')}</section><section class="g"><h2>Good to know</h2><dl>${p.facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section><section class="two">${pic(p.img2)}<div><h2>${p.h2}</h2><p>${p.t2}</p></div></section>${contact()}<section><h2>Other AirPads</h2>${tiles(P.filter(x=>x!==p).slice(0,4))}</section>`},
+ build:()=>`<section class="bld"><div class="stage"><svg viewBox="0 0 760 560" role="img" aria-label="Drawing of your AirPad"></svg><p>The figure is 6 ft tall. Sizes are examples. The i2k team confirms the final size for your fall.</p><div class="use"><img alt="" width="800" height="600"><div><b></b><span></span></div></div></div><div class="ctl"><h1>Design your AirPad</h1>
  <fieldset><legend>Where will it be used?</legend><div class="opts" id="use">${P.map(p=>`<button type="button" data-v="${p.id}">${p.name}</button>`).join('')}</div></fieldset>
  <fieldset><legend>Size</legend>${[['l','Length',8,80],['w','Width',6,50],['h','Height',2,12]].map(([k,n,a,b])=>`<div class="sl"><label for="s${k}">${n}</label><input type="range" id="s${k}" min="${a}" max="${b}" value="${S[k]}"><output></output></div>`).join('')}</fieldset>
  <fieldset><legend>Color</legend><div class="opts sw" id="col">${COL.map(([n,c],i)=>`<button type="button" data-v="${i}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join('')}</div></fieldset>
@@ -52,9 +58,9 @@ const views = {
 
 function route(){
  const [,a,b] = (location.hash||'#/').split('/'), v = views[a] ? a : 'home';
- stopDrop(); document.body.className=v; app.innerHTML = views[v](b); scrollTo(0,0); $('nav').classList.remove('on'); $('.menu').setAttribute('aria-expanded','false');
+ stopDrop(); document.body.className=v; app.innerHTML = views[v](b); scrollTo(0,0); if(route.n&&!still&&app.animate)app.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'}); $('nav').classList.remove('on'); $('.menu').setAttribute('aria-expanded','false');
  document.querySelectorAll('nav a').forEach(n=>n.getAttribute('href')==='#/'+(v==='p'?'products':v)?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
- app.querySelectorAll('[data-use]').forEach(e=>e.onclick=()=>{S.use=e.dataset.use});
+ app.querySelectorAll('[data-use]').forEach(e=>e.onclick=()=>{S.use=e.dataset.use;if('pre' in e.dataset)[S.l,S.w,S.h,S.c]=PRE[S.use]});
  if($('.drop')) startDrop(); if(v==='build') build(); if($('form')) quote(); if(v==='home') hero();
  if(route.n) app.focus({preventScroll:true}); route.n=1;
 }
@@ -62,9 +68,9 @@ $('.menu').onclick=e=>{const o=$('nav').classList.toggle('on');e.target.setAttri
 
 const shade=(h,k)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k)).join()+')';
 function draw(){
- const {l,w,h}=S, C=.866, sc=Math.min(620/((l+w)*C+5),430/((l+w)/2+h+3)), ox=380-(l-w)*C*sc/2, oy=290-((l+w)/2-h)*sc/2+8;
+ const {l,w,h}=V, C=.866, sc=Math.min(620/((l+w)*C+5),430/((l+w)/2+h+3)), ox=380-(l-w)*C*sc/2, oy=290-((l+w)/2-h)*sc/2+8;
  const p=(x,y,z)=>[ox+(x-y)*C*sc,oy+((x+y)/2-z)*sc], pt=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' ');
- const c=COL[S.c][1], top=[p(0,0,h),p(l,0,h),p(l,w,h),p(0,w,h)], L=[p(0,w,h),p(l,w,h),p(l,w,0),p(0,w,0)], R=[p(l,0,h),p(l,w,h),p(l,w,0),p(l,0,0)];
+ const c=V.col, top=[p(0,0,h),p(l,0,h),p(l,w,h),p(0,w,h)], L=[p(0,w,h),p(l,w,h),p(l,w,0),p(0,w,0)], R=[p(l,0,h),p(l,w,h),p(l,w,0),p(l,0,0)];
  let s=`<polygon points="${pt([p(-1,-1,0),p(l+1.5,-1,0),p(l+1.5,w+1.5,0),p(-1,w+1.5,0)])}" fill="#cfcfca"/>`;
  if(S.cut){
   s+=`<polygon points="${pt(L)}" fill="#1b1a19"/><polygon points="${pt(R)}" fill="#121110"/>`;
@@ -78,7 +84,10 @@ function draw(){
   for(let y=5;y<w;y+=5){const a=p(l,y,h),b=p(l,y,0);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#000" stroke-opacity=".16" stroke-width="1.5"/>`}
  }
  s+=`<polygon points="${pt(top)}" fill="${c}" stroke="${shade(c,.7)}" stroke-width="2" stroke-linejoin="round"/>`;
- if(S.logo){const n=S.logo.length, fs=Math.min(w*.5,l*.82/(n*.58)), dark=[2,3,4,5,1].includes(S.c); const o=p(l/2,w/2,h);
+ const mk=(PRE[S.use]||[])[4], ln=(S.c===0||S.c===6)?'#1f1d1c':'#fff', A=(cx,cy,q,a0=0,a1=6.284)=>{const o=[];for(let i=0;i<=36;i++){const a=a0+(a1-a0)*i/36;o.push(p(cx+Math.cos(a)*q,cy+Math.sin(a)*q,h))}return pt(o)}, pl=a=>`<polyline points="${a}" fill="none" stroke="${ln}" stroke-opacity=".75" stroke-width="2.5"/>`;
+ if(mk==='court') s+=pl(pt([p(2,2,h),p(l-2,2,h),p(l-2,w-2,h),p(2,w-2,h),p(2,2,h)]))+pl(pt([p(l/2,2,h),p(l/2,w-2,h)]))+pl(A(2,w/2,w*.36,-1.57,1.57))+pl(A(l-2,w/2,w*.36,1.57,4.71))+pl(A(l/2,w/2,w*.16));
+ const tg=mk==='target'&&(!S.logo||S.logo==='YOUR LOGO');if(tg) s+=`<polygon points="${A(l/2,w/2,w*.4)}" fill="#d8281e"/><polygon points="${A(l/2,w/2,w*.27)}" fill="${c}"/><polygon points="${A(l/2,w/2,w*.13)}" fill="#d8281e"/>`;
+ if(S.logo&&!tg){const n=S.logo.length, fs=Math.min(w*.5,l*.82/(n*.58)), dark=[1,2,3,4,5].includes(S.c); const o=p(l/2,w/2,h);
   s+=`<text transform="matrix(${C*sc},${sc/2},${-C*sc},${sc/2},${o[0]},${o[1]})" font-size="${fs}" y="${fs*.35}" text-anchor="middle" font-family="Archivo" style="font-stretch:88%" font-weight="700" fill="${dark?'#fff':'#1f1d1c'}">${esc(S.logo)}</text>`}
  const f=p(l+1.2,w+1.2,0), u=sc; // 6 ft figure
  s+=`<g fill="#1f1d1c" stroke="#e4e4e0" stroke-width="${u*.18}" paint-order="stroke"><circle cx="${f[0]}" cy="${f[1]-u*5.4}" r="${u*.55}"/><path d="M${f[0]-u*.8} ${f[1]-u*4.6}h${u*1.6}v${u*2.2}h${-u*.3}V${f[1]}h${-u*.45}v${-u*2}h${-u*.1}v${u*2}h${-u*.45}v${-u*2.4}h${-u*.3}z"/></g>`;
@@ -86,13 +95,14 @@ function draw(){
 }
 function build(){
  S.built=true;
- const sync=()=>{app.querySelectorAll('#use button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.use));app.querySelectorAll('#col button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.c));for(const k of 'lwh')$('#s'+k).nextElementSibling.value=S[k]+' ft';$('#cut').textContent=S.cut?'Close it up':'See inside';$('#cut').setAttribute('aria-pressed',S.cut);draw()};
- app.querySelectorAll('#use button').forEach(b=>b.onclick=()=>{S.use=b.dataset.v;sync()});
- app.querySelectorAll('#col button').forEach(b=>b.onclick=()=>{S.c=+b.dataset.v;sync()});
- for(const k of 'lwh') $('#s'+k).oninput=e=>{S[k]=+e.target.value;sync()};
- $('#logo').oninput=e=>{S.logo=e.target.value.trim();draw()}; $('#cut').onclick=()=>{S.cut=!S.cut;sync()}; sync();
+ const sync=()=>{app.querySelectorAll('#use button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.use));app.querySelectorAll('#col button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.c));for(const k of 'lwh')$('#s'+k).nextElementSibling.value=S[k]+' ft';$('#cut').textContent=S.cut?'Close it up':'See inside';$('#cut').setAttribute('aria-pressed',S.cut);const u=P.find(p=>p.id===S.use),im=$('.use img');if(im.dataset.u!==u.id){im.dataset.u=u.id;im.src=`img/${u.img}.webp`;im.alt=u.name;im.animate&&!still&&im.animate([{opacity:0},{opacity:1}],350)}$('.use b').textContent=u.name;$('.use span').textContent=u.one};
+ app.querySelectorAll('#use button').forEach(b=>b.onclick=()=>{S.use=b.dataset.v;[S.l,S.w,S.h,S.c]=PRE[S.use];for(const k of 'lwh')$('#s'+k).value=S[k];sync();glide()});
+ app.querySelectorAll('#col button').forEach(b=>b.onclick=()=>{S.c=+b.dataset.v;sync();glide(260)});
+ for(const k of 'lwh') $('#s'+k).oninput=e=>{S[k]=+e.target.value;sync();glide(140)};
+ $('#logo').oninput=e=>{S.logo=e.target.value.trim();draw()}; $('#cut').onclick=()=>{S.cut=!S.cut;sync();draw()}; sync(); glide(0);
 }
 function quote(){
+ $('[name=use]').onchange=e=>{S.use=P[e.target.selectedIndex].id;const u=$('.su');if(u)u.textContent=e.target.value};
  $('form').onsubmit=e=>{e.preventDefault();const f=e.target;f.querySelectorAll('.err').forEach(x=>x.remove());let first;
   for(const [n,t] of [['name','Please add your name.'],['email','Please add an email like name@company.com.']]){const i=f[n];if(!i.value.trim()||!i.checkValidity()){i.insertAdjacentHTML('afterend',`<span class="err">${t}</span>`);i.setAttribute('aria-invalid',true);first=first||i}else i.removeAttribute('aria-invalid')}
   if(first)return first.focus();
@@ -131,3 +141,5 @@ function startDrop(){
  io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();[.28,.55,.8].forEach((p,i)=>setTimeout(()=>cv.isConnected&&add(W*p,H*.1),i*170))}},{threshold:.45});io.observe(cv);
 }
 addEventListener('hashchange',route); route();
+// Fetch a page's main photo as soon as someone points at its link
+app.addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('a[href^="#/p/"]');if(a){const p=P.find(x=>x.id===a.getAttribute('href').slice(4));if(p){new Image().src=`img/${p.img}.webp`;new Image().src=`img/${p.img2}.webp`}}});
