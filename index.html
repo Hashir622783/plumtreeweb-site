@@ -669,9 +669,22 @@ footer a { color: #ffffff; }
 .glimpse .gc { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: .9rem; color: rgba(238, 237, 232, .75); }
 .glimpse .gc b { color: #d5f04b; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .glimpse .gv img { animation: none; } }
+.pcard.prem .sub { margin-bottom: 22px; }
+.pcard.prem .pm-btn { margin-top: 0; }
+.glimpse.g2 { position: relative; isolation: isolate; }
+.glimpse.g2::before { content: ""; position: absolute; z-index: -1; inset: 40px -36px -36px -20px; background: #f0ad24; border-bottom-right-radius: 28px; clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%); }
+.pcard.prem .price { color: #f0ad24; }
+.pcard.prem .price small { color: rgba(238, 237, 232, .8); }
+.g2 .gc, .g2 .gc b { color: #2b1610 !important; }
+.g2 .gc { font-weight: 600; }
+.pm-s { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 22px; }
+.glimpse.g2 .gw { transform: rotate(-1.5deg); }
+.glimpse.g2:hover .gw { transform: rotate(0) scale(1.02); }
+.glimpse.g2 .gv img { animation-delay: -4s; }
+@media (max-width: 700px) { .glimpse.g2::before { inset: 20px -22px -28px -7px; } .pm-s { gap: 14px; } .pm-s .gb span { display: none; } .pm-s .gc { flex-direction: column; align-items: flex-start; gap: 2px; } }
 .pcard.prem .fl .i { color: #d5f04b; }
-.pm-btn { margin-top: 26px; background: #d5f04b; color: #1c2410; }
-.pm-btn:hover { background: #e2f77a; }
+.pm-btn { margin-top: 26px; background: #f0ad24; color: #2b1610; }
+.pm-btn:hover { background: #ffc244; }
 .prem-flag { top: -16px !important; right: 28px !important; padding: 9px 20px !important; font-size: .92rem !important; overflow: visible; isolation: isolate; color: #2b0a1b !important; background: none !important;  box-shadow: 0 0 18px 2px rgba(255, 110, 20, .55) !important; }
 .prem-flag::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, #ff7a1a, #ffb02e, #ff7a1a); background-size: 200% 100%;  }
 @keyframes hotbg { 50% { background-position: 100% 0; } }
@@ -901,7 +914,7 @@ footer a { color: #ffffff; }
 
 <section class="band pr" id="pricing">
   <div class="wrap">
-    <div class="sec-head rv"><span class="pill">Pricing</span><h2>Three packages. Fixed prices, agreed before we start.</h2></div>
+    <div class="sec-head rv"><span class="pill">Pricing</span><h2>Four packages. Three fixed prices, one by quote.</h2></div>
     <div class="pgrid">
       <div class="pcard rv">
         <h3>Starter</h3>
@@ -929,15 +942,21 @@ footer a { color: #ffffff; }
         <span class="flag prem-flag">Premium</span>
         <div class="pm-l">
           <h3>Premium</h3>
-          <div class="price pm-q">Custom quote</div>
-          <p class="sub">We can build a website for any business, shaped around your needs, in any design you want. Scroll effects, hover reveals and animated sections included.</p>
-          <ul class="fl"><li><svg class="i"><use href="#i-check"/></svg>Everything in Authority</li><li><svg class="i"><use href="#i-check"/></svg>Fully custom design, no templates</li><li><svg class="i"><use href="#i-check"/></svg>Scroll and hover animations, still fast on phones</li><li><svg class="i"><use href="#i-check"/></svg>A photo plan, so the site shows your real work</li><li><svg class="i"><use href="#i-check"/></svg>Priority build with a set launch date</li><li><svg class="i"><use href="#i-check"/></svg>Unlimited rounds of changes before launch</li></ul>
+          <div class="price pm-q">Quote<small>priced for your project</small></div>
+          <p class="sub">A website for any business, in any design you want.</p>
           <a class="btn pm-btn" href="#contact">Get a quote <svg class="i go"><use href="#i-arrow"/></svg></a>
         </div>
+        <ul class="fl"><li><svg class="i"><use href="#i-check"/></svg>Everything in Authority</li><li><svg class="i"><use href="#i-check"/></svg>Fully custom design, no templates</li><li><svg class="i"><use href="#i-check"/></svg>Scroll and hover animations, still fast on phones</li><li><svg class="i"><use href="#i-check"/></svg>Unlimited rounds of changes before launch</li></ul>
+        <div class="pm-s">
         <a class="glimpse" href="samples/lowfern/index.html" target="_blank" rel="noopener">
           <div class="gw"><div class="gb"><i></i><i></i><i></i><span>lowferncoffee.example</span></div><div class="gv"><img src="samples/lowfern/glimpse.webp" alt="Scrolling preview of a Premium sample site for a made-up coffee shop" width="640" height="2400" loading="lazy"></div></div>
-          <div class="gc"><span>A Premium sample: an online coffee shop</span><b>Open it &rarr;</b></div>
+          <div class="gc"><span>Coffee shop sample</span><b>Open &rarr;</b></div>
         </a>
+        <a class="glimpse g2" href="samples/tallorder/index.html" target="_blank" rel="noopener">
+          <div class="gw"><div class="gb"><i></i><i></i><i></i><span>tallorder.example</span></div><div class="gv"><img src="samples/tallorder/glimpse.webp" alt="Scrolling preview of a Premium sample site for a made-up burger restaurant" width="640" height="2400" loading="lazy"></div></div>
+          <div class="gc"><span>Burger place sample</span><b>Open &rarr;</b></div>
+        </a>
+        </div>
       </div>
     </div>
     <div class="sec-head rv care-head"><h3>Care plans, after launch</h3><p class="sub">Hosting is included for 30 days after launch. After that, pick a plan. Cancel any time.</p></div>
