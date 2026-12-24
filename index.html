@@ -136,12 +136,7 @@ p { margin: 0; }
 .w1 { width: 600px; left: 90px; top: 40px; z-index: 2; transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0) rotateY(-13deg) rotateX(5deg) rotateZ(1deg); }
 .w2 { width: 430px; left: 0; top: 330px; z-index: 4; transform: translate3d(calc(var(--mx) * 30px), calc(var(--my) * 20px), 0) rotateY(-13deg) rotateX(5deg) rotateZ(1deg); }
 .w3 { width: 400px; left: 330px; top: 285px; z-index: 3; transform: translate3d(calc(var(--mx) * 22px), calc(var(--my) * 16px), 0) rotateY(-13deg) rotateX(5deg) rotateZ(1deg); }
-.chip { position: absolute; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 14px; background: rgba(255, 255, 255, .96); color: var(--ink); font-weight: 600; font-size: .92rem; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .5); animation: bob 6s ease-in-out infinite; }
-.chip .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #ffffff; font-size: 1.1rem; }
-.chip small { display: block; font-weight: 400; color: var(--ink-2); font-size: .78rem; line-height: 1.2; }
 .c1 { left: 20px; top: 20px; } .c1 .ic { background: var(--good); }
-.c2 { right: 90px; top: 0; animation-delay: -2s; } .c2 .ic { background: var(--mag); }
-.c3 { right: 40px; bottom: 60px; animation-delay: -4s; } .c3 .ic { background: var(--pink); }
 .c4 { left: 250px; bottom: 6px; animation-delay: -1s; } .c4 .ic { background: #c0287a; }
 @keyframes bob { 50% { transform: translateY(-12px); } }
 .trades { margin-top: 56px; padding: 22px 0; border-top: 1px solid var(--line-d); overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000000 12%, #000000 88%, transparent); mask: linear-gradient(90deg, transparent, #000000 12%, #000000 88%, transparent); }
@@ -321,7 +316,6 @@ p { margin: 0; }
 .hero h1 .g::after { content: ""; position: absolute; left: 2%; right: 0; bottom: -.08em; height: .14em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C30 2 60 11 95 6 S160 3 198 7' stroke='%23c0287a' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .pill { display: none; }
 .sec-head { margin-bottom: 44px; }
-.chip { animation: none; border-radius: 10px; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .55); }
 .btn-primary, .nav .btn-primary { background: var(--mag); color: #fff; box-shadow: 0 10px 30px -10px rgba(192, 40, 122, .75), inset 0 1px 0 rgba(255, 255, 255, .25); }
 .bc, .stat, .pcard, .apc { border-radius: 14px; }
 .bc { box-shadow: none; } .bc:hover { transform: none; box-shadow: none; border-color: var(--mag); }
@@ -448,7 +442,6 @@ footer a { color: #ffffff; }
 .phn { position: absolute; z-index: 5; right: 20px; bottom: 30px; width: 190px; padding: 8px; border-radius: 32px; background: #12080d; box-shadow: var(--shadow-big), 0 0 0 1px rgba(255, 255, 255, .2); transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 18px), 0) rotateY(-9deg) rotateX(3deg); }
 .pfit { position: relative; overflow: hidden; border-radius: 24px; aspect-ratio: 390 / 780; background: #ffffff; }
 .pfit iframe { position: absolute; top: 0; left: 0; width: 390px; height: 780px; border: 0; transform-origin: 0 0; pointer-events: none; }
-.hero .c2 { left: 40px; top: 10px; right: auto; } .hero .c3 { left: 20px; bottom: 30px; right: auto; }
 .scap { position: absolute; left: 20px; bottom: -6px; font-size: .8rem; color: var(--on-d2); }
 
 .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -484,7 +477,7 @@ footer a { color: #ffffff; }
   .hero .stage { height: 360px; margin-right: 0; }
   .hero .w1 { width: 88%; left: 0; top: 10px; transform: none; }
   .phn { width: 112px; right: 0; bottom: 16px; padding: 5px; border-radius: 22px; transform: none; } .pfit { border-radius: 17px; }
-  .hero .c2 { display: none; } .hero .c3 { display: none; } .scap { left: 0; bottom: -18px; }
+  .scap { left: 0; bottom: -18px; }
   .hero h1 { font-size: clamp(2.2rem, 9vw, 2.8rem); }
   .stat { grid-template-columns: minmax(0, 1fr); }
   .stats.sm .stat { grid-template-columns: 72px minmax(0, 1fr); padding: 18px; gap: 14px; } .stats.sm .ring { width: 72px; height: 72px; } .stats.sm .ring b { font-size: 1.3rem; }
@@ -770,8 +763,6 @@ footer a { color: #ffffff; }
         <div class="old"><div class="oh"><b>Riverside Plumbing Co.</b><small>~*~ Welcome to our Website!!! ~*~</small></div><div class="on"><a>Home</a>|<a>About Us</a>|<a>Services</a>|<a>Links</a>|<a>Contact Us</a></div><div class="ob"><div class="oi">[ image ]</div><div><h4>Serving You Since 1998</h4><p>We are a family owned business. We do all kinds of plumbing jobs big or small. Please see our Contact Us page for our phone number.</p><p class="ou">Site under construction!</p><p>You are visitor # <span class="ctr">004127</span></p></div></div><div class="of">Best viewed in Internet Explorer 6 at 800x600 &middot; &copy; 2009</div></div>
         <span class="scanline"></span></div></div>
       <div class="phn"><div class="pfit"><iframe data-src="samples/plumbing/index.html" title="Sample plumbing website, phone view" tabindex="-1"></iframe></div></div>
-      <div class="chip c2"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span>One tap to call<small>Customers reach you fast</small></span></div>
-      <div class="chip c3"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><span>Built around what you sell<small>Your offer comes first</small></span></div>
       <p class="scap">A sample site we designed, for a made-up plumber. Hover it to see the old version.</p>
     </div>
   </div>
