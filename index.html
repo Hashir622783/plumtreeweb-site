@@ -680,6 +680,21 @@ footer a { color: #ffffff; }
 .glimpse.g2 .bb { right: -7%; bottom: -5%; width: 74%; }
 .pm-s .glimpse:hover .bb { transform: translateY(-10px) rotate(-2deg) scale(1.03); }
 @media (max-width: 700px) { .glimpse.g2 .bb { right: -13%; bottom: -10%; width: 84%; } }
+/* Laptop and desktop: hero and "Why it matters" at 85% size */
+@media (min-width: 1101px) {
+  .hero { padding-top: 104px; padding-bottom: 64px; }
+  .hero .wrap.top, .say .wrap { zoom: .85; }
+  .hero .wrap.top { max-width: calc(var(--wrap) / .85); padding: 0 33px; }
+  .hero .stage { margin-right: 0; }
+  .say { padding: 112px 0 104px; }
+}
+@media (min-width: 1101px) and (max-height: 640px) {
+  .hero { padding-top: 84px; padding-bottom: 40px; }
+  .hero .pill.hp { margin-bottom: 14px; }
+  .hero .lead { margin-top: 16px; }
+  .hero .hcta { margin-top: 22px; }
+  .say { padding: 84px 0 80px; }
+}
 @media (max-width: 700px) { .glimpse.g2::before { inset: 20px -22px -28px -7px; } .pm-s { gap: 14px; } .pm-s .gb span { display: none; } .pm-s .gc { flex-direction: column; align-items: flex-start; gap: 2px; } }
 .pcard.prem .fl .i { color: #d5f04b; }
 .pm-btn { margin-top: 26px; background: #f0ad24; color: #2b1610; }
@@ -1117,7 +1132,7 @@ footer a { color: #ffffff; }
     glow.addEventListener("pointermove", e => {
       if (!glow.classList.contains("built") || gtag.textContent !== "After") return;
       const r = glow.getBoundingClientRect(); glow.classList.remove("scan"); glow.classList.add("peek");
-      glow.style.setProperty("--px", (e.clientX - r.left) + "px"); glow.style.setProperty("--py", (e.clientY - r.top - 34) + "px");
+      const z = glow.currentCSSZoom || 1; glow.style.setProperty("--px", (e.clientX - r.left) / z + "px"); glow.style.setProperty("--py", ((e.clientY - r.top) / z - 34) + "px");
       tgt = 90; if (!praf) praf = requestAnimationFrame(anim);
     });
     glow.addEventListener("pointerleave", () => { tgt = 0; if (!praf) praf = requestAnimationFrame(anim); });
