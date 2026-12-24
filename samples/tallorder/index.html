@@ -46,10 +46,18 @@ a{color:inherit}
 .shade{position:absolute!important;inset:auto!important;left:22%!important;top:73%!important;width:60%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,8,2,.55),rgba(20,8,2,.22) 55%,transparent);}
 .js .js-hide{opacity:0}
 .ring{position:absolute;width:62%;left:50%;top:4%;overflow:visible;transform:translateX(-50%);opacity:0}
-.panel{position:relative;height:100vh;height:100svh;display:flex;align-items:center;padding-top:98px}
-.panel h1{font-size:clamp(3rem,7.4vw,7.2rem);max-width:7.2ch}
-.panel h2{font-size:clamp(2.7rem,6vw,5.9rem);max-width:8.4ch}
-.panel p{margin:24px 0 0;max-width:36ch;font-size:clamp(1.05rem,1.35vw,1.25rem)}
+.panel{position:relative;height:135vh;height:135svh}
+.p6{height:100vh;height:100svh}
+.panel .in{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:98px;overflow:hidden}
+.panel .in>i{position:absolute;right:-.04em;bottom:-.2em;font:400 23vw/1 Caprasimo,serif;letter-spacing:-.03em;opacity:.13;white-space:nowrap;pointer-events:none}
+.panel.p4 .in>i{font-size:20vw}
+.panel .wrap{position:relative}
+.facts{list-style:none;margin-top:26px;max-width:460px}
+.facts li{display:grid;grid-template-columns:8.2em 1fr;gap:14px;padding:9px 0;border-top:2px solid;font-size:1rem;line-height:1.35}
+.facts b{font-weight:800}
+.panel h1{font-size:clamp(3rem,min(7.4vw,11.5vh),7.2rem);max-width:7.2ch}
+.panel h2{font-size:clamp(2.6rem,min(5.6vw,10vh),5.6rem);max-width:8.4ch}
+.panel p{margin:22px 0 0;max-width:40ch;font-size:clamp(1.05rem,1.35vw,1.25rem)}
 .panel .btn{margin-top:28px}
 .p0{background:var(--mustard)}.p1{background:var(--ketchup);color:#fff1da}.p2{background:var(--pickle);color:#f4f3d9}.p3{background:var(--butter)}.p4{background:var(--onion)}.p5{background:var(--crust);color:#ffe9c4}.p6{background:var(--mustard)}
 
@@ -107,10 +115,12 @@ dialog[open]{animation:in .4s var(--ease)}@keyframes in{from{transform:translate
   .wrap{padding:0 20px}
   .nav ul{display:none}
   .l-only{display:none}.s-only{display:inline}
-  .panel{align-items:flex-start;padding-top:calc(98px + 4.5svh)}
+  .panel .in{align-items:flex-start;padding-top:calc(98px + 3.4svh)}
+  .panel .in>i{font-size:44vw;bottom:-.24em}.panel.p4 .in>i{font-size:31vw}
+  .facts{margin-top:14px}.facts li{padding:6px 0;font-size:.95rem;grid-template-columns:7.4em 1fr;gap:10px;border-top-width:1.5px}
   .panel h1{font-size:clamp(2.6rem,13.2vw,5rem);max-width:none}
-  .panel h2{font-size:clamp(2.5rem,12vw,4.4rem);max-width:9ch}
-  .panel p{margin-top:14px;font-size:1.03rem}
+  .panel h2{font-size:clamp(2.2rem,10.4vw,4.2rem);max-width:none}
+  .panel p{margin-top:12px;max-width:44ch;font-size:1.03rem}
   .panel .btn{margin-top:18px}
   .box{left:50%;width:min(124vw,66svh);top:auto;bottom:-3svh;transform:translateX(-50%)}
   .build{padding:76px 0}.build{padding-top:20px}.build .wrap{display:flex;flex-direction:column;align-items:stretch;gap:20px}
@@ -139,17 +149,17 @@ dialog[open]{animation:in .4s var(--ease)}@keyframes in{from{transform:translate
     <div class="rig" id="rig">
       <div class="shade" id="shade"></div>
       <div class="ly js-hide" id="plate"><img src="img/plate.webp" alt="" loading="lazy" style="left:7.467%;top:54.0%;width:85.067%;height:36.48%"></div>
-      <div class="whole" id="whole"><img src="img/burger.webp" alt="" width="1500" height="1250" fetchpriority="high"></div>
-      <div class="whole js-hide" id="full"><img src="img/full.webp" alt="" width="1500" height="1250" loading="lazy"></div>
+      <div class="whole" id="whole"><img src="img/burger.webp" alt="" width="1200" height="1000" fetchpriority="high"></div>
+      <div class="whole js-hide" id="full"><img src="img/full.webp" alt="" width="1200" height="1000" loading="lazy"></div>
     </div>
   </div></div></div>
-  <section class="panel p0"><div class="wrap"><h1>Stand back. It's a tall&nbsp;one.</h1><p>A third of a pound of beef and everything that belongs on top of it. Scroll down and we'll build you one.</p><a class="btn" href="#build">Build your own</a></div></section>
-  <section class="panel p1"><div class="wrap"><h2>Bun first. Always.</h2><p>Potato buns, baked in the morning and toasted in butter. Then our orange sauce. No, we won't tell you what's in it.</p></div></section>
-  <section class="panel p2"><div class="wrap"><h2>Beef, on its best behavior.</h2><p>Ground chuck, salt and a very hot iron. It sits on the lettuce, so your bun stays dry to the last bite.</p></div></section>
-  <section class="panel p3"><div class="wrap"><h2>One slice, melted properly.</h2><p>It goes on while the patty is still on the iron. If the corners don't droop, we start again.</p></div></section>
-  <section class="panel p4"><div class="wrap"><h2>Then the cold, crunchy stuff.</h2><p>Tomato, dill pickles and red onion, all cut that day. Hate pickles? Tell us. We'll try not to take it personally.</p></div></section>
-  <section class="panel p5"><div class="wrap"><h2>Lid on. Hands ready.</h2><p>Sesame on top, because a bald bun looks sad. You'll need both hands from here.</p></div></section>
-  <section class="panel p6"><div class="wrap"><h2>Eat it while it's hot.</h2><p>It won't stay this neat, and it isn't meant to.</p><a class="btn" href="#build">Now build yours</a></div></section>
+  <section class="panel p0"><div class="in"><i aria-hidden="true">tall</i><div class="wrap"><h1>Stand back. It's a tall&nbsp;one.</h1><p>A third of a pound of beef and everything that belongs on top of it. No towers held up by a stick, no gold leaf, no speech from the waiter. Scroll down and we'll build you one.</p><a class="btn" href="#build">Build your own</a></div></div></section>
+  <section class="panel p1"><div class="in"><i aria-hidden="true">bun</i><div class="wrap"><h2>Bun first. Always.</h2><p>Potato buns, baked in the morning and toasted in butter until the edges go crisp. A cold bun is just a sponge with ambition.</p><ul class="facts"><li><b>The bun</b><span>Potato, soft inside, never sweet</span></li><li><b>The toast</b><span>Butter side down, until golden</span></li><li><b>The sauce</b><span>Orange. Ask all you like, we're not telling</span></li></ul></div></div></section>
+  <section class="panel p2"><div class="in"><i aria-hidden="true">beef</i><div class="wrap"><h2>Beef, on its best behavior.</h2><p>Ground chuck, salt and a very hot iron. That's the whole recipe, and we didn't need a bigger one.</p><ul class="facts"><li><b>The cut</b><span>Chuck, ground here every morning</span></li><li><b>The heat</b><span>Hot iron, crisp edges, juicy middle</span></li><li><b>The lettuce</b><span>Sits underneath, so the bun stays dry</span></li></ul></div></div></section>
+  <section class="panel p3"><div class="in"><i aria-hidden="true">melt</i><div class="wrap"><h2>One slice, melted properly.</h2><p>It goes on while the patty is still on the iron. If the corners don't droop, we start again and somebody in the kitchen gets a free burger.</p><ul class="facts"><li><b>The cheese</b><span>American. It melts better, and we said it</span></li><li><b>The timing</b><span>On the iron, with the lid down</span></li><li><b>Extra slice?</b><span>Nobody has ever regretted it</span></li></ul></div></div></section>
+  <section class="panel p4"><div class="in"><i aria-hidden="true">crunch</i><div class="wrap"><h2>Cold, sharp and crunchy.</h2><p>Everything so far has been hot and rich. This is the part that stops you needing a nap.</p><ul class="facts"><li><b>Tomato</b><span>Sliced to order, salted once</span></li><li><b>Dill pickles</b><span>Five of them. Yes, we count</span></li><li><b>Red onion</b><span>Thin rings. Bring mints</span></li></ul></div></div></section>
+  <section class="panel p5"><div class="in"><i aria-hidden="true">lid</i><div class="wrap"><h2>Lid on. Hands&nbsp;ready.</h2><p>One gentle press so it all holds together, then it's yours. Knives and forks are available, but we will notice.</p><ul class="facts"><li><b>The top</b><span>Shiny, and covered in sesame</span></li><li><b>The grip</b><span>Both hands, thumbs underneath</span></li><li><b>The napkins</b><span>Take three. Then take two more</span></li></ul></div></div></section>
+  <section class="panel p6"><div class="in"><div class="wrap"><h2>Eat it while it's&nbsp;hot.</h2><p>It won't stay this neat, and it isn't meant to. Sit down, put the phone away, and we'll see you in about six minutes.</p><a class="btn" href="#build">Now build yours</a></div></div></section>
 </div>
 
 <section class="build" id="build"><div class="wrap">
@@ -197,33 +207,42 @@ dialog[open]{animation:in .4s var(--ease)}@keyframes in{from{transform:translate
   var rig=$('rig'),whole=$('whole'),full=$('full'),plate=$('plate'),shade=$('shade'),ring=$('ring');
   ring.removeAttribute('hidden');
   ring.innerHTML='<defs><path id="rp" d="M200 200m-160 0a160 160 0 1 1 320 0a160 160 0 1 1-320 0"/></defs><text font-family="Figtree" font-weight="700" font-size="27" letter-spacing="2" text-anchor="middle" fill="#2b1610"><textPath href="#rp" startOffset="25%">built to order, eaten in silence</textPath></text>';
-  var land={sauce:1,lettuce:1.88,patty:2.04,cheese:3,tomato:3.9,pickle:4.04,crown:5},tilt={sauce:3,lettuce:-9,patty:6,cheese:-10,tomato:9,pickle:-7,crown:8};
+  var land={sauce:1,lettuce:1.86,patty:2.04,cheese:3,tomato:3.86,pickle:4.04,crown:5},tilt={sauce:3,lettuce:-9,patty:6,cheese:-10,tomato:9,pickle:-7,crown:8};
   L.forEach(function(d,i){d.el=layer(d);d.i=i;rig.insertBefore(d.el,whole)});
-  var c01=function(v){return v<0?0:v>1?1:v},inn=function(v){return v*v},out=function(v){return 1-Math.pow(1-v,3)};
+  var c01=function(v){return v<0?0:v>1?1:v},inn=function(v){return v*v*(3-2*v)*v},out=function(v){return 1-Math.pow(1-v,4)};
   var story=$('top'),cur=-1,far=125,box=rig.parentNode;
-  function size(){far=Math.max(125,innerHeight/box.offsetHeight*100+15);wake()}
+  function size(){top0=story.getBoundingClientRect().top+scrollY;len=story.offsetHeight-innerHeight;far=Math.max(125,innerHeight/box.offsetHeight*100+15);wake()}
   function draw(t){
-    whole.style.opacity=t<.04?1:t>5.02&&t<5.95?c01((t-5.02)/.1):t>=5.95?1:0;
-    full.style.opacity=c01((t-5.9)/.08);
-    plate.style.opacity=t>5.2?1:0;plate.style.transform='translateY('+(1-out(c01((t-5.35)/.55)))*75+'%)';
+    whole.style.opacity=t<1?1-c01(t/.05):c01((t-5.06)/.12);
+    full.style.opacity=c01((t-5.84)/.14);
+    plate.style.opacity=t>5.2?1:0;plate.style.transform='translateY('+(1-out(c01((t-5.3)/.54)))*75+'%)';
     shade.style.opacity=1-c01((t-5.35)/.3);
     ring.style.opacity=c01((t-5.55)/.35);ring.style.transform='translateX(-50%) rotate('+((t-6)*120)+'deg)';
     /* keep the short stack near the middle, then settle as it grows */
-    rig.style.transform='translateY('+(-20*c01((t-.3)/.6)*(1-c01((t-1.2)/3.4)))+'%)';
+    rig.style.transform='translateY('+(-20*out(c01((t-.3)/.7))*(1-c01((t-1.2)/3.4)))+'%)';
     L.forEach(function(d){
       var y=0,r=0;
       if(d.k!=='heel'){
-        var up=inn(c01((t-(.06+(L.length-1-d.i)*.035))/.5)),D=land[d.k],dn=out(c01((t-(D-.56))/.48));
-        var off=t<D-.56?up:1-dn; y=-far*off; r=tilt[d.k]*off;
+        var up=inn(c01((t-(.05+(L.length-1-d.i)*.045))/.56)),D=land[d.k],dn=out(c01((t-(D-.62))/.64));
+        var off=t<D-.62?up:1-dn; y=-far*off; r=tilt[d.k]*off;
       }
-      d.el.style.transform='translateY('+y+'%) rotate('+(calm?0:r)+'deg)';
+      d.el.style.transform='translate3d(0,'+y.toFixed(3)+'%,0) rotate('+(calm?0:r).toFixed(3)+'deg)';
+      d.el.style.visibility=y<=-far+.01?'hidden':'visible';
     });
   }
-  function goal(){return c01(-story.getBoundingClientRect().top/(story.offsetHeight-innerHeight))*6}
-  var busy=false;
-  function tick(){var g=goal();cur=cur<0||calm?g:cur+(g-cur)*.16;if(Math.abs(g-cur)<.0015)cur=g;draw(cur);if(cur!==g)requestAnimationFrame(tick);else busy=false}
+  /* the burger glides after the scroll at the same speed on every screen (60 Hz, 120 Hz or a slow laptop) */
+  var top0=0,len=1,last=0,busy=false;
+  function goal(){return c01((scrollY-top0)/len)*6}
+  function tick(now){
+    var g=goal(),dt=Math.min(50,last?now-last:16);last=now;
+    cur=cur<0||calm?g:cur+(g-cur)*(1-Math.exp(-dt/130));
+    if(Math.abs(g-cur)<.0006)cur=g;
+    draw(cur);if(cur!==g)requestAnimationFrame(tick);else{busy=false;last=0}
+  }
   function wake(){if(!busy){busy=true;requestAnimationFrame(tick)}}
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',size);size();
+  /* unpack every picture early, so nothing stutters the first time it drops in */
+  rig.querySelectorAll('img').forEach(function(i){i.loading='eager';if(i.decode)i.decode().catch(function(){})});
 
   /* builder */
   var bx=$('bx'),has={cheese:1,lettuce:1,tomato:1,pickle:1},np=1,B=[];
