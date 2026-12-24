@@ -680,7 +680,11 @@ footer a { color: #ffffff; }
 .pm-s { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 22px; }
 .glimpse.g2 .gw { transform: rotate(-1.5deg); }
 .glimpse.g2:hover .gw { transform: rotate(0) scale(1.02); }
-.glimpse.g2 .gv img { animation-delay: -4s; }
+.glimpse.g2 .gv img { animation: none; }
+.gx { position: relative; }
+.glimpse.g2 .bb { position: absolute; right: -7%; bottom: -5%; width: 74%; height: auto; pointer-events: none; filter: drop-shadow(0 18px 16px rgba(43, 22, 16, .35)); transition: transform .5s var(--ease); }
+.glimpse.g2:hover .bb { transform: translateY(-10px) rotate(-2deg) scale(1.03); }
+@media (max-width: 700px) { .glimpse.g2 .bb { right: -13%; bottom: -10%; width: 84%; } }
 @media (max-width: 700px) { .glimpse.g2::before { inset: 20px -22px -28px -7px; } .pm-s { gap: 14px; } .pm-s .gb span { display: none; } .pm-s .gc { flex-direction: column; align-items: flex-start; gap: 2px; } }
 .pcard.prem .fl .i { color: #d5f04b; }
 .pm-btn { margin-top: 26px; background: #f0ad24; color: #2b1610; }
@@ -950,11 +954,12 @@ footer a { color: #ffffff; }
         <div class="pm-s">
         <a class="glimpse" href="samples/lowfern/index.html" target="_blank" rel="noopener">
           <div class="gw"><div class="gb"><i></i><i></i><i></i><span>lowferncoffee.example</span></div><div class="gv"><img src="samples/lowfern/glimpse.webp" alt="Scrolling preview of a Premium sample site for a made-up coffee shop" width="640" height="2400" loading="lazy"></div></div>
-          <div class="gc"><span>Coffee shop sample</span><b>Open &rarr;</b></div>
+          <div class="gc"><span>Coffee sample</span><b>Open &rarr;</b></div>
         </a>
         <a class="glimpse g2" href="samples/tallorder/index.html" target="_blank" rel="noopener">
-          <div class="gw"><div class="gb"><i></i><i></i><i></i><span>tallorder.example</span></div><div class="gv"><img src="samples/tallorder/glimpse.webp" alt="Scrolling preview of a Premium sample site for a made-up burger restaurant" width="640" height="2400" loading="lazy"></div></div>
-          <div class="gc"><span>Burger place sample</span><b>Open &rarr;</b></div>
+          <div class="gx"><div class="gw"><div class="gb"><i></i><i></i><i></i><span>tallorder.example</span></div><div class="gv"><img src="samples/tallorder/glimpse.webp" alt="" width="1280" height="800" loading="lazy"></div></div>
+          <img class="bb" src="samples/tallorder/img/burger.webp" alt="Premium sample site for a made-up burger restaurant, with a full burger" width="1500" height="1250" loading="lazy"></div>
+          <div class="gc"><span>Burger sample</span><b>Open &rarr;</b></div>
         </a>
         </div>
       </div>
