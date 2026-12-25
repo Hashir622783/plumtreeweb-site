@@ -1,0 +1,19 @@
+/* Page-to-page fade and soft opening answers. The rest of the movement is in flow.js */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: flow-out .28s ease both; }
+  ::view-transition-new(root) { animation: flow-in .5s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes flow-out { to { opacity: 0; } }
+  @keyframes flow-in { from { opacity: 0; transform: translateY(14px); } }
+
+  :root { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; opacity: 0; overflow: clip; transition: height .5s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, content-visibility .5s allow-discrete; }
+  .faq details[open]::details-content { height: auto; opacity: 1; }
+
+  .fl-wait { opacity: 0; }
+  @supports (animation-timeline: view()) {
+    .fl-drift { overflow: clip; }
+    .fl-drift > img { animation: fl-drift linear both; animation-timeline: view(); scale: 1.12; }
+    @keyframes fl-drift { from { translate: 0 -5%; } to { translate: 0 5%; } }
+  }
+}
