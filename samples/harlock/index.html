@@ -11,6 +11,7 @@
 <link rel="preload" href="img/hero-sketch.webp" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:Mona;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/mona.woff2) format('woff2')}
+@font-face{font-family:Pen;font-weight:400;font-display:swap;src:url(fonts/pen.woff2) format('woff2')}
 :root{--paper:#eeede8;--ink:#1a1b18;--ink-2:#55584f;--mute:#b3b2ac;--forest:#213a20;--deep:#15260f;--lime:#cfe23c;--cream:#f0f0e8;--r:18px;--ease:cubic-bezier(.2,.7,.1,1);--bar:30px;--pad:5.6vw}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -108,7 +109,7 @@ h2{font-size:clamp(28px,3.1vw,56px)}
 .strip.on{flex-grow:4.75;cursor:default}
 .strip img{position:absolute;left:50%;top:0;height:100%;width:100%;min-width:47vw;max-width:none;transform:translateX(-50%);object-fit:cover;filter:grayscale(1) brightness(.66);transition:filter .8s}.strip.on img{filter:none}
 .v{position:absolute;left:50%;bottom:20px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:clamp(15px,1.4vw,24px);font-weight:500;font-stretch:108%;white-space:nowrap;transition:opacity .3s}.v b{color:var(--lime);margin-bottom:12px;font-weight:600}.strip.on .v{opacity:0}
-.strip::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(to top,rgba(14,18,8,.86),transparent);opacity:0;transition:opacity .5s}.strip.on::after{opacity:1}
+.strip::after{content:"";position:absolute;inset:18% 0 0;background:linear-gradient(to top,rgba(14,18,8,.86),transparent);opacity:0;transition:opacity .5s}.strip.on::after{opacity:1}
 .sb{position:absolute;z-index:2;left:0;bottom:0;width:40vw;padding:22px;opacity:0;visibility:hidden;transition:opacity .2s}.strip.on .sb{opacity:1;visibility:visible;transition:opacity .5s .4s}
 .sb small{font-size:12.5px}.sb h3{font-size:clamp(25px,2.6vw,44px)}.sb p{max-width:44ch;margin:7px 0 14px;color:#e6e8dc}
 
@@ -145,7 +146,7 @@ details{font-size:13px}summary{cursor:pointer;padding:8px 0}details a{text-decor
   .hero .fade{background:linear-gradient(to top,var(--paper) 30%,rgba(238,237,232,0) 62%)}
   .statement{padding:60px 0 70px}.statement .eb{margin-bottom:58px}#st{font-size:clamp(20px,5.5vw,32px)}
   .sticker{font-size:12.5px;left:0!important;right:auto!important;top:-48px!important}.sticker.k{left:auto!important;right:0!important;top:auto!important;bottom:-52px}.sticker:last-child{left:0!important;top:auto!important;bottom:-50px!important}
-  .strip::after{inset:12% 0 0}
+  .strip::after{inset:4% 0 0}
   .head{flex-wrap:wrap;gap:12px 30px}
   .ring{--cw:62vw;margin-top:4px}
   .process{height:360vh}
@@ -168,6 +169,20 @@ details{font-size:13px}summary{cursor:pointer;padding:8px 0}details a{text-decor
 }
 @media (min-width:901px) and (max-height:640px){.work{padding:2vh 0 7vh}.ring{height:calc(var(--cw)*1.28);margin-top:0}.cta .wrap{padding-top:84px;padding-bottom:60px}.pbar{margin-top:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}html{scroll-behavior:auto}.load{display:none}}
+
+/* notes in the builder's own handwriting */
+.hand{font:400 27px/1.05 Pen,cursive;letter-spacing:0;color:#2c4fa3;display:block;width:max-content;max-width:100%;transform:rotate(-2.5deg);transform-origin:0 50%}
+.hand svg{display:inline-block;width:58px;height:27px;margin-left:9px;vertical-align:-8px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hero .hand{margin-bottom:16px;position:relative;font-size:30px}
+.hero .hand::before{content:"";position:absolute;z-index:-1;inset:-22px -30px;background:radial-gradient(closest-side,rgba(238,237,232,.96) 45%,rgba(238,237,232,0))}
+.head .hand,.cta .hand{margin-top:16px}
+.ptext .hand,.cta .hand,.sb .hand{color:var(--lime)}
+.ptext .hand{font-size:clamp(27px,2.2vw,36px);margin-top:20px;line-height:1.05;max-width:none}
+.sb h3,.sb p,.sb small{text-shadow:0 1px 12px rgba(14,18,8,.6)}
+.sb .hand{font-size:26px;margin:0 0 14px}
+.head .hand{color:#2c4fa3;max-width:100%}
+.cta .un{position:relative;white-space:nowrap}.cta .un svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.24em;fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;overflow:visible}
+@media (max-width:900px){.hand{font-size:25px}.hero .hand{margin-bottom:12px}.ptext .hand{margin-top:12px;font-size:25px}.hand .far{display:none}}
 </style>
 <noscript><style>.w>span{transform:none!important}.load{display:none}.hero{background:url(img/hero-sketch.webp) center/cover}</style></noscript>
 <link rel="stylesheet" href="/flow.css"></head>
@@ -188,6 +203,7 @@ details{font-size:13px}summary{cursor:pointer;padding:8px 0}details a{text-decor
   <canvas id="cv" role="img" aria-label="Pencil drawing of a modern two-storey house with wood siding and big windows that turns into the real photo where you move the cursor"></canvas>
   <div class="fade"></div>
   <div class="wrap">
+    <p class="hand">drawn first, then built<svg viewBox="0 0 74 34" aria-hidden="true"><path d="M3 28C24 30 48 22 62 4"/><path d="M50 8c5-2 9-3 12-4 1 4 2 9 2 13"/></svg></p>
     <h1 data-split>You bring the lot | and a rough idea. We | draw it and build it.</h1>
     <div class="ctas"><a class="pill green" href="#book">Book a site visit <svg aria-hidden="true"><use href="#ar"/></svg></a><a class="pill line" href="#work">See projects</a></div>
   </div>
@@ -202,7 +218,7 @@ details{font-size:13px}summary{cursor:pointer;padding:8px 0}details a{text-decor
 </div></section>
 
 <section class="work" id="work">
-  <div class="wrap head"><div><h2>Our best work</h2><p>Homes and buildings we’ve finished, and the ones we’d show our own parents.</p></div>
+  <div class="wrap head"><div><h2>Our best work</h2><p>Homes and buildings we’ve finished, and the ones we’d show our own parents.</p><p class="hand">ask, and we'll drive you past one<svg viewBox="0 0 74 34" aria-hidden="true"><path d="M3 7C28 3 50 9 55 30"/><path d="M46 21c3 4 6 7 9 9 2-4 4-8 5-12"/></svg></p></div>
     <div class="arrows"><button type="button" aria-label="Previous project" data-d="-1"><svg style="transform:scaleX(-1)"><use href="#ar"/></svg></button><button type="button" aria-label="Next project" data-d="1"><svg><use href="#ar"/></svg></button></div></div>
   <div class="ring" id="ring" tabindex="0" role="group" aria-label="Projects, use the left and right arrow keys"></div>
   <div class="cap" aria-live="polite"><p class="eb" id="ck"></p><strong class="lt" id="ct"></strong><span class="prog"><span id="cn"></span><i><b id="cb"></b></i><span>08</span></span><p>Drag, swipe or use the arrows.</p></div>
@@ -217,10 +233,10 @@ details{font-size:13px}summary{cursor:pointer;padding:8px 0}details a{text-decor
   <div><p class="eb">How we build your project</p>
     <div class="steps" id="steps"><button type="button">Sketch</button><button type="button">Plan</button><button type="button">Detail</button><button type="button">Build</button></div>
     <div class="ptext" id="pt">
-      <article><h3 class="lt">Sketch</h3><p>We walk your lot, ask how you live and what you can spend, then draw the first ideas by hand.</p></article>
-      <article><h3 class="lt">Plan</h3><p>Floor plans to scale, so you can move a wall while it’s still a pencil line.</p></article>
-      <article><h3 class="lt">Detail</h3><p>Materials, permits and a written price. Nothing gets ordered until you’ve signed it off.</p></article>
-      <article><h3 class="lt">Build</h3><p>We pour, frame and finish, and walk the site with you every Friday until you have the keys.</p></article>
+      <article><h3 class="lt">Sketch</h3><p>We walk your lot, ask how you live and what you can spend, then draw the first ideas by hand.</p><p class="hand">bring photos of houses you like</p></article>
+      <article><h3 class="lt">Plan</h3><p>Floor plans to scale, so you can move a wall while it’s still a pencil line.</p><p class="hand">erasers are free, walls aren't</p></article>
+      <article><h3 class="lt">Detail</h3><p>Materials, permits and a written price. Nothing gets ordered until you’ve signed it off.</p><p class="hand">no surprise bills, ever</p></article>
+      <article><h3 class="lt">Build</h3><p>We pour, frame and finish, and walk the site with you every Friday until you have the keys.</p><p class="hand">wear boots on Fridays</p></article>
     </div>
     <div class="pbar"><span><i id="pf"></i></span><span id="pn"></span></div></div>
 </div></div></section>
@@ -228,17 +244,17 @@ details{font-size:13px}summary{cursor:pointer;padding:8px 0}details a{text-decor
 <section class="services" id="services"><div class="wrap">
   <div class="head"><h2>What we build</h2><p>Pick one to see what it covers. Not sure what you need yet? Book a site visit and we’ll tell you.</p></div>
   <div class="strips" id="strips">
-    <div class="strip on" role="button" tabindex="0"><img src="img/w-homes.webp" alt="" loading="lazy"><span class="v"><b>01</b>New homes</span><div class="sb"><small>01 / 05</small><h3 class="lt">New homes</h3><p>From an empty lot to a finished house, with the design, permits and landscaping included.</p><a class="pill lime" href="#book">Plan a new home <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
-    <div class="strip" role="button" tabindex="0"><img src="img/w-additions.webp" alt="" loading="lazy"><span class="v"><b>02</b>Additions</span><div class="sb"><small>02 / 05</small><h3 class="lt">Additions</h3><p>More room without moving. We match your brick and roofline, and you can stay in the house.</p><a class="pill lime" href="#book">Plan an addition <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
-    <div class="strip" role="button" tabindex="0"><img src="img/w-kitchens.webp" alt="" loading="lazy"><span class="v"><b>03</b>Kitchens</span><div class="sb"><small>03 / 05</small><h3 class="lt">Kitchens</h3><p>Cabinets, stone, plumbing and lighting, all handled by our own crew.</p><a class="pill lime" href="#book">Plan a kitchen <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
-    <div class="strip" role="button" tabindex="0"><img src="img/w-outdoor.webp" alt="" loading="lazy"><span class="v"><b>04</b>Landscape</span><div class="sb"><small>04 / 05</small><h3 class="lt">Landscape</h3><p>Terraces, steps, pergolas and planting, built with the house instead of after it.</p><a class="pill lime" href="#book">Plan a garden <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
-    <div class="strip" role="button" tabindex="0"><img src="img/w-commercial.webp" alt="" loading="lazy"><span class="v"><b>05</b>Commercial</span><div class="sb"><small>05 / 05</small><h3 class="lt">Commercial</h3><p>Offices, shops and public buildings, on a schedule you can plan your opening around.</p><a class="pill lime" href="#book">Plan a building <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
+    <div class="strip on" role="button" tabindex="0"><img src="img/w-homes.webp" alt="" loading="lazy"><span class="v"><b>01</b>New homes</span><div class="sb"><small>01 / 05</small><h3 class="lt">New homes</h3><p>From an empty lot to a finished house, with the design, permits and landscaping included.</p><p class="hand">we do the paperwork too</p><a class="pill lime" href="#book">Plan a new home <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
+    <div class="strip" role="button" tabindex="0"><img src="img/w-additions.webp" alt="" loading="lazy"><span class="v"><b>02</b>Additions</span><div class="sb"><small>02 / 05</small><h3 class="lt">Additions</h3><p>More room without moving. We match your brick and roofline, and you can stay in the house.</p><p class="hand">we sweep up every night</p><a class="pill lime" href="#book">Plan an addition <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
+    <div class="strip" role="button" tabindex="0"><img src="img/w-kitchens.webp" alt="" loading="lazy"><span class="v"><b>03</b>Kitchens</span><div class="sb"><small>03 / 05</small><h3 class="lt">Kitchens</h3><p>Cabinets, stone, plumbing and lighting, all handled by our own crew.</p><p class="hand">measure twice, cut once</p><a class="pill lime" href="#book">Plan a kitchen <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
+    <div class="strip" role="button" tabindex="0"><img src="img/w-outdoor.webp" alt="" loading="lazy"><span class="v"><b>04</b>Landscape</span><div class="sb"><small>04 / 05</small><h3 class="lt">Landscape</h3><p>Terraces, steps, pergolas and planting, built with the house instead of after it.</p><p class="hand">plant trees first, they're slow</p><a class="pill lime" href="#book">Plan a garden <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
+    <div class="strip" role="button" tabindex="0"><img src="img/w-commercial.webp" alt="" loading="lazy"><span class="v"><b>05</b>Commercial</span><div class="sb"><small>05 / 05</small><h3 class="lt">Commercial</h3><p>Offices, shops and public buildings, on a schedule you can plan your opening around.</p><p class="hand">we can work nights</p><a class="pill lime" href="#book">Plan a building <svg aria-hidden="true"><use href="#ar"/></svg></a></div></div>
   </div>
 </div></section>
 
 <section class="cta" id="book"><img src="img/cta.webp" alt="" loading="lazy"><div class="wrap">
-  <div><p class="eb">Start your project</p><h2 class="lt">Thinking of building? Let’s walk your site.</h2><p>Tell us where it is and what you have in mind. We’ll call you back, look at the ground together and give you an honest price range.</p>
-    <dl><div><dt class="eb">Call</dt><dd><a href="tel:+16145550142">(614) 555-0142</a></dd></div><div><dt class="eb">Email</dt><dd>hello@example.com</dd></div></dl></div>
+  <div><p class="eb">Start your project</p><h2 class="lt">Thinking of building? Let’s <span class="un">walk your site.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M3 8C70 2 160 3 297 5 220 6 150 8 96 11"/></svg></span></h2><p>Tell us where it is and what you have in mind. We’ll call you back, look at the ground together and give you an honest price range.</p>
+    <dl><div><dt class="eb">Call</dt><dd><a href="tel:+16145550142">(614) 555-0142</a></dd></div><div><dt class="eb">Email</dt><dd>hello@example.com</dd></div></dl><p class="hand">or just call, Tom picks up</p></div>
   <form class="form" id="form"><h3 class="lt">Book a site visit</h3>
     <label for="f1">Your name</label><input id="f1" autocomplete="name" required>
     <label for="f2">Phone</label><input id="f2" type="tel" autocomplete="tel" required>
