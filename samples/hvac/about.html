@@ -58,9 +58,10 @@ header.h nav{display:flex;gap:24px}header.h nav a{text-decoration:none;font-weig
 .t td.f{font-family:var(--mono);font-size:1.05rem}
 @media(max-width:900px){.hero .wrap,.duo,.rules,.club{grid-template-columns:minmax(0,1fr)}header.h nav{display:none}}
 @media(max-width:560px){.t th:nth-child(3),.t td:nth-child(3){display:none}.util .wrap span:first-child{display:none}}
-/* Laptop and desktop: whole page at 80% size (H, Dec 25). --f keeps small text at 12px or more */
+/* Laptop and desktop: whole page at 90% size, using the full width (H, Dec 25). --f keeps small text at 12px or more */
 @media (min-width: 1101px) {
-  body { zoom: .8; --f: 15.2px; }
+  body { zoom: .9; --f: 13.6px; }
+  .wrap { max-width: min(calc(92vw / .9), 1480px); }
 }
 </style></head><body>
 <div class="concept">Concept site by Plumtree Web. Northfield Heating & Air is a made-up business and the photos are AI-generated.</div>

@@ -27,9 +27,10 @@ a { color: var(--plum); }
 footer { border-top: 1px solid var(--line); text-align: center; padding: 24px; font-size: max(.9rem, var(--f, 0px)); color: var(--ink-2); }
 :focus-visible { outline: 3px solid var(--mag); outline-offset: 3px; }
 
-/* Laptop and desktop: whole page at 80% size (H, Dec 25). --f keeps small text at 12px or more */
+/* Laptop and desktop: whole page at 90% size, using the full width (H, Dec 25). --f keeps small text at 12px or more */
 @media (min-width: 1101px) {
-  body { zoom: .8; --f: 15.2px; }
+  body { zoom: .9; --f: 13.6px; }
+  .wrap { max-width: min(calc(92vw / .9), 1360px); }
 }
 </style>
 <script src="/px.js" defer></script>

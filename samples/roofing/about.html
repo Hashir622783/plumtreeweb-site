@@ -54,9 +54,10 @@ header.h nav{display:flex;gap:24px}header.h nav a{text-decoration:none;font-weig
 .band{background:var(--accent);color:#fff}.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding-top:48px;padding-bottom:48px}.band h2{color:#fff}.band .btn{background:#fff;color:var(--accent)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:minmax(0,1fr);gap:22px}.rows div{grid-template-columns:minmax(0,1fr)}.rows em{text-align:left}header.h nav{display:none}}
 @media(max-width:560px){.t th:nth-child(4),.t td:nth-child(4){display:none}.util .wrap span:first-child{display:none}}
-/* Laptop and desktop: whole page at 80% size (H, Dec 25). --f keeps small text at 12px or more */
+/* Laptop and desktop: whole page at 90% size, using the full width (H, Dec 25). --f keeps small text at 12px or more */
 @media (min-width: 1101px) {
-  body { zoom: .8; --f: 15.2px; }
+  body { zoom: .9; --f: 13.6px; }
+  .wrap { max-width: min(calc(92vw / .9), 1480px); }
 }
 </style></head><body>
 <div class="concept">Concept site by Plumtree Web. Ridgeline Roofing is a made-up business and the photos are AI-generated.</div>
