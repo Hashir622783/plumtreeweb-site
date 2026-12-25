@@ -58,6 +58,10 @@ header.h nav{display:flex;gap:24px}header.h nav a{text-decoration:none;font-weig
 .t td.f{font-family:var(--mono);font-size:1.05rem}
 @media(max-width:900px){.hero .wrap,.duo,.rules,.club{grid-template-columns:minmax(0,1fr)}header.h nav{display:none}}
 @media(max-width:560px){.t th:nth-child(3),.t td:nth-child(3){display:none}.util .wrap span:first-child{display:none}}
+/* Photo behind the first screen: fades into the hero colour on laptops, sits on top on phones */
+.hero{position:relative;isolation:isolate}.hero .hph{position:absolute;z-index:-1;inset:0 0 0 auto;width:66%;overflow:hidden}.hero .hph img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.hero .hph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff 2%,#ffffffd9 22%,#ffffff40 52%,#ffffff00 75%)}
+@media(max-width:900px){.hero .hph img{object-position:50% 30%}.hero .hph{position:relative;width:100%;height:220px;inset:auto}.hero .hph::after{background:linear-gradient(0deg,#ffffff,#ffffff00 45%)}.hero:not(.sub){padding-top:0}.hero .hph+.wrap{padding-top:22px}}
 /* Laptop and desktop: whole page at 90% size, using the full width (H, Dec 25). --f keeps small text at 12px or more */
 @media (min-width: 1101px) {
   body { zoom: .9; --f: 13.6px; }
@@ -66,7 +70,7 @@ header.h nav{display:flex;gap:24px}header.h nav a{text-decoration:none;font-weig
 </style></head><body>
 <div class="concept">Concept site by Plumtree Web. Northfield Heating & Air is a made-up business and the photos are AI-generated.</div>
 <div class="util"><div class="wrap"><span>Licensed and insured. OH HVAC #20487 (made up)</span><span>24-hour emergency service <b>(555) 010-0188</b></span></div></div>
-<header class="h"><div class="wrap"><a class="logo" href="index.html"><i></i>Northfield</a><nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="btn" href="tel:5550100188">Call now</a></div></header><main><section class="hero"><div class="wrap"><div><h1>Furnace out or AC dead? A technician today, priced before we start.</h1>
+<header class="h"><div class="wrap"><a class="logo" href="index.html"><i></i>Northfield</a><nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="btn" href="tel:5550100188">Call now</a></div></header><main><section class="hero"><div class="hph"><picture><source media="(min-width:901px)" srcset="img/condenser.webp"><img src="img/tech-b.webp" alt="" width="1200" height="675"></picture></div><div class="wrap"><div><h1>Furnace out or AC dead? A technician today, priced before we start.</h1>
 <p class="lead">Northfield has kept Franklin County homes comfortable since 1998. The diagnostic is $89, and we take it off the repair if you go ahead.</p>
 <a class="btn" href="tel:5550100188">Call for same-day service</a><a class="ph" href="tel:5550100188">(555) 010-0188</a></div>
 <div class="panel"><h3>Pick a time for a visit</h3><p>Open slots right now. This demo doesn't book anything.</p><div class="slots" data-slots>

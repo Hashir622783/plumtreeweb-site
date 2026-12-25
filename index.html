@@ -474,10 +474,12 @@ footer a { color: #ffffff; }
   .wrap { padding: 0 20px; }
   .band { padding: 80px 0; }
   .nav a.l { display: none; }
-  .hero .stage { height: 360px; margin-right: 0; }
-  .hero .w1 { width: 88%; left: 0; top: 10px; transform: none; }
-  .phn { width: 112px; right: 0; bottom: 16px; padding: 5px; border-radius: 22px; transform: none; } .pfit { border-radius: 17px; }
-  .scap { left: 0; bottom: -18px; }
+  .hero .stage { height: auto; margin: 8px 0 0; padding-bottom: 56px; perspective: none; }
+  .hero .w1 { position: relative; width: 100%; left: 0; top: 0; transform: none; }
+  .hero .w1 .bar span:not(.glow-tag) { max-width: 52%; }
+  .hero .phn { width: 27%; right: 10px; bottom: 22px; padding: 4px; border-radius: 18px; transform: none; } .hero .pfit { border-radius: 14px; }
+  .hero .scap { left: 0; right: 34%; bottom: 0; line-height: 1.35; }
+  .hov { display: none; }
   .hero h1 { font-size: clamp(2.2rem, 9vw, 2.8rem); }
   .stat { grid-template-columns: minmax(0, 1fr); }
   .stats.sm .stat { grid-template-columns: 72px minmax(0, 1fr); padding: 18px; gap: 14px; } .stats.sm .ring { width: 72px; height: 72px; } .stats.sm .ring b { font-size: 1.3rem; }
@@ -739,6 +741,7 @@ footer a { color: #ffffff; }
   .sec-head > .pill { grid-column: 1 / -1; justify-self: start; }
   .sec-head > h2 { max-width: 20ch; }
   #samples .sec-head .lead, #deliver .sec-head .lead, #build .sec-head .lead, #trades .sec-head .lead { margin: 0 0 6px; }
+  #trades .sec-head .lead { white-space: nowrap; justify-self: end; }
   #pricing .sec-head { max-width: none; } #pricing .sec-head > h2 { max-width: none; }
 
   /* Why it matters: the old site on one side, the new one on the other */
@@ -854,7 +857,7 @@ footer a { color: #ffffff; }
         <div class="old"><div class="oh"><b>Riverside Plumbing Co.</b><small>~*~ Welcome to our Website!!! ~*~</small></div><div class="on"><a>Home</a>|<a>About Us</a>|<a>Services</a>|<a>Links</a>|<a>Contact Us</a></div><div class="ob"><div class="oi">[ image ]</div><div><h4>Serving You Since 1998</h4><p>We are a family owned business. We do all kinds of plumbing jobs big or small. Please see our Contact Us page for our phone number.</p><p class="ou">Site under construction!</p><p>You are visitor # <span class="ctr">004127</span></p></div></div><div class="of">Best viewed in Internet Explorer 6 at 800x600 &middot; &copy; 2009</div></div>
         <span class="scanline"></span></div></div>
       <div class="phn"><div class="pfit"><iframe data-src="samples/plumbing/index.html" title="Sample plumbing website, phone view" tabindex="-1"></iframe></div></div>
-      <p class="scap">A sample site we designed, for a made-up plumber. Hover it to see the old version.</p>
+      <p class="scap">A sample site we designed, for a made-up plumber. <span class="hov">Hover it to see the old version.</span></p>
     </div>
   </div>
 </section>
@@ -992,7 +995,7 @@ footer a { color: #ffffff; }
 
 <section class="band" id="trades">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Built for your trade.</h2><p class="lead">Every trade gets calls differently. Pick yours to see what we build in, and why.</p></div>
+    <div class="sec-head rv"><h2>Built for your trade.</h2><p class="lead">Pick your trade to see what we build in.</p></div>
     <div class="tcards rv">
       <a class="tcard" href="/plumber-websites/"><div class="tshot"><img src="img/trade-plumbing.webp" alt="" width="1000" height="563" loading="lazy"></div><h3>Plumber websites</h3><p>For the 2 a.m. leak: your number first, a page for each job, quote requests with photos.</p><span>See plumber websites &rarr;</span></a>
       <a class="tcard" href="/roofing-websites/"><div class="tshot"><img src="img/trade-roofing.webp" alt="" width="1000" height="563" loading="lazy"></div><h3>Roofing websites</h3><p>For the homeowner comparing three quotes: inspection requests, storm pages, real project photos.</p><span>See roofing websites &rarr;</span></a>
