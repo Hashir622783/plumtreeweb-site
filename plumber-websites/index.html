@@ -136,9 +136,18 @@ footer .small { grid-column:1/-1; border-top:1px solid var(--line-d); padding-to
 footer a { overflow-wrap:anywhere; }
 @media (max-width:420px) { footer .wrap { grid-template-columns:minmax(0,1fr); } }
 
-/* Laptop and desktop: whole page at 80% size (H, Dec 25). --f keeps small text at 12px or more */
+.hshot { display: none; }
+@media (max-width: 1100px) {
+  .hero { display: flex; flex-direction: column; padding-bottom: 0; }
+  .hero > .wrap { width: 100%; }
+  .hshot { display: block; order: 2; width: calc(100% - 40px); max-width: 620px; height: auto; margin: 36px auto -28px; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+}
+/* Laptop and desktop: whole page at 90% size, using the full width (H, Dec 25). --f keeps small text at 12px or more */
 @media (min-width: 1101px) {
-  body { zoom: .8; --f: 15.2px; }
+  body { zoom: .9; --f: 13.6px; }
+  .hero h1 { max-width: 17ch; } .hero .lead { max-width: 50ch; }
+  .hshot { display: block; position: absolute; z-index: -1; right: -3vw; top: 84px; width: 41vw; height: auto; transform: rotate(-4deg); border-radius: 10px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .14); }
+  .wrap { max-width: min(calc(92vw / .9), 1360px); }
 }
 </style>
 <script src="/px.js" defer></script>
@@ -147,7 +156,7 @@ footer a { overflow-wrap:anywhere; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.webp" alt="" width="34" height="34">Plumtree Web</a><a class="l" href="/plumber-websites/" aria-current="page">Plumbers</a><a class="l" href="/roofing-websites/">Roofers</a><a class="l" href="/hvac-websites/">HVAC</a><a class="l" href="/pricing/">Pricing</a><a class="l" href="/guides/">Guides</a><a class="l" href="/about/">About</a><details class="mm"><summary>Menu</summary><div class="mmp"><a href="/">Home</a><a href="/plumber-websites/">Plumber websites</a><a href="/roofing-websites/">Roofing websites</a><a href="/hvac-websites/">HVAC websites</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/about/">About</a></div></details><a class="btn btn-primary" href="/#contact">Free demo</a></div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><img class="hshot" src="/img/trade-plumbing.webp" alt="" width="1000" height="563"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Plumbing websites</nav>
 <span class="kick">Websites for plumbers</span>
 <h1>Plumber websites built for the 2&nbsp;a.m. leak.</h1>
