@@ -112,10 +112,11 @@ p { margin: 0; }
 /* Hero */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 148px 0 0; background: var(--d0); color: var(--on-d); }
 .mesh { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.mesh i { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; animation: drift 22s ease-in-out infinite alternate; }
-.mesh i:nth-child(1) { width: 62vw; height: 62vw; left: -14vw; top: -26vw; background: radial-gradient(circle, rgba(120, 24, 72, .95), transparent 65%); }
-.mesh i:nth-child(2) { width: 52vw; height: 52vw; right: -16vw; top: -4vw; background: radial-gradient(circle, rgba(192, 40, 122, .55), transparent 65%); animation-duration: 28s; animation-delay: -6s; }
-.mesh i:nth-child(3) { width: 46vw; height: 46vw; right: 12vw; bottom: -26vw; background: radial-gradient(circle, rgba(255, 143, 192, .28), transparent 65%); animation-duration: 25s; animation-delay: -12s; }
+.mesh i { position: absolute; border-radius: 50%; will-change: transform; animation: drift 22s ease-in-out infinite alternate; }
+.mesh i:nth-child(1) { width: 62vw; height: 62vw; left: -14vw; top: -26vw; background: radial-gradient(circle closest-side, rgba(120, 24, 72, 0.855) 0%, rgba(120, 24, 72, 0.741) 22%, rgba(120, 24, 72, 0.475) 46%, rgba(120, 24, 72, 0.19) 72%, rgba(120, 24, 72, 0.048) 90%, transparent); }
+.mesh i:nth-child(2) { width: 52vw; height: 52vw; right: -16vw; top: -4vw; background: radial-gradient(circle closest-side, rgba(192, 40, 122, 0.495) 0%, rgba(192, 40, 122, 0.429) 22%, rgba(192, 40, 122, 0.275) 46%, rgba(192, 40, 122, 0.11) 72%, rgba(192, 40, 122, 0.028) 90%, transparent); animation-duration: 28s; animation-delay: -6s; }
+.mesh i:nth-child(3) { width: 46vw; height: 46vw; right: 12vw; bottom: -26vw; background: radial-gradient(circle closest-side, rgba(255, 143, 192, 0.252) 0%, rgba(255, 143, 192, 0.218) 22%, rgba(255, 143, 192, 0.14) 46%, rgba(255, 143, 192, 0.056) 72%, rgba(255, 143, 192, 0.014) 90%, transparent); animation-duration: 25s; animation-delay: -12s; }
+@media (max-width: 760px) { .mesh i { scale: 1.9; opacity: .55; } }
 @keyframes drift { to { transform: translate3d(6vw, 4vw, 0) scale(1.12); } }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask: radial-gradient(70% 60% at 60% 30%, #000000, transparent); mask: radial-gradient(70% 60% at 60% 30%, #000000, transparent); }
 .hero .wrap.top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: center; }
@@ -165,7 +166,7 @@ p { margin: 0; }
 
 /* Journey */
 .journey { position: relative; overflow: hidden; isolation: isolate; }
-.journey::before { content: ""; position: absolute; width: 60vw; height: 60vw; right: -20vw; top: 0; z-index: -1; background: radial-gradient(circle, rgba(172, 42, 107, .35), transparent 65%); filter: blur(60px); }
+.journey::before { content: ""; position: absolute; width: 60vw; height: 60vw; right: -20vw; top: 0; z-index: -1; background: radial-gradient(circle closest-side, rgba(172, 42, 107, 0.315) 0%, rgba(172, 42, 107, 0.273) 22%, rgba(172, 42, 107, 0.175) 46%, rgba(172, 42, 107, 0.07) 72%, rgba(172, 42, 107, 0.017) 90%, transparent); }
 .jgrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
 .jsteps { display: grid; gap: 10px; margin-top: 28px; }
 .jstep { text-align: left; background: transparent; border: 0; padding: 22px 24px; border-radius: 18px; cursor: pointer; position: relative; overflow: hidden; color: var(--on-d2); transition: background-color .3s, color .3s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; }
@@ -335,7 +336,7 @@ h2 { letter-spacing: -.035em; }
 
 /* Showcase */
 .show { background: var(--d1); position: relative; overflow: hidden; isolation: isolate; }
-.show::before { content: ""; position: absolute; width: 70vw; height: 40vw; left: 15vw; bottom: -18vw; z-index: -1; background: radial-gradient(ellipse, rgba(255, 143, 192, .3), transparent 65%); filter: blur(70px); }
+.show::before { content: ""; position: absolute; width: 70vw; height: 40vw; left: 15vw; bottom: -18vw; z-index: -1; background: radial-gradient(ellipse closest-side, rgba(255, 143, 192, 0.27) 0%, rgba(255, 143, 192, 0.234) 22%, rgba(255, 143, 192, 0.15) 46%, rgba(255, 143, 192, 0.06) 72%, rgba(255, 143, 192, 0.015) 90%, transparent); }
 .ctrl { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line-d); }
 .seg button { border: 0; background: none; color: var(--on-d2); padding: 0 20px; min-height: 42px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .94rem; display: inline-flex; align-items: center; gap: 8px; transition: background .25s, color .25s; }
@@ -796,7 +797,7 @@ footer a { color: #ffffff; }
 @media (prefers-reduced-motion: reduce) { .say .side { transition: none; } }
 </style>
 <script src="/px.js" defer></script>
-</head>
+<link rel="stylesheet" href="/flow.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1296,5 +1297,5 @@ What we do: ${d.get("what")}`;
   });
 }
 </script>
-</body>
+<script src="/flow.js"></script></body>
 </html>
