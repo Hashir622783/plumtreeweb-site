@@ -13,6 +13,7 @@
 @font-face{font-family:Bowlby;font-weight:400;font-display:swap;src:url(fonts/bowlby.woff2) format('woff2')}
 @font-face{font-family:Courier Prime;font-weight:400;font-display:swap;src:url(fonts/courier-400.woff2) format('woff2')}
 @font-face{font-family:Courier Prime;font-weight:700;font-display:swap;src:url(fonts/courier-700.woff2) format('woff2')}
+@font-face{font-family:Pen;font-weight:400;font-display:swap;src:url(fonts/pen.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format('woff2')}
 :root{--mustard:#f0ad24;--ketchup:#c22f1b;--pickle:#33502a;--butter:#ffe39a;--onion:#f3c3cc;--crust:#2b1610;--paper:#fff;--ease:cubic-bezier(.2,.8,.2,1);--bar:34px;--nav:64px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,7 +60,18 @@ a{color:inherit}
 .tk li,.tk .due{visibility:hidden}
 .tk li{padding:1px 0}
 .tk .on{visibility:visible}
-.tk .due{font-weight:700;font-size:16px}
+.tk .due{font-weight:700;font-size:16px;position:relative}
+/* pen marks: ticked off by whoever is on the grill */
+.tk li{display:flex;justify-content:space-between}
+.pen{fill:none;stroke:#23429a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.pen path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s .12s ease-out}
+.on .pen path,.pen.go path{stroke-dashoffset:0}
+.tk li .pen{width:17px;height:15px;flex:none}
+.tk .due .pen{position:absolute;right:-9px;top:-7px;width:74px;height:36px}.tk .due .pen path{transition-duration:.7s}
+.hand{font:400 1.75rem/1 Pen,cursive;display:block;transform:rotate(-2.5deg);transform-origin:0 50%}
+.tk .hand{color:#23429a;font-size:25px;margin:10px 0 2px;visibility:hidden}.tk .hand.on{visibility:visible}
+.panel p.hand{margin-top:18px;max-width:none;font-size:1.75rem;line-height:1}
+.ring{position:relative;white-space:nowrap}.ring .pen{position:absolute;left:-9%;top:-7%;width:119%;height:110%;stroke:var(--ketchup);stroke-width:3.2}.ring .pen path{transition:stroke-dashoffset .9s .5s ease-in-out}
 .panel h1{font-size:clamp(2.4rem,min(4.3vw,10.5vh),4.2rem);max-width:none}
 .panel h2{font-size:clamp(1.9rem,min(3.4vw,8vh),3.2rem);max-width:9ch}
 .panel p{margin:14px 0 0;max-width:38ch;font-size:1rem}
@@ -90,7 +102,7 @@ a{color:inherit}
 .tot strong{font:400 2.2rem/1 Bowlby,Impact,sans-serif;min-width:3.2ch}
 .bx{position:relative;aspect-ratio:1500/1250;width:100%}
 .bx .disc{display:none}
-.bx .ly{position:absolute;inset:0;transition:transform .55s var(--ease),opacity .3s}
+.bx .ly{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,1.35,.5,1),opacity .25s}
 .bx .ly.off{opacity:0;transform:translateY(-34%)!important}
 
 .menu{background:var(--ketchup);color:#fff1da;padding:76px 0}
@@ -166,13 +178,13 @@ dialog[open]{animation:in .4s var(--ease)}@keyframes in{from{transform:translate
   </div>
   <div class="tk" id="tk"><p class="hd"><span>TALL ORDER</span><span>#0417</span></p><p class="sub"><span>Counter</span><span>12:36 PM</span></p>
     <ul><li data-t=".12">1 potato bun</li><li data-t="1">house sauce</li><li data-t="1.86">lettuce</li><li data-t="2.04">1/3 lb beef</li><li data-t="3">American chz</li><li data-t="3.86">tomato</li><li data-t="4.04">pickle, onion</li><li data-t="5">top bun</li></ul>
-    <p class="due" data-t="5.5"><span>TOTAL</span><span>$14.00</span></p></div>
+    <p class="due" data-t="5.5"><span>TOTAL</span><span>$14.00</span><svg class="pen" viewBox="0 0 74 36" aria-hidden="true"><path pathLength="1" d="M60 5C40 0 8 3 4 17c-3 13 24 17 44 14 18-3 26-13 19-21C61 3 44 3 34 6"/></svg></p><p class="hand" data-t="5.7">thanks! Dee</p></div>
   </div></div>
-  <section class="panel p0"><div class="in"><div class="wrap"><h1>The Tall<br>Order, $14</h1><p>A third of a pound of beef, American cheese, lettuce, tomato, dill pickles and red onion on a toasted potato bun.</p><p>Every burger is cooked when you order it. Scroll to see what goes in, in the order we stack it.</p><a class="btn" href="#build">Build your own</a></div></div></section>
-  <section class="panel p1"><div class="in"><div class="wrap"><h2>Potato bun</h2><p>Baked each morning from potato dough, so it stays soft but holds up to the juice. We butter both halves and toast them on the flat top until the edges turn brown.</p><p>House sauce goes on the bottom half: mayo, ketchup, mustard, chopped pickle and a little smoked paprika.</p></div></div></section>
+  <section class="panel p0"><div class="in"><div class="wrap"><h1>The Tall<br>Order, <span class="ring">$14<svg class="pen" id="ring" viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M96 9C64-1 15 5 6 29c-8 24 38 32 72 28 33-4 45-26 31-40C98 5 66 5 48 11"/></svg></span></h1><p>A third of a pound of beef, American cheese, lettuce, tomato, dill pickles and red onion on a toasted potato bun.</p><p>Every burger is cooked when you order it. Scroll to see what goes in, in the order we stack it.</p><a class="btn" href="#build">Build your own</a></div></div></section>
+  <section class="panel p1"><div class="in"><div class="wrap"><h2>Potato bun</h2><p>Baked each morning from potato dough, so it stays soft but holds up to the juice. We butter both halves and toast them on the flat top until the edges turn brown.</p><p>House sauce goes on the bottom half: mayo, ketchup, mustard, chopped pickle and a little smoked paprika.</p><p class="hand">sauce right to the edge</p></div></div></section>
   <section class="panel p2"><div class="in"><div class="wrap"><h2>Beef and lettuce</h2><p>The beef is chuck, ground here every morning and never frozen. It gets salt, a hot grill and about three minutes a side, which leaves a dark crust and a juicy middle.</p><p>Green leaf lettuce goes under the patty. It catches the juice, so the bun doesn’t go soggy.</p></div></div></section>
-  <section class="panel p3"><div class="in"><div class="wrap"><h2>American cheese</h2><p>One thick slice goes on while the patty is still on the grill. We cover it for thirty seconds so it melts over the edges and sticks to the beef.</p><p>We tried cheddar and Swiss. American melts the smoothest. </p></div></div></section>
-  <section class="panel p4"><div class="in"><div class="wrap"><h2>Tomato, pickles, onion</h2><p>Two slices of ripe tomato with a pinch of salt, then dill pickles we brine for two days in vinegar, garlic and mustard seed.</p><p>The red onion is cut thin and rinsed in cold water, so it’s crisp without being harsh. Ask if you want any of it left off.</p></div></div></section>
+  <section class="panel p3"><div class="in"><div class="wrap"><h2>American cheese</h2><p>One thick slice goes on while the patty is still on the grill. We cover it for thirty seconds so it melts over the edges and sticks to the beef.</p><p>We tried cheddar and Swiss. American melts the smoothest.</p><p class="hand">lid on, count to thirty</p></div></div></section>
+  <section class="panel p4"><div class="in"><div class="wrap"><h2>Tomato, pickles, onion</h2><p>Two slices of ripe tomato with a pinch of salt, then dill pickles we brine for two days in vinegar, garlic and mustard seed.</p><p>The red onion is cut thin and rinsed in cold water, so it’s crisp without being harsh. Ask if you want any of it left off.</p><p class="hand">extra pickles are free</p></div></div></section>
   <section class="panel p5"><div class="in"><div class="wrap"><h2>Top bun</h2><p>The other half of the same potato bun, brushed with egg and covered in sesame before it’s baked. Toasted on the cut side only, so the top stays soft.</p><p>We press it down once, wrap the bottom in paper and send it out.</p></div></div></section>
   <section class="panel p6"><div class="in"><div class="wrap"><h2>Ready in about ten minutes</h2><p>Eat at the counter or take it with you. Fries and a vanilla shake make it a meal for $25.</p><p>No beef? The black bean burger comes with the same toppings.</p><a class="btn" href="#build">Build your own</a></div></div></section>
 </div>
@@ -221,9 +233,9 @@ dialog[open]{animation:in .4s var(--ease)}@keyframes in{from{transform:translate
   /* scroll story */
   var rig=$('rig'),whole=$('whole'),full=$('full'),plate=$('plate'),shade=$('shade');
   var lines=[].slice.call(document.querySelectorAll('#tk [data-t]'));
-  var land={sauce:1,lettuce:1.86,patty:2.04,cheese:3,tomato:3.86,pickle:4.04,crown:5},tilt={sauce:3,lettuce:-9,patty:6,cheese:-10,tomato:9,pickle:-7,crown:8};
+  var land={sauce:1.06,lettuce:1.86,patty:2.04,cheese:3,tomato:3.86,pickle:4.04,crown:5},tilt={sauce:3,lettuce:-9,patty:6,cheese:-10,tomato:9,pickle:-7,crown:8};
   L.forEach(function(d,i){d.el=layer(d);d.i=i;rig.insertBefore(d.el,whole)});
-  var c01=function(v){return v<0?0:v>1?1:v},inn=function(v){return v*v*(3-2*v)*v},out=function(v){return 1-Math.pow(1-v,4)};
+  var c01=function(v){return v<0?0:v>1?1:v},ease=function(v){return v*v*v*(v*(v*6-15)+10)},out=function(v){return 1-Math.pow(1-v,4)};
   var story=$('top'),cur=-1,far=125,box=rig.parentNode;
   function size(){top0=story.getBoundingClientRect().top+scrollY;len=story.offsetHeight-innerHeight;far=Math.max(125,innerHeight/box.offsetHeight*100+15);wake()}
   function draw(t){
@@ -237,26 +249,34 @@ dialog[open]{animation:in .4s var(--ease)}@keyframes in{from{transform:translate
     L.forEach(function(d){
       var y=0,r=0;
       if(d.k!=='heel'){
-        var up=inn(c01((t-(.05+(L.length-1-d.i)*.045))/.56)),D=land[d.k],dn=out(c01((t-(D-.62))/.64));
-        var off=t<D-.62?up:1-dn; y=-far*off; r=tilt[d.k]*off;
+        var D=land[d.k],off=t<D-.52?ease(c01((t-(.04+(L.length-1-d.i)*.024))/.38)):1-ease(c01((t-(D-.52))/.62));
+        y=-far*off;r=tilt[d.k]*off;
       }
+      /* everything under a landing layer gives a little, like a real bun */
+      if(!calm)L.forEach(function(o){var D=land[o.k];if(D&&o.i>=d.i){var b=c01((t-D-.02)/.42);y+=.75*Math.sin(b*Math.PI)*(1-b)}});
       d.el.style.transform='translate3d(0,'+y.toFixed(3)+'%,0) rotate('+(calm?0:r).toFixed(3)+'deg)';
       d.el.style.visibility=y<=-far+.01?'hidden':'visible';
     });
   }
   /* the burger glides after the scroll at the same speed on every screen (60 Hz, 120 Hz or a slow laptop) */
-  var top0=0,len=1,last=0,busy=false;
+  var top0=0,len=1,last=0,busy=false,vel=0;
   function goal(){return c01((scrollY-top0)/len)*6}
   function tick(now){
     var g=goal(),dt=Math.min(50,last?now-last:16);last=now;
-    cur=cur<0||calm?g:cur+(g-cur)*(1-Math.exp(-dt/130));
-    if(Math.abs(g-cur)<.0006)cur=g;
+    /* a soft spring: starts gently, never overshoots, so mouse-wheel jumps turn into one glide */
+    if(cur<0||calm){cur=g;vel=0}
+    else{var w=2/.24,s=dt/1000,k=w*s,e=1/(1+k+.48*k*k+.235*k*k*k),d=cur-g,m=(vel+w*d)*s;vel=(vel-w*m)*e;cur=g+(d+m)*e}
+    if(Math.abs(g-cur)<.0006&&Math.abs(vel)<.004){cur=g;vel=0}
     draw(cur);if(cur!==g)requestAnimationFrame(tick);else{busy=false;last=0}
   }
   function wake(){if(!busy){busy=true;requestAnimationFrame(tick)}}
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',size);size();
   /* unpack every picture early, so nothing stutters the first time it drops in */
   rig.querySelectorAll('img').forEach(function(i){i.loading='eager';if(i.decode)i.decode().catch(function(){})});
+
+  setTimeout(function(){$('ring').classList.add('go')},300);
+  var tick1='<svg class="pen" viewBox="0 0 17 15" aria-hidden="true"><path pathLength="1" d="';
+  ['M2 8c2 1 3 3 4 5C8 8 11 4 16 1','M1 7l5 6C8 9 12 4 15 2','M2 9c1 0 3 2 4 4 1-5 6-9 9-12','M1 8c2 0 4 3 5 5C9 7 11 5 16 2'].forEach(function(p,i){[i,i+4].forEach(function(n){var li=lines[n];li.innerHTML='<span>'+li.textContent+'</span>'+tick1+p+'"/></svg>'})});
 
   /* builder */
   var bx=$('bx'),has={cheese:1,lettuce:1,tomato:1,pickle:1},np=1,B=[];
