@@ -22,10 +22,15 @@ h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -.03
 h2 { font-size: 1.25rem; margin: 36px 0 8px; letter-spacing: -.01em; }
 p, li { color: var(--ink-2); } ul { padding-left: 1.2em; }
 a { color: var(--plum); }
-.date { font-size: .92rem; }
+.date { font-size: max(.92rem, var(--f, 0px)); }
 .btn { display: inline-block; margin-top: 24px; background: var(--mag); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; }
-footer { border-top: 1px solid var(--line); text-align: center; padding: 24px; font-size: .9rem; color: var(--ink-2); }
+footer { border-top: 1px solid var(--line); text-align: center; padding: 24px; font-size: max(.9rem, var(--f, 0px)); color: var(--ink-2); }
 :focus-visible { outline: 3px solid var(--mag); outline-offset: 3px; }
+
+/* Laptop and desktop: whole page at 80% size (H, Dec 25). --f keeps small text at 12px or more */
+@media (min-width: 1101px) {
+  body { zoom: .8; --f: 15.2px; }
+}
 </style>
 <script src="/px.js" defer></script>
 </head>
