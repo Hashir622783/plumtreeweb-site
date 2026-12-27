@@ -12,7 +12,7 @@
     build: () => [{ az: -.34, el: .34, dist: 60, x: 0, y: 2.6, z: 0, sx: .15, sy: .06 }, { az: -.5, el: .4, dist: 62, x: 0, y: 2.4, z: 0, sx: 0, sy: -.06 }],
     inside: () => [{ az: -.3, el: .92, dist: 56, x: 0, y: 2.5, z: 0, sx: .16, sy: -.03 }, { az: -.3, el: .95, dist: 60, x: 0, y: 2.5, z: 0, sx: 0, sy: -.17 }],
     design: () => [{ az: -.55, el: .32, dist: 62, x: 0, y: 1.8, z: 0, sx: -.16, sy: .02 }, { az: -.55, el: .36, dist: 58, x: 0, y: 2, z: 0, sx: 0, sy: .2 }],
-    talk: () => [{ az: .5, el: .2, dist: 58, x: 0, y: 2.4, z: 0, sx: -.17, sy: -.05 }, { az: -.5, el: .26, dist: 60, x: 0, y: 2.4, z: 0, sx: 0, sy: 0 }]
+    talk: () => [{ az: .5, el: .2, dist: 68, x: 0, y: 2.4, z: 0, sx: -.15, sy: -.16 }, { az: -.5, el: .26, dist: 60, x: 0, y: 2.4, z: 0, sx: 0, sy: 0 }]
   };
   const ROOMS = [
     { f: 1, n: "Main bedroom", at: [3.4, 4.6, 1.7], h: 8, t: "Fourteen by twelve feet, with the tall window over the front garden." }, { f: 1, n: "Bathroom", at: [3.6, 4.6, -1.8], h: 12, t: "On the quiet side of the house, above the garage wall so the pipes stay short." }, { f: 1, n: "Kids' room", at: [-1, 4.6, -.6], h: 16, t: "Its own door to the roof terrace. The railing is higher than code asks for." },
@@ -60,7 +60,11 @@
   let ink = "", tint = "", ok = false; if (stage) stage.onframe(s => {
     if (!ok) { ok = true; $(".stage").classList.add("on"); }
     const c = s.bg(), hex = "#" + c.getHexString(THREE.LinearSRGBColorSpace), L = c.r * .3 + c.g * .59 + c.b * .11, i = L < .56 ? "#fff6ea" : "#0f1720"; if (hex !== tint) { tint = hex; root.style.setProperty("--sky", hex); $("meta[name=theme-color]").content = hex; } if (i !== ink) { ink = i; root.style.setProperty("--ink", i); }
-    if (part === "inside" && floor) ROOMS.forEach(r => { if (!r.b || !r.b.isConnected) return; const [x, y] = s.at(r.at[0], r.at[1] + 1.1 + (r.f === 1 ? s.S.upper * 7 : 0), r.at[2]); r.b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`; });
+    if (part === "inside" && floor) {
+      const on = ROOMS.filter(r => r.b && r.b.isConnected).map(r => { const [x, y] = s.at(r.at[0], r.at[1] + 1.1 + (r.f === 1 ? s.S.upper * 7 : 0), r.at[2]), w = r.b.offsetWidth; return { r, w, h: r.b.offsetHeight, x: Math.min(innerWidth - w / 2 - 8, Math.max(w / 2 + 8, x)), y }; }).sort((a, b) => b.y - a.y);
+      // labels never sit on top of each other: the one further back moves up
+      on.forEach((a, i) => { for (let j = 0; j < i; j++) { const b = on[j]; if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 6 && a.y > b.y - b.h - 8) a.y = b.y - b.h - 8; } a.r.b.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px) translate(-50%, -100%)`; });
+    }
   });
   draw(); scroll(); if (stage) stage.snap();
 })();

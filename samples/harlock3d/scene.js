@@ -24,10 +24,10 @@ const Stage = (canvas, opt) => {
 
   /* Hours: sky colour behind the page, sun colour and strength */
   const HOURS = [[5.5, "#28304f", "#ff9a62", .15, .32, 1], [7, "#f3b995", "#ffb27a", 2.4, .75, .35], [9, "#a9d3ea", "#ffe3bd", 4.2, 1.35, 0], [13, "#8fc6e8", "#fff4e2", 4.8, 1.6, 0], [16.5, "#a8d0e2", "#ffe2b4", 4.3, 1.35, 0], [18.6, "#f2a267", "#ff9a4d", 3, .8, .45], [19.8, "#7e6aa6", "#ff8a62", 1, .62, .9], [21.5, "#17224a", "#9db4ff", .75, .42, 1]].map(h => [h[0], new C(h[1]), new C(h[2]), h[3], h[4], h[5]]);
-  const now = { bg: new C(), sun: new C(), dir: new V(), power: 1, sky: 1, lamp: 0 };
+  const back = opt.back && opt.back.map(h => new C(h).convertLinearToSRGB()), now = { bg: new C(), sun: new C(), dir: new V(), power: 1, sky: 1, lamp: 0 };
   const hour = t => { let i = 0; while (i < HOURS.length - 2 && t > HOURS[i + 1][0]) i++; const a = HOURS[i], b = HOURS[i + 1], k = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))), l = (x, y) => x + (y - x) * k;
     const x = [a[1], b[1]].map(c => c.getHSL({}, T.SRGBColorSpace)); now.bg.copy(a[1]).convertLinearToSRGB().lerp(b[1].clone().convertLinearToSRGB(), k); now.sun.copy(a[2]).lerp(b[2], k); now.power = l(a[3], b[3]); now.sky = l(a[4], b[4]); now.lamp = l(a[5], b[5]);
-    const d = (t - 6) / 13.4, up = t > 19.4 ? .8 : Math.max(.16, Math.sin(Math.PI * Math.min(1, Math.max(0, d))) * .98), az = t > 19.4 ? -.6 : -1.75 + d * 3.1; now.dir.set(Math.sin(az), up, Math.cos(az) * .8 + .15).normalize(); };
+    const d = (t - 6) / 13.4, up = t > 19.4 ? .8 : Math.max(.16, Math.sin(Math.PI * Math.min(1, Math.max(0, d))) * .98), az = t > 19.4 ? -.6 : -1.75 + d * 3.1; now.dir.set(Math.sin(az), up, Math.cos(az) * .8 + .15).normalize(); if (opt.back) now.bg.copy(back[0]).lerp(back[1], Math.min(1, Math.max(0, (t - 17) / 3))); };
 
   /* The house, and how its parts arrive */
   let house = null, look = { ...opt }; const pops = {};

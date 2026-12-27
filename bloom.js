@@ -26,7 +26,7 @@ window.Bloom = (() => {
     addEventListener("resize", go); return go;
   };
   const PETAL = `
-    vec3 petal(vec2 q, float lit, float warm) { float r = length(q); vec3 c = mix(vec3(.93, .62, .71), vec3(.995, .925, .94), smoothstep(-.9, .5, q.y)); c = mix(c, vec3(.97, .78, .83), warm * .5); return c * (.62 + .42 * lit) + .05 * (1. - r); }`;
+    vec3 petal(vec2 q, float lit, float warm) { float r = length(q); vec3 c = mix(vec3(.9, .52, .64), vec3(.995, .925, .94), smoothstep(-.9, .5, q.y)); c = mix(c, vec3(.97, .78, .83), warm * .5); return c * (.62 + .42 * lit) + .05 * (1. - r); }`;
 
   const petals = (canvas, opt = {}) => {
     const gl = start(canvas); if (!gl) return;
@@ -42,18 +42,19 @@ window.Bloom = (() => {
     let W = 1, H = 1, mx = -999, my = -999, vx = 0, vy = 0;
     const make = (o, first) => { const deep = Math.random(); o.s = 5 + deep * deep * 17; o.x = rnd(W * (opt.left || 0), W * 1.05); o.y = first ? rnd(-H * .1, H) : -40; o.vx = rnd(-14, -4); o.vy = rnd(14, 26) * (.6 + deep * .8); o.r = [rnd(0, 6), rnd(0, 6), rnd(0, 6)]; o.w = [rnd(-1, 1), rnd(-1.2, 1.2), rnd(-.5, .5)]; o.k = rnd(0, 9); o.a = .55 + deep * .45; return o; };
     addEventListener("pointermove", e => { const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (mx > -900) { vx = vx * .7 + (x - mx) * .3; vy = vy * .7 + (y - my) * .3; } mx = x; my = y; }, { passive: true });
+    let sy = scrollY, fall = 0; if (opt.scroll) addEventListener("scroll", () => { const d = scrollY - sy; sy = scrollY; fall += d; }, { passive: true });
     const api = { gust(x, y, f) { P.forEach(o => { const dx = o.x - x, dy = o.y - y, d = Math.hypot(dx, dy) + 40; o.vx += dx / d * f; o.vy += dy / d * f * .7; o.w[0] += rnd(-4, 4); o.w[1] += rnd(-4, 4); }); } };
     loop(canvas, (t, dt) => {
       W = canvas.clientWidth; H = canvas.clientHeight; if (!size(gl, canvas, 1.75)) return;
       while (P.length < n) P.push(make({}, true));
-      const d = canvas.width / W;
+      const d = canvas.width / W, push = Math.max(-90, Math.min(90, fall)); fall = 0;
       P.forEach((o, i) => {
         const dx = o.x - mx, dy = o.y - my, q = dx * dx + dy * dy, near = Math.exp(-q / 16000);
         o.vx += (vx * 9 * near + (Math.sin(t * .7 + o.k) * 10 - 9 - o.vx) * .9) * dt * (near > .05 ? 6 : 1); o.vy += (vy * 9 * near) * dt * 6 + (18 + o.s - o.vy) * .9 * dt;
-        o.x += (o.vx + Math.sin(t * 1.1 + o.k * 3) * 9) * dt; o.y += o.vy * dt;
+        o.x += (o.vx + Math.sin(t * 1.1 + o.k * 3) * 9 - Math.abs(push) * 2.2) * dt; o.y += o.vy * dt - push * (.12 + o.s * .02); if (push) o.w[0] += push * .02; if (o.y < -50) { o.y = H + 30; o.x = rnd(0, W); }
         for (let j = 0; j < 3; j++) { o.r[j] += o.w[j] * dt * (1 + near * 3); if (Math.abs(o.w[j]) > 1.3) o.w[j] *= 1 - dt * 1.5; }
         if (o.y > H + 40 || o.x < -60 || o.x > W + 90) make(o);
-        const edge = Math.min(1, Math.max(0, (o.x - W * (opt.left || 0)) / 140)) * Math.min(1, Math.max(0, (H - o.y) / 70));
+        const edge = (opt.left ? Math.min(1, Math.max(0, (o.x - W * opt.left) / 140)) : 1) * Math.min(1, Math.max(0, (H - o.y) / 70));
         inst.set([o.x * d, o.y * d, o.s * d, o.a * edge, o.r[0], o.r[1], o.r[2], o.k], i * 8);
       });
       vx *= .9; vy *= .9;
@@ -64,24 +65,24 @@ window.Bloom = (() => {
   };
 
   const tree = (canvas, opt = {}) => {
-    const gl = start(canvas); if (!gl) return { grow() {}, plums() {}, burst() {} };
-    let seed = opt.branch ? 5 : 11; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, rr = (a, b) => a + R() * (b - a);
+    const gl = start(canvas); if (!gl) return { grow() {}, plums() {}, burst() {}, tie: () => .2 };
+    let seed = opt.seed || (opt.branch ? 5 : 11); const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, rr = (a, b) => a + R() * (b - a);
     const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-    const wood = [], flowers = [], tips = [];
+    const wood = [], flowers = [], tips = [], main = [];
     const ring = (p, d, r) => { const s = norm(cross(d, Math.abs(d[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), u = cross(s, d); return Array.from({ length: 7 }, (_, i) => { const a = i / 7 * 6.2832, c = Math.cos(a), q = Math.sin(a), n = s.map((x, k) => x * c + u[k] * q); return [p.map((x, k) => x + n[k] * r), n]; }); };
     const limb = (p, d, len, r, lvl) => {
       const steps = lvl < 2 ? 7 : 4; let a = ring(p, d, r);
       for (let i = 1; i <= steps; i++) {
         d = norm(d.map((x, k) => x + rr(-.2, .2) * (lvl ? 1 : .55) + (k === 1 ? (opt.branch ? (lvl > 2 ? -.045 : 0) : lvl > 3 ? -.015 : .05) : 0))); p = p.map((x, k) => x + d[k] * len / steps); const r2 = r * (1 - .34 * i / steps), b = ring(p, d, r2);
         for (let j = 0; j < 7; j++) { const k = (j + 1) % 7; [[a, j], [b, j], [a, k], [a, k], [b, j], [b, k]].forEach(([q, m]) => wood.push(...q[m][0], ...q[m][1])); }
-        a = b;
+        a = b; if (lvl < 3) main.push(p);
         if (lvl >= 3) for (let f = 0; f < (lvl === 3 ? 2 : 5); f++) flowers.push([p.map(x => x + rr(-.075, .075)), lvl]);
       }
       if (lvl >= 6 || r < .004) { tips.push(p); return; }
       const kids = lvl === 0 ? 4 : R() < .32 ? 3 : 2, turn = rr(0, 6.28), s = norm(cross(d, [.3, .1, .9])), u = cross(s, d);
       for (let i = 0; i < kids; i++) { const t = turn + i / kids * 6.2832 + rr(-.4, .4), k = lvl === 0 ? rr(.62, .95) : rr(.36, .74); limb(p, norm(d.map((x, j) => x * Math.cos(k) + (s[j] * Math.cos(t) + u[j] * Math.sin(t)) * Math.sin(k))), len * rr(.7, .86) * (lvl === 0 ? .92 : 1), r * (kids === 3 ? .54 : .62), lvl + 1); }
     };
-    if (opt.branch) { limb([3.1, .2, 0], norm([-1, .1, .06]), 1.35, .062, 1); limb([3, .5, -.2], norm([-1, .02, -.05]), .95, .045, 2); }
+    if (opt.span) { const hw = canvas.clientWidth / Math.max(1, canvas.clientHeight) * 1.61; limb([hw + .3, .62, 0], norm([-1, .03, .05]), hw * .62, .075, 1); limb([-hw - .3, .5, -.1], norm([1, .05, -.04]), hw * .5, .062, 1); } else if (opt.branch) { limb([3.1, .2, 0], norm([-1, .1, .06]), 1.35, .062, 1); limb([3, .5, -.2], norm([-1, .02, -.05]), .95, .045, 2); }
     else limb([-.06, -1.2, 0], norm([.12, 1, .05]), .6, .105, 0);
     const F = new Float32Array(flowers.length * 8); flowers.forEach(([p], i) => F.set([...p, rr(.022, .047), rr(0, 6.28), rr(-1, 1), rr(-1, 1), R()], i * 8));
     const hang = [], want = [[-.8, .05, .3], [.2, .1, .85], [.05, .75, .1], [-.35, .3, -.75], [.85, 0, -.2]]; want.forEach(w => { let best = tips[0], m = 9; tips.forEach(p => { const d = Math.hypot(p[0] - w[0], p[1] - w[1], p[2] - w[2]); if (d < m && !hang.includes(p)) { m = d; best = p; } }); hang.push(best); });
@@ -112,7 +113,9 @@ window.Bloom = (() => {
       U(B, t); gl.bindVertexArray(vf); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, flowers.length);
       U(C, t); gl.bindVertexArray(vp); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, PL); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, hang.length);
     });
-    return { grow(v) { goal = v; go(); }, plums(a) { on = a; go(); }, burst() { spin = 5; goal = 1.1; go(); }, count: flowers.length };
+    return { grow(v) { goal = v; go(); }, plums(a) { on = a; go(); }, burst() { spin = 5; goal = 1.1; go(); }, count: flowers.length,
+      // where a string tied at x (0..1 across the canvas) meets the bough, as a share of the height
+      tie(x) { const asp = canvas.clientWidth / Math.max(1, canvas.clientHeight), px = (x * 2 - 1) * asp * 1.612; let best = 9, y = 0; main.forEach(p => { const d = Math.abs(p[0] - px) + Math.max(0, p[1]) * .1; if (d < best) { best = d; y = p[1]; } }); return .5 - (y + .35) / 1.612 / 2; } };
   };
   return { petals, tree };
 })();

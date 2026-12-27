@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="flow.css">
 </head>
 <body>
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -39,17 +40,16 @@
     <p class="lead">Type your business name and a homepage appears. Then we design your real one, free, before you pay anything.</p>
     <form class="try" id="try" autocomplete="off">
       <label for="tryName">Your business name</label>
-      <div class="field"><input id="tryName" name="try" maxlength="32" placeholder="Copper Spoon" autocomplete="organization"><button class="btn" type="submit">Design mine for free</button></div>
+      <div class="field"><input id="tryName" name="try" maxlength="32" placeholder="Northgate Homes" autocomplete="organization"><button class="btn" type="submit">Design mine for free</button></div>
       <div class="kinds" id="kinds" role="group" aria-label="What kind of business is it?"></div>
     </form>
   </div>
   <div class="show" id="show">
     <div class="win"><div class="bar"><i></i><i></i><i></i><span id="url">yourbusiness.com</span></div><div class="fit" data-w="1280"><iframe data-src="preview/index.html?embed=1&amp;for=old" title="Instant preview of a website for your business" tabindex="-1"></iframe></div></div>
-    <a class="full" id="full" href="preview/index.html?for=food" target="_blank" rel="noopener">Open this one full screen</a>
+    <a class="full" id="full" href="preview/index.html?for=build" target="_blank" rel="noopener">Open this one full screen</a>
     <div class="phone"><div class="fit" data-w="390"><iframe data-src="preview/index.html?embed=1&amp;for=old" title="The same preview on a phone" tabindex="-1"></iframe></div></div>
   </div>
   <canvas class="branch" id="branch" aria-hidden="true"></canvas>
-  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
 </section>
 
 <section class="why" id="why">
@@ -58,19 +58,20 @@
 </section>
 
 <section class="work" id="samples">
-  <div class="head"><h2>Don't take our word for it.<br>Go click things.</h2><p>Every one of these works. Tap the buttons, fill the bag, book the chair. The businesses are made up, the design isn't.</p></div>
+  <div class="head"><h2>Don't take our word for it. Go click things.</h2><p>Every one of these works. The businesses are made up, the design isn't.</p></div>
   <div class="bench">
     <div class="list" id="list" role="group" aria-label="Choose a sample"></div>
-    <div class="view">
-      <div class="win" id="dev" data-mode="desktop"><div class="bar"><i></i><i></i><i></i><span id="surl"></span><a id="sopen" href="samples/tallorder/index.html" target="_blank" rel="noopener">Open full screen</a></div><div class="fit" id="sfit" data-w="1280"><iframe id="sframe" title="Sample website you can click around in" loading="lazy"></iframe></div></div>
-      <div class="flip" id="flip" role="group" aria-label="Choose a screen"><button type="button" aria-pressed="true" data-m="desktop">Laptop</button><button type="button" aria-pressed="false" data-m="phone">Phone</button></div>
+    <div class="view" id="dev" data-mode="desktop">
+      <div class="lid"><div class="fit" id="sfit" data-w="1280"><iframe id="sframe" title="Sample website you can click around in" loading="lazy"></iframe></div></div>
+      <div class="base" aria-hidden="true"></div>
+      <div class="under"><p class="hand" id="shint"></p><div class="flip" id="flip" role="group" aria-label="Choose a screen"><button type="button" aria-pressed="true" data-m="desktop">Laptop</button><button type="button" aria-pressed="false" data-m="phone">Phone</button></div><a id="sopen" href="samples/harlock3d/index.html" target="_blank" rel="noopener">Open full screen</a></div>
     </div>
   </div>
 </section>
 
 <section class="any" id="any" aria-label="Businesses we design for">
-  <p class="run a">Restaurants <i style="background-image:url(preview/img/food.webp)"></i> Salons <i style="background-image:url(preview/img/salon.webp)"></i> Shops <i style="background-image:url(preview/img/pot2.webp)"></i> Builders <i style="background-image:url(preview/img/builder.webp)"></i> Clinics <i style="background-image:url(preview/img/clinic.webp)"></i> Bakeries</p>
-  <p class="run b">Law firms <i style="background-image:url(preview/img/law.webp)"></i> Gyms <i style="background-image:url(preview/img/gym.webp)"></i> Hotels <i style="background-image:url(preview/img/room.webp)"></i> Potters <i style="background-image:url(preview/img/pot4.webp)"></i> Repair shops <i style="background-image:url(samples/plumbing/img/copper.webp)"></i> Schools</p>
+  <p class="run a">Builders <i style="background-image:url(preview/img/builder.webp)"></i> Law firms <i style="background-image:url(preview/img/law.webp)"></i> Clinics <i style="background-image:url(preview/img/clinic.webp)"></i> Roofers <i style="background-image:url(samples/roofing/img/shingles.webp)"></i> Architects <i style="background-image:url(img/prem-harlock.webp)"></i> Dentists</p>
+  <p class="run b">Gyms <i style="background-image:url(preview/img/gym.webp)"></i> Shops <i style="background-image:url(preview/img/pot2.webp)"></i> Salons <i style="background-image:url(preview/img/salon.webp)"></i> Hotels <i style="background-image:url(preview/img/room.webp)"></i> Repair shops <i style="background-image:url(samples/plumbing/img/copper.webp)"></i> Restaurants</p>
   <p class="end">And yours, even if nobody can explain what it does at parties.</p>
 </section>
 
@@ -105,32 +106,35 @@
       </ol>
     </div>
     <div class="table" id="table" aria-hidden="true">
-      <div class="sheet s1"><p class="hand">New enquiry</p><dl><dt>Business</dt><dd data-biz>Copper Spoon</dd><dt>What we do</dt><dd data-kind>Restaurant</dd><dt>Where</dt><dd>Asheville, NC</dd><dt>Email</dt><dd>you@yourbusiness.com</dd></dl><span class="send">Send it</span></div>
-      <div class="sheet s2"><img src="img/how-demo.webp" alt="" width="1280" height="800" loading="lazy"><p class="hand">first draft, tell us what you'd change</p></div>
+      <div class="sheet s1"><p class="hand">New enquiry</p><dl><dt>Business</dt><dd data-biz>Willow Dental</dd><dt>What we do</dt><dd data-kind>Clinic</dd><dt>Where</dt><dd>Asheville, NC</dd><dt>Email</dt><dd>you@yourbusiness.com</dd></dl><span class="send">Send it</span></div>
+      <div class="sheet s2"><div class="fit" data-w="1280"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="" tabindex="-1"></iframe></div><p class="hand">first draft, tell us what you'd change</p></div>
       <div class="sheet s3"><p class="big">Quote</p><dl><dt>Growth website, 8 pages</dt><dd>$2,500</dd><dt>Writing every page</dt><dd>included</dd><dt>Domain, first year</dt><dd>included</dd><dt>Hosting, first 30 days</dt><dd>included</dd></dl><p class="sum"><span>Total</span><b>$2,500</b></p><span class="stamp">Fixed</span></div>
-      <div class="sheet s4"><div class="phone"><img src="img/how-live.webp" alt="" width="780" height="1560" loading="lazy"></div><p class="ping"><b>New booking</b>Table for four, Friday 7:30</p><p class="ping two"><b>New message</b>Do you do birthday cakes?</p></div>
+      <div class="sheet s4"><div class="phone"><div class="fit" data-w="390"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="" tabindex="-1"></iframe></div></div><p class="ping"><b>New booking</b><span id="ping1">Site visit, Friday 2:30</span></p><p class="ping two"><b>New message</b><span id="ping2">Could you look at our kitchen?</span></p></div>
     </div>
   </div>
 </section>
 
 <section class="price" id="pricing">
-  <div class="head"><h2>Pick a price.<br>It stays that price.</h2><p>One payment for the website, half to start and half when you approve it. No monthly fee just to keep it.</p></div>
-  <div class="plans">
-    <article><h3>Starter</h3><p class="amt">$1,500</p><p class="sub">A simple website to get you online.</p><ul><li>Up to 4 pages</li><li>Works on every phone</li><li>Contact form that emails you</li><li>Domain set up, first year included</li><li>One round of changes</li></ul><a class="btn line" href="#contact" data-plan="Starter">Start with a free demo</a></article>
-    <article class="pick"><span class="tag">Recommended</span><h3>Growth</h3><p class="amt">$2,500</p><p class="sub">Built to bring in bookings and enquiries, not just look good.</p><ul><li>Up to 8 pages, one for each main thing you sell</li><li>Custom design, with every page written for you</li><li>Online booking or quote requests, connected to your calendar</li><li>Google Business Profile set up, so you show on maps</li><li>Domain set up, first year included</li><li>Two rounds of changes</li></ul><a class="btn" href="#contact" data-plan="Growth">Start with a free demo</a></article>
-    <article><h3>Authority</h3><p class="amt">$4,500</p><p class="sub">For businesses with several locations or a lot to say.</p><ul><li>Everything in Growth</li><li>Up to 15 pages, with a page for each town or location</li><li>Review requests set up: your Google link and ready-to-send messages</li><li>Search Console and analytics connected, with a launch report</li><li>Three rounds of changes</li></ul><a class="btn line" href="#contact" data-plan="Authority">Start with a free demo</a></article>
+  <div class="head"><h2>Pick a price. It stays that price.</h2><p>One payment for the website, half to start and half when you approve it. No monthly fee just to keep it.</p></div>
+  <div class="tags" id="tags">
+    <canvas class="bough" id="bough" aria-hidden="true"></canvas>
+    <article><div class="paper"><h3>Starter</h3><p class="amt">$1,500</p><p class="sub">A simple website to get you online.</p><ul><li>Up to 4 pages</li><li>Works on every phone</li><li>Contact form that emails you</li><li>Domain set up, first year included</li><li>One round of changes</li></ul><a class="btn dark" href="#contact" data-plan="Starter">Start with a free demo</a></div></article>
+    <article class="pick"><div class="paper"><p class="tag">Recommended</p><h3>Growth</h3><p class="amt">$2,500</p><p class="sub">Built to bring in bookings and enquiries, not just look good.</p><ul><li>Up to 8 pages, one for each main thing you sell</li><li>Custom design, with every page written for you</li><li>Online booking or quote requests, connected to your calendar</li><li>Google Business Profile set up, so you show on maps</li><li>Domain set up, first year included</li><li>Two rounds of changes</li></ul><a class="btn" href="#contact" data-plan="Growth">Start with a free demo</a></div></article>
+    <article><div class="paper"><h3>Authority</h3><p class="amt">$4,500</p><p class="sub">For businesses with several locations or a lot to say.</p><ul><li>Everything in Growth</li><li>Up to 15 pages, with a page for each town or location</li><li>Review requests set up: your Google link and ready-to-send messages</li><li>Search Console and analytics connected, with a launch report</li><li>Three rounds of changes</li></ul><a class="btn dark" href="#contact" data-plan="Authority">Start with a free demo</a></div></article>
   </div>
-  <article class="prem">
-    <div class="ptxt"><h3>Premium</h3><p class="amt">By quote</p><p class="sub">A 3D website people can pick up, turn around and play with. For any business, in any design you want.</p><ul><li>Everything in Authority</li><li>Real 3D scenes, built for your product</li><li>Fully custom design, no templates</li><li>Unlimited rounds of changes before launch</li></ul><a class="btn" href="#contact" data-plan="Premium">Get a quote</a></div>
-    <a class="peek p1" href="samples/harlock/index.html" target="_blank" rel="noopener"><img src="img/prem-harlock.webp" alt="Harlock, a sample website for a construction company" width="680" height="640" loading="lazy"><span>Harlock, a builder</span></a>
-    <a class="peek p2" href="samples/tallorder/index.html" target="_blank" rel="noopener"><img src="img/prem-tallorder.webp" alt="Tall Order, a sample website for a burger restaurant" width="560" height="640" loading="lazy"><span>Tall Order, a burger place</span></a>
-  </article>
   <div class="care">
     <div><h3>After launch</h3><p>Hosting is included for the first 30 days. Then pick a plan, or take your files and host it anywhere. Cancel any time.</p></div>
     <div><p class="amt">$99<small> a month</small></p><h4>Care</h4><p>Hosting, backups, security updates and minor adjustments each month. Contact service available.</p></div>
     <div><p class="amt">$199<small> a month</small></p><h4>Care Plus</h4><p>Everything in Care, plus 5 major adjustments a month, a monthly Google Business Profile post and a short report. Contact service available.</p></div>
     <p class="fine"><b>Minor</b> means swapping text or photos, or changing hours and prices. <b>Major</b> means a new section or a reworked one. New pages, online shops and bigger projects are quoted first. You pay by US bank transfer (ACH) or card.</p>
   </div>
+</section>
+
+<section class="prem" id="premium">
+  <div class="ptxt"><h2>Premium is a website people play with.</h2><p class="sub">Real 3D, built around your product, in any design you want. This one is live. Drag the house, or take its roof off.</p>
+    <ul><li>Everything in Authority</li><li>Real 3D scenes, built for your product</li><li>Fully custom design, no templates</li><li>Unlimited rounds of changes before launch</li></ul>
+    <p class="amt">By quote</p><div class="row"><a class="btn dark" href="#contact" data-plan="Premium">Get a quote</a><a class="more" href="samples/harlock3d/index.html" target="_blank" rel="noopener">See the whole Harlock site</a></div></div>
+  <div class="toy" id="toy"><img src="img/prem-house.webp" alt="A 3D scale model of a house with a timber upper floor" width="1200" height="900" loading="lazy"><canvas id="toyc" aria-hidden="true"></canvas><div class="play"><button type="button" id="tRoof" aria-pressed="false">Lift the roof</button><button type="button" id="tNight" aria-pressed="false">Turn on the lights</button><button type="button" id="tWall">Change the walls</button></div></div>
 </section>
 
 <section class="ask" id="faq">
