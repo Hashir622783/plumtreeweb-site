@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hale & Partners | Lawyers in Asheville who read it before you sign</title>
+<meta name="description" content="A sample law firm website by Plumtree Web. Tap the clauses in the lease, work out a court deadline, add up the fees and pick a time to talk.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffe56b">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo" id="demo">Sample website by <a href="../../index.html">Plumtree Web</a>. The firm, the people and the fees are made up.</p>
+<header class="nav">
+  <a class="logo" href="#top" data-name>Hale & Partners</a>
+  <nav aria-label="Main"><a href="#help">What's going on?</a><a href="#clock">Deadlines</a><a href="#fees">Fees</a><a href="#people">People</a></nav>
+  <a class="call" href="tel:+18285550162">(828) 555-0162</a>
+</header>
+<main>
+<section class="pad hero" id="top">
+  <div class="intro">
+    <h1>Don't sign it yet.</h1>
+    <p>Send us the lease, the contract, the will or the letter that ruined your morning. A lawyer in Asheville reads every line and tells you what it really says.</p>
+    <p class="go"><a class="btn" href="#talk">Send it to us</a> <a class="quiet" href="#fees">See what it costs</a></p>
+  </div>
+  <div class="desk">
+    <article class="lease" id="lease" aria-label="A sample lease with five risky clauses">
+      <h2>Commercial Lease Agreement</h2>
+      <p><b>3. Rent.</b> Tenant shall pay $2,400 per month, <mark role="button" tabindex="0" data-n="They can double it on a Tuesday." data-fix="once a year, by no more than 3 percent">which Landlord may adjust at any time</mark>.</p>
+      <p><b>7. Repairs.</b> Tenant is responsible for <mark role="button" tabindex="0" data-n="That's the roof. You'd be buying them a roof." data-fix="repairs inside the unit only">all repairs, including structure and roof</mark>.</p>
+      <p><b>11. Renewal.</b> This Lease <mark role="button" tabindex="0" data-n="Miss one email, get five more years." data-fix="renews only if both sides sign again">renews automatically for five years</mark> unless notice is given 180 days before expiry.</p>
+      <p><b>14. Guarantee.</b> The undersigned <mark role="button" tabindex="0" data-n="If the shop fails, they come for your house." data-fix="signs for the company, not personally">personally guarantees all sums due</mark>.</p>
+      <p><b>19. Entry.</b> Landlord may enter <mark role="button" tabindex="0" data-n="Even at 3 am. In slippers." data-fix="in working hours, with 24 hours' notice">at any time without notice</mark>.</p>
+      <p class="sign"><span>Tenant</span><i id="signed" aria-hidden="true"></i></p>
+      <div class="stamp" id="stamp" aria-hidden="true">Now you can<br>sign it</div>
+    </article>
+    <p class="count" id="count" role="status">Five of these lines are a bad idea. Tap one.</p>
+  </div>
+</section>
+
+<section class="help" id="help">
+  <form class="madlib" id="madlib">
+    <p>I'm <select id="what" aria-label="What is happening"></select><br>and I need it sorted <select id="when" aria-label="How soon"><option value="0">today</option><option value="1" selected>this week</option><option value="2">when there's time</option></select></p>
+  </form>
+  <div class="plan" id="plan" aria-live="polite"><div><h3>What happens first</h3><p data-p="first"></p></div><div><h3>Bring this</h3><p data-p="bring"></p></div><div><h3>What it costs</h3><p data-p="cost"></p></div><div><h3>Who calls you</h3><p data-p="who"></p></div></div>
+</section>
+
+<section class="clock" id="clock">
+  <div class="ctext">
+    <h2>Somebody handed you court papers. When was that?</h2>
+    <label>The day you got them <input type="date" id="served"></label>
+    <p class="small">Civil cases in North Carolina usually give you 30 days to answer. Yours may differ, so read the summons and call us either way.</p>
+  </div>
+  <div class="cout" aria-live="polite"><p class="left" id="left"></p><p id="due"></p></div>
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+</section>
+
+<section class="fees" id="fees">
+  <div class="bill">
+    <h2>The bill, before the work</h2>
+    <p>Tick what you need. The number at the bottom is the number you pay.</p>
+    <ul id="items"></ul>
+    <p class="sum"><span>You'd pay</span><output id="sum">$0</output></p>
+  </div>
+  <div class="terms"><h3>And the parts lawyers forget to mention</h3><p>The first call is free and lasts as long as it needs to.</p><p>Emails are included. Nobody starts a timer because you wrote "quick question".</p><p>If something changes the price, you hear it before we do the work, and you can say no.</p><p>Court cases are billed by the hour, at $280, with a cap we agree on together.</p></div>
+</section>
+
+<section class="worse"><img src="shelf.webp" alt="A shelf of old law and drama books" width="1300" height="1000" loading="lazy"><p>We've read worse.</p></section>
+
+<section class="people" id="people">
+  <h2>Three people. You'll deal with one of them from start to finish.</h2>
+  <ul>
+    <li><span class="sig">Ruth Hale</span><h3>Ruth Hale</h3><p>Leases, land and landlords. Has walked out of more closings than she has finished, and her clients are better for it.</p><a href="tel:+18285550163">Direct line (828) 555-0163</a></li>
+    <li><span class="sig">D. Okafor</span><h3>Daniel Okafor</h3><p>Businesses: starting one, splitting one, selling one. Writes contracts your cousin could understand.</p><a href="tel:+18285550164">Direct line (828) 555-0164</a></li>
+    <li><span class="sig">Mae Lindqvist</span><h3>Mae Lindqvist</h3><p>Families, wills and the conversations nobody wants to have. Keeps good tissues.</p><a href="tel:+18285550165">Direct line (828) 555-0165</a></li>
+  </ul>
+</section>
+
+<section class="pad talk" id="talk">
+  <form id="form">
+    <h2>What happened?</h2>
+    <label class="story">In your own words, spelling doesn't count<textarea name="story" rows="5" required placeholder="My landlord sent me a new lease and..."></textarea></label>
+    <div class="two"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone or email<input name="reach" required></label></div>
+    <fieldset><legend>When should we call?</legend><div class="slots" id="slots"></div></fieldset>
+    <button class="btn" type="submit">Ask for a call</button>
+    <p class="note" id="note" role="status"></p>
+  </form>
+  <aside><p><b data-name>Hale & Partners</b><br>12 Example Row, Asheville, NC</p><p>Monday to Friday, 9 to 5:30</p><p><a href="tel:+18285550162">(828) 555-0162</a></p><p class="small">What you write here is private, but we're not your lawyers until we both say so in writing.</p></aside>
+</section>
+</main>
+<footer class="foot"><p>A sample website by <a href="../../index.html">Plumtree Web</a>. Nothing here is legal advice.</p><p>Shelf photo: see the credits on <a href="../../index.html">our homepage</a>.</p></footer>
+<script src="../lib/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
