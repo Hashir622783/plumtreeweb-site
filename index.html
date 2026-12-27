@@ -19,84 +19,87 @@
 <meta name="theme-color" content="#43102f">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="world/tree.bin" as="fetch" crossorigin>
+<link rel="preload" href="world/cards.webp" as="image">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="flow.css">
 </head>
 <body>
+<div class="load" id="load" role="status" aria-label="Loading"><div class="grow" aria-hidden="true">
+  <svg viewBox="0 0 200 170"><g class="limbs"><path pathLength="1" d="M101 168C98 146 104 130 99 112C96 100 99 92 101 82"/><path pathLength="1" d="M100 116C88 100 70 96 58 78C52 69 46 62 34 58"/><path pathLength="1" d="M100 108C114 96 130 94 142 76C148 66 156 60 168 58"/><path pathLength="1" d="M101 84C98 66 90 54 84 34"/><path pathLength="1" d="M101 84C106 66 116 56 120 36"/><path pathLength="1" d="M66 88C60 74 62 62 58 46"/><path pathLength="1" d="M136 84C142 70 140 58 146 44"/></g><g class="buds" id="buds"></g></svg>
+  <b>Plumtree Web</b><i id="bar"></i></div></div>
+
+<div class="world" id="world" aria-hidden="true"><canvas id="scene"></canvas></div>
 <canvas class="petals" id="petals" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top"><img src="logo-mark.webp" alt="" width="38" height="38"><span>Plumtree Web</span></a>
-  <nav aria-label="Main"><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#pricing">Prices</a><a href="#faq">Questions</a></nav>
-  <details class="menu"><summary>Menu</summary><div><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#pricing">Prices</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div></details>
+  <button class="brand" id="logo" type="button" aria-expanded="false" aria-controls="mega"><img src="logo-mark.webp" alt="" width="38" height="38"><span>Plumtree Web</span><i aria-hidden="true"></i><span class="sr">Open the menu</span></button>
+  <nav aria-label="Main"><a href="#deliver" data-peek="deliver">What you get</a><a href="#how" data-peek="how">How it works</a><a href="#pricing" data-peek="pricing">Prices</a><a href="#faq" data-peek="faq">Questions</a></nav>
   <a class="btn" href="#contact">Free demo</a>
 </header>
+<div class="mega" id="mega" hidden><nav aria-label="Menu"><a href="#top" data-pic="top">Start</a><a href="#deliver" data-pic="deliver">What you get</a><a href="#how" data-pic="how">How it works</a><a href="#pricing" data-pic="pricing">Prices</a><a href="#faq" data-pic="faq">Questions</a><a href="#contact" data-pic="contact">Free demo</a></nav><div class="megapic" id="megapic" aria-hidden="true"></div><p>Easier by email? <a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a></p></div>
+<div class="peek" id="peek" aria-hidden="true"></div>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="talk">
-    <h1>We design websites that bring you more customers.</h1>
-    <p class="lead">Type your business name and a homepage appears. Then we design your real one, free, before you pay anything.</p>
-    <form class="try" id="try" autocomplete="off">
-      <label for="tryName">Your business name</label>
-      <div class="field"><input id="tryName" name="try" maxlength="32" placeholder="Northgate Homes" autocomplete="organization"><button class="btn" type="submit">Design mine for free</button></div>
-      <div class="kinds" id="kinds" role="group" aria-label="What kind of business is it?"></div>
-    </form>
+  <div class="stage" id="stage">
+    <div class="talk">
+      <h1>We design websites that bring you more customers.</h1>
+      <p class="lead">Type your business name and a homepage appears. Then we design your real one, free, before you pay anything.</p>
+      <form class="try" id="try" autocomplete="off">
+        <label for="tryName">Your business name</label>
+        <div class="field"><input id="tryName" name="try" maxlength="32" placeholder="Northgate Homes" autocomplete="organization"><button class="btn" type="submit">Design mine for free</button></div>
+        <div class="kinds" id="kinds" role="group" aria-label="What kind of business is it?"></div>
+      </form>
+    </div>
+    <div class="show" id="show">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span id="url">yourbusiness.com</span><a id="full" href="preview/index.html?for=build" target="_blank" rel="noopener">Full screen</a></div><div class="fit" data-w="1280"><iframe data-src="preview/index.html?embed=1&amp;for=old" title="Instant preview of a website for your business" tabindex="-1"></iframe></div></div>
+    </div>
+    <div class="veil" id="veil" aria-hidden="true"></div>
   </div>
-  <div class="show" id="show">
-    <div class="win"><div class="bar"><i></i><i></i><i></i><span id="url">yourbusiness.com</span></div><div class="fit" data-w="1280"><iframe data-src="preview/index.html?embed=1&amp;for=old" title="Instant preview of a website for your business" tabindex="-1"></iframe></div></div>
-    <a class="full" id="full" href="preview/index.html?for=build" target="_blank" rel="noopener">Open this one full screen</a>
-    <div class="phone"><div class="fit" data-w="390"><iframe data-src="preview/index.html?embed=1&amp;for=old" title="The same preview on a phone" tabindex="-1"></iframe></div></div>
-  </div>
-  <canvas class="branch" id="branch" aria-hidden="true"></canvas>
 </section>
 
 <section class="why" id="why">
+  <img class="sprig" src="img/sprig.webp" alt="" width="1000" height="1541" loading="lazy" data-par="-.10">
   <p id="say">People look you up before they <i class="pic" style="background-image:url(preview/img/builder.webp)"></i> call, <i class="pic" style="background-image:url(preview/img/salon.webp)"></i> book or <i class="pic" style="background-image:url(preview/img/room.webp)"></i> walk in. An old website sends them to somebody else. Ours gives them a reason to pick you.</p>
-  <div class="fact"><b>55%</b><p>of people say an outdated-looking website hurts how much they trust a business. <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" target="_blank" rel="noopener">DreamHost asked 1,201 US adults</a> in November 2025.</p></div>
-</section>
-
-<section class="work" id="samples">
-  <div class="head"><h2>Don't take our word for it. Go click things.</h2><p>Every one of these works. The businesses are made up, the design isn't.</p></div>
-  <div class="bench">
-    <div class="list" id="list" role="group" aria-label="Choose a sample"></div>
-    <div class="view" id="dev" data-mode="desktop">
-      <div class="lid"><div class="fit" id="sfit" data-w="1280"><iframe id="sframe" title="Sample website you can click around in" loading="lazy"></iframe></div></div>
-      <div class="base" aria-hidden="true"></div>
-      <div class="under"><p class="hand" id="shint"></p><div class="flip" id="flip" role="group" aria-label="Choose a screen"><button type="button" aria-pressed="true" data-m="desktop">Laptop</button><button type="button" aria-pressed="false" data-m="phone">Phone</button></div><a id="sopen" href="samples/harlock3d/index.html" target="_blank" rel="noopener">Open full screen</a></div>
-    </div>
+  
+  <div class="versus" id="versus">
+    <div class="head"><h2>Same business. Same phone number.</h2><p class="rise">Drag the plum across. Which one would you call?</p></div>
+    <div class="duel" id="duel"><div class="fit" data-w="1280"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="A new website for the same business" tabindex="-1"></iframe></div><div class="fit was" data-w="1280"><iframe class="oldie" data-src="preview/index.html?embed=1&amp;for=old&amp;name=Northgate+Homes" title="An old website" tabindex="-1"></iframe></div>
+      <span class="yr a">2009</span><span class="yr b">Now</span><input id="cut" type="range" min="4" max="96" value="52" aria-label="Slide between the old website and the new one"><i class="knob" aria-hidden="true"></i></div>
   </div>
 </section>
 
-<section class="any" id="any" aria-label="Businesses we design for">
-  <p class="run a">Builders <i style="background-image:url(preview/img/builder.webp)"></i> Law firms <i style="background-image:url(preview/img/law.webp)"></i> Clinics <i style="background-image:url(preview/img/clinic.webp)"></i> Roofers <i style="background-image:url(samples/roofing/img/shingles.webp)"></i> Architects <i style="background-image:url(img/prem-harlock.webp)"></i> Dentists</p>
-  <p class="run b">Gyms <i style="background-image:url(preview/img/gym.webp)"></i> Shops <i style="background-image:url(preview/img/pot2.webp)"></i> Salons <i style="background-image:url(preview/img/salon.webp)"></i> Hotels <i style="background-image:url(preview/img/room.webp)"></i> Repair shops <i style="background-image:url(samples/plumbing/img/copper.webp)"></i> Restaurants</p>
+<section class="any" id="any">
+  <h2 class="sr">Any kind of business</h2>
+  <img class="fl f1" src="preview/img/builder.webp" alt="" loading="lazy" data-par=".16"><img class="fl f2" src="preview/img/salon.webp" alt="" loading="lazy" data-par="-.12"><img class="fl f3" src="preview/img/gym.webp" alt="" loading="lazy" data-par=".22"><img class="fl f4" src="preview/img/room.webp" alt="" loading="lazy" data-par="-.2"><img class="fl f5" src="preview/img/pot2.webp" alt="" loading="lazy" data-par=".1">
+  <svg class="band" id="band" viewBox="0 0 1440 560" role="img" aria-label="Builders, law firms, clinics, roofers, architects, dentists, gyms, shops, salons, hotels, repair shops and restaurants"><defs><path id="w1" d="M-420 420C-120 460 60 150 330 170S760 470 1040 400S1420 80 1900 150"/><path id="w2" d="M-420 90C-60 60 180 420 520 400S980 70 1240 130S1620 460 1900 430"/></defs>
+    <use href="#w2" class="rb two"/><text class="t2" dy=".34em"><textPath href="#w2" id="t2"></textPath></text><use href="#w1" class="rb one"/><text class="t1" dy=".35em"><textPath href="#w1" id="t1"></textPath></text></svg>
   <p class="end">And yours, even if nobody can explain what it does at parties.</p>
 </section>
 
 <section class="get" id="deliver">
-  <div class="head"><h2>What you get.</h2><p>Shown on Growth, the package we'd pick for most businesses.</p></div>
-  <div class="anat" id="anat">
-    <ul class="l">
-      <li data-to="8,8.6"><b>Found on Google Maps</b><p>We set up your Google Business Profile, so people can find you on the map too.</p></li>
-      <li data-to="30,33"><b>Your photos, looking their best</b><p>Phone pictures are fine. We crop, brighten and pick the right ones.</p></li>
-      <li data-to="22,90"><b>Bookings and orders that reach you</b><p>They land in your inbox or straight in your calendar.</p></li>
-    </ul>
-    <div class="mid"><div class="phone big"><img src="img/anatomy.webp" alt="A salon homepage on a phone, with a photo, a headline and free appointment times" width="780" height="1560" loading="lazy"></div></div>
-    <ul class="r">
-      <li data-to="93,5.4"><b>One tap to call, book or buy</b><p>The button people need is always the easiest thing to find.</p></li>
-      <li data-to="74,60"><b>Every word written for you</b><p>Tell us what you do in your own way. We turn it into pages, and you approve them.</p></li>
-      <li data-to="99,86"><b>Designed for phones first</b><p>That's where most people will meet you. Laptops get the same care.</p></li>
-    </ul>
-    <svg class="pens" id="pens" aria-hidden="true"></svg>
+  <div class="head"><h2>What you get.</h2><p class="rise">Shown on Growth, the package we'd pick for most businesses.</p></div>
+  <div class="signs" id="signs">
+    <h3 class="sign" style="--i:0"><span>Found on Google Maps</span><em>set up for you</em></h3>
+    <div class="panel map" id="map"><div class="ptext"><p class="rise">We set up your Google Business Profile, so when somebody nearby needs what you do, the pin they see is yours.</p></div><div class="city" id="city"></div></div>
+    <h3 class="sign" style="--i:1"><span>Booked while you're busy</span><em>calls, bookings, orders</em></h3>
+    <div class="panel book" id="book"><div class="ptext"><p class="rise">One tap to call, book or buy. It lands in your inbox or straight in your calendar.</p><p class="hand">go on, book something</p></div>
+      <div class="phone dial"><div class="scr"><p class="nm" data-biz>Northgate Homes</p><img src="preview/img/salon.webp" alt="" loading="lazy" id="bookpic"><p class="q">When suits you?</p><div class="slots" id="slots" role="group" aria-label="Pick a time"></div><button type="button" class="go" id="bookgo">Book it</button></div></div>
+      <div class="inbox" id="inbox" aria-live="polite"><p class="hand">your phone, a second later</p></div></div>
+    <h3 class="sign" style="--i:2"><span>Your words and photos, polished</span><em>you approve everything</em></h3>
+    <div class="panel fix" id="fix"><div class="ptext"><p class="rise">Tell us what you do in your own way and send the pictures on your phone. We write every page and make the photos look their best.</p></div>
+      <div class="polish" id="polish"><figure class="good"><img src="preview/img/room.webp" alt="" loading="lazy"><figcaption>Ten quiet rooms above the harbor. Breakfast until eleven, because holidays.</figcaption></figure><figure class="bad"><img src="preview/img/room.webp" alt="" loading="lazy"><figcaption>we have 10 rooms nr harbor w/ brekfast incl. call for price thx</figcaption></figure><input type="range" min="4" max="96" value="46" aria-label="Slide between what you send and what goes live" id="cut2"><i class="knob" aria-hidden="true"></i></div></div>
+    <h3 class="sign" style="--i:3"><span>Yours to keep</span><em>all of it, for free</em></h3>
+    <div class="panel own" id="own"><div class="ptext"><p class="rise">The domain is in your name, and the files and logins are handed over free. Some studios switch your website off when you leave. We don't.</p></div>
+      <div class="keys" id="keys"><div class="key"><b>Your domain</b><span>yourbusiness.com, in your name</span></div><div class="key"><b>Your files</b><span>every page and picture</span></div><div class="key"><b>Your logins</b><span>all of them, written down</span></div></div></div>
   </div>
-  <p class="own">And it stays yours. The domain is in your name, and the files and logins are handed over free. Some studios switch your website off when you leave. We don't.</p>
 </section>
 
 <section class="how" id="how">
-  <div class="pin">
-    <div class="steps">
+  <div class="pin" id="pin">
+    <div class="steps" id="stepbox">
       <h2>From hello to live in 2 to 3 weeks.</h2>
       <ol id="steps">
         <li class="on"><button type="button">Tell us the basics</button><p>Your name, what you do and where. One minute, no call to book.</p></li>
@@ -105,21 +108,22 @@
         <li><button type="button">We build it and put it live</button><p>We write every page, test it on real phones and switch it on. You get the keys.</p></li>
       </ol>
     </div>
-    <div class="table" id="table" aria-hidden="true">
-      <div class="sheet s1"><p class="hand">New enquiry</p><dl><dt>Business</dt><dd data-biz>Willow Dental</dd><dt>What we do</dt><dd data-kind>Clinic</dd><dt>Where</dt><dd>Asheville, NC</dd><dt>Email</dt><dd>you@yourbusiness.com</dd></dl><span class="send">Send it</span></div>
-      <div class="sheet s2"><div class="fit" data-w="1280"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="" tabindex="-1"></iframe></div><p class="hand">first draft, tell us what you'd change</p></div>
-      <div class="sheet s3"><p class="big">Quote</p><dl><dt>Growth website, 8 pages</dt><dd>$2,500</dd><dt>Writing every page</dt><dd>included</dd><dt>Domain, first year</dt><dd>included</dd><dt>Hosting, first 30 days</dt><dd>included</dd></dl><p class="sum"><span>Total</span><b>$2,500</b></p><span class="stamp">Fixed</span></div>
-      <div class="sheet s4"><div class="phone"><div class="fit" data-w="390"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="" tabindex="-1"></iframe></div></div><p class="ping"><b>New booking</b><span id="ping1">Site visit, Friday 2:30</span></p><p class="ping two"><b>New message</b><span id="ping2">Could you look at our kitchen?</span></p></div>
+    <div class="slips" id="slips" aria-hidden="true">
+      <div class="slip s1"><p class="hand">New request</p><p><b data-biz>Northgate Homes</b><span data-kind>Builder</span></p><p class="small">"The website's from 2009. Help."</p></div>
+      <div class="slip s2"><div class="fit" data-w="1280"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="" tabindex="-1"></iframe></div><p class="hand">first draft, tell us what you'd change</p></div>
+      <div class="slip s3"><p>Growth website</p><b class="big">$2,500</b><p class="small">Words, domain and first 30 days of hosting included</p><span class="stamp">Fixed</span></div>
+      <div class="slip s4"><p class="ping"><b>New booking</b><span id="ping1">Site visit, Friday 2:30</span></p><p class="ping"><b>New message</b><span id="ping2">Could you look at our kitchen?</span></p></div>
     </div>
+    <div class="iris" id="iris" aria-hidden="true"></div>
   </div>
 </section>
 
 <section class="price" id="pricing">
   <div class="head"><h2>Pick a price. It stays that price.</h2><p>One payment for the website, half to start and half when you approve it. No monthly fee just to keep it.</p></div>
   <div class="tags" id="tags">
-    <canvas class="bough" id="bough" aria-hidden="true"></canvas>
+    <img class="bough" id="bough" src="img/bough.webp" alt="" width="2400" height="525" loading="lazy">
     <article><div class="paper"><h3>Starter</h3><p class="amt">$1,500</p><p class="sub">A simple website to get you online.</p><ul><li>Up to 4 pages</li><li>Works on every phone</li><li>Contact form that emails you</li><li>Domain set up, first year included</li><li>One round of changes</li></ul><a class="btn dark" href="#contact" data-plan="Starter">Start with a free demo</a></div></article>
-    <article class="pick"><div class="paper"><p class="tag">Recommended</p><h3>Growth</h3><p class="amt">$2,500</p><p class="sub">Built to bring in bookings and enquiries, not just look good.</p><ul><li>Up to 8 pages, one for each main thing you sell</li><li>Custom design, with every page written for you</li><li>Online booking or quote requests, connected to your calendar</li><li>Google Business Profile set up, so you show on maps</li><li>Domain set up, first year included</li><li>Two rounds of changes</li></ul><a class="btn" href="#contact" data-plan="Growth">Start with a free demo</a></div></article>
+    <article class="pick"><div class="paper"><p class="tag">Recommended</p><h3>Growth</h3><p class="amt">$2,500</p><p class="sub">Built to bring in bookings and inquiries, not just look good.</p><ul><li>Up to 8 pages, one for each main thing you sell</li><li>Custom design, with every page written for you</li><li>Online booking or quote requests, connected to your calendar</li><li>Google Business Profile set up, so you show on maps</li><li>Domain set up, first year included</li><li>Two rounds of changes</li></ul><a class="btn" href="#contact" data-plan="Growth">Start with a free demo</a></div></article>
     <article><div class="paper"><h3>Authority</h3><p class="amt">$4,500</p><p class="sub">For businesses with several locations or a lot to say.</p><ul><li>Everything in Growth</li><li>Up to 15 pages, with a page for each town or location</li><li>Review requests set up: your Google link and ready-to-send messages</li><li>Search Console and analytics connected, with a launch report</li><li>Three rounds of changes</li></ul><a class="btn dark" href="#contact" data-plan="Authority">Start with a free demo</a></div></article>
   </div>
   <div class="care">
@@ -131,14 +135,13 @@
 </section>
 
 <section class="prem" id="premium">
-  <div class="ptxt"><h2>Premium is a website people play with.</h2><p class="sub">Real 3D, built around your product, in any design you want. This one is live. Drag the house, or take its roof off.</p>
+  <div class="reel" id="reel"><div class="ptxt"><h2>Premium is a website people play with.</h2><p class="sub">Real 3D, built around your product, in any design you want. Scroll, and this house builds itself.</p>
     <ul><li>Everything in Authority</li><li>Real 3D scenes, built for your product</li><li>Fully custom design, no templates</li><li>Unlimited rounds of changes before launch</li></ul>
-    <p class="amt">By quote</p><div class="row"><a class="btn dark" href="#contact" data-plan="Premium">Get a quote</a><a class="more" href="samples/harlock3d/index.html" target="_blank" rel="noopener">See the whole Harlock site</a></div></div>
-  <div class="toy" id="toy"><img src="img/prem-house.webp" alt="A 3D scale model of a house with a timber upper floor" width="1200" height="900" loading="lazy"><canvas id="toyc" aria-hidden="true"></canvas><div class="play"><button type="button" id="tRoof" aria-pressed="false">Lift the roof</button><button type="button" id="tNight" aria-pressed="false">Turn on the lights</button><button type="button" id="tWall">Change the walls</button></div></div>
+    <p class="amt">By quote</p><div class="row"><a class="btn" href="#contact" data-plan="Premium">Get a quote</a></div></div><canvas id="film" width="1280" height="720" aria-label="A hillside house building itself piece by piece" role="img"></canvas></div>
 </section>
 
 <section class="ask" id="faq">
-  <div><h2>Fair questions.</h2><p>Got another one? Write to <a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a> and you'll hear back within 24 hours.</p></div>
+  <div class="side"><h2>Fair questions.</h2><p>Got another one? Write to <a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a> and you'll hear back within 24 hours.</p><img class="fruit" src="img/plums.webp" alt="Golden plums on a branch" width="900" height="900" loading="lazy" data-par=".05"></div>
   <div class="faq">
     <details name="q" open><summary>Do you work with my kind of business?</summary><p>Yes. Restaurants, salons, shops, builders, clinics, lawyers, gyms, repair companies and the ones that don't fit a list. We design around what you sell and how people buy it. We work remotely, by email and video call, so it doesn't matter where you are.</p></details>
     <details name="q"><summary>What does the free demo really cost?</summary><p>Nothing. After you send the form, we design the homepage of your new site using your real business. If you like it, we agree a price. If you don't, you keep our honest notes on your current site and owe nothing.</p></details>
@@ -146,14 +149,13 @@
     <details name="q"><summary>How long does it take, and what do you need from me?</summary><p>Most sites go live 2 to 3 weeks after the deposit. We need your logo if you have one, some photos, what you sell and what it costs, your opening hours, and any reviews you want shown. We write everything else. Quick replies mean a quick launch.</p></details>
     <details name="q"><summary>Who owns the website?</summary><p>You do, once the final payment is in. The domain is registered in your name and the first year is on us. If you ever leave, we hand over the files and every login for free.</p></details>
     <details name="q"><summary>Will it get me customers?</summary><p>It will make it easy for people who find you to call, book or buy, and from Growth up you show on Google Maps. We don't run ads, and nobody can honestly promise Google rankings, so we won't.</p></details>
-    <details name="q"><summary>Why are the samples made up?</summary><p>Because we'd rather be honest than show you work for a client we never had. Your demo will use your own business.</p></details>
   </div>
 </section>
 
 <section class="start" id="contact">
   <div class="ftxt">
     <h2>Fill this in and watch it grow.</h2>
-    <p class="lead">Five answers, five plums. You'll get a free demo of your homepage, or a reply, within 24 hours.</p>
+    <p class="lead">Every answer hangs more golden plums on the tree. You'll get a free demo of your homepage, or a reply, within 24 hours.</p>
     <form class="form" id="form" novalidate>
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -167,7 +169,7 @@
       <p class="consent">By sending this, you agree we may email you about it. See our <a href="privacy.html">privacy policy</a>.</p>
     </form>
   </div>
-  <div class="tree"><canvas id="tree" aria-label="A plum tree in blossom. It grows as you fill in the form, and you can drag it to turn it." role="img"></canvas><p class="hand">drag me around</p></div>
+  <div class="tree" id="tree" role="img" aria-label="A plum tree at night. Golden plums light up as you fill in the form, and you can drag it to turn it."><p class="hand">drag me around</p></div>
 </section>
 </main>
 
@@ -175,11 +177,12 @@
   <p class="word" aria-hidden="true">plumtree</p>
   <div class="foot">
     <p><a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a></p>
-    <p><a href="#samples">Samples</a> <a href="#how">How it works</a> <a href="#pricing">Prices</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
+    <p><a href="#deliver" data-peek="deliver">What you get</a> <a href="#how" data-peek="how">How it works</a> <a href="#pricing" data-peek="pricing">Prices</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
     <details><summary>Photo credits</summary><p>Photos from Flickr, cropped, under <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/spine/1400594376" rel="noopener">Asian Style Duck Breast</a> by rick, <a href="https://www.flickr.com/photos/jakecaptive/4847088512/" rel="noopener">Falsled Kro</a> by Jacob Bøtter, <a href="https://www.flickr.com/photos/thekingstrident/6385445839" rel="noopener">red hair</a> by Keera Russell, <a href="https://www.flickr.com/photos/ucniss/7666327326" rel="noopener">USOC gym</a> by ucniss, <a href="https://www.flickr.com/photos/sunnyviewdental/11042914985" rel="noopener">SunnyView Dental Georgetown operatory_2</a> by SunnyView Dental, <a href="https://www.flickr.com/photos/pasa/11348348954" rel="noopener">Books</a> by Paul Sableman, <a href="https://www.flickr.com/photos/egfocus/9089723477" rel="noopener">Nine Elms Battersea: Embassy Garden&#x27;s show apartments</a> by EG Focus, <a href="https://www.flickr.com/photos/slightlyeverything/6085250160" rel="noopener">after the washing up</a> by kate hiscock, <a href="https://www.flickr.com/photos/deanpieranunzi/13139153485" rel="noopener">DOUBLE-DIPPED</a> by Dean Pie, <a href="https://www.flickr.com/photos/juxdotcom/5625875561" rel="noopener">Bowl</a> by Jux, <a href="https://www.flickr.com/photos/mehgrapher/8784522992" rel="noopener">I&#x27;m in Charge!</a> by Lauren Liston. The repair photos are AI-generated.</p></details>
-    <p>Sample businesses are made up. &copy; 2026 Plumtree Web</p>
+    <p>&copy; 2026 Plumtree Web</p>
   </div>
 </footer>
+<noscript><style>.load, .veil, .iris { display: none !important; }</style></noscript>
 <script src="bloom.js"></script>
 <script src="site.js"></script>
 <script src="flow.js"></script>

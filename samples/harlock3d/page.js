@@ -8,7 +8,7 @@
   /* What the camera does in each part of the page: [laptop, phone] */
   let lid = false, floor = 1, room = null, hour = 10, part = "top";
   const VIEWS = {
-    top: () => [{ az: -.62, el: .3, dist: 63, x: 0, y: 1.8, z: 0, sx: .17, sy: .03 }, { az: -.62, el: .34, dist: 62, x: 0, y: 2, z: 0, sx: 0, sy: -.17 }],
+    top: () => [{ az: -.62, el: .3, dist: 65, x: 0, y: 1.8, z: 0, sx: .205, sy: .03 }, { az: -.62, el: .34, dist: 62, x: 0, y: 2, z: 0, sx: 0, sy: -.17 }],
     build: () => [{ az: -.34, el: .34, dist: 60, x: 0, y: 2.6, z: 0, sx: .15, sy: .06 }, { az: -.5, el: .4, dist: 62, x: 0, y: 2.4, z: 0, sx: 0, sy: -.06 }],
     inside: () => [{ az: -.3, el: .92, dist: 56, x: 0, y: 2.5, z: 0, sx: .16, sy: -.03 }, { az: -.3, el: .95, dist: 60, x: 0, y: 2.5, z: 0, sx: 0, sy: -.17 }],
     design: () => [{ az: -.55, el: .32, dist: 62, x: 0, y: 1.8, z: 0, sx: -.16, sy: .02 }, { az: -.55, el: .36, dist: 58, x: 0, y: 2, z: 0, sx: 0, sy: .2 }],
