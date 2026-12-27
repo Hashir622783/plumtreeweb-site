@@ -7,7 +7,7 @@
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const add = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
   // name on the button, made-up business, homepage headline, homepage button
-  const KINDS = { build: ["Builder", "Northgate Homes", "Built to stay.", "See our homes"], law: ["Law firm", "Hale & Partners", "On your side.", "Talk to a lawyer"], clinic: ["Clinic", "Willow Dental", "Go on, smile.", "Book a visit"], home: ["Home repair", "Riverside Repairs", "Drip? Gone.", "Call us now"], gym: ["Gym", "Ironside", "Lift it. Again.", "Try a class"], shop: ["Shop", "Kiln & Kettle", "Made by hand.", "Shop now"], salon: ["Salon", "Juniper & Co", "Good hair days.", "Book a chair"], food: ["Restaurant", "Copper Spoon", "Slurp loudly.", "Order now"] };
+  const KINDS = { build: ["Builder", "Northgate Homes", "Built to stay.", "See homes"], law: ["Law firm", "Hale & Partners", "On your side.", "Talk to us"], clinic: ["Clinic", "Willow Dental", "Go on, smile.", "Book a visit"], home: ["Home repair", "Riverside Repairs", "Drip? Gone.", "Call us now"], gym: ["Gym", "Ironside", "Lift it. Again.", "Try a class"], shop: ["Shop", "Kiln & Kettle", "Made by hand.", "Shop now"], salon: ["Salon", "Juniper & Co", "Good hair days.", "Book a chair"], food: ["Restaurant", "Copper Spoon", "Slurp loudly.", "Order now"] };
   // a word in the name is enough to guess what it is, until somebody picks a kind themselves
   const GUESS = [["law", /\blaw\b|lawyer|legal|attorney|notary/], ["clinic", /dent|clinic|medic|doctor|physio|therap|\bvet|ortho|chiro|optic/], ["salon", /salon|\bhair|barber|beaut|\bnail|\bspa\b|\bbrow|\blash|tattoo/], ["food", /restaurant|cafe|coffee|bake|pizza|grill|kitchen|bistro|burger|taco|sushi|ramen|noodle|\bbar\b|diner|deli\b|food|cater/], ["gym", /\bgym|fitness|yoga|pilates|boxing|crossfit|martial/], ["home", /plumb|hvac|\bheat|cooling|electric|repair|clean|painter|painting|pest|handy|drain|sewer/], ["build", /build|construct|homes|architect|remodel|contract|real ?estate|propert|roof|carpent/], ["shop", /shop|store|boutique|\bmarket\b|jewel|florist|flower|books|potter|ceramic|goods|gift/]];
   const PINGS = { build: ["Site visit, Friday 2:30", "Could you look at our kitchen?"], law: ["First call, Tuesday 10:00", "Can you read a lease for me?"], clinic: ["Check-up, Friday 2:30", "Do you see kids on Saturdays?"], home: ["Leaking faucet, today 4:00", "Do you come out on Sundays?"], gym: ["First class, Monday 6:15", "I haven't trained in years. OK?"], shop: ["Order: two bowls, one mug", "Is the blue one coming back?"], salon: ["Cut and color, Thursday 5:45", "Can you fix a home dye job?"], food: ["Table for four, Saturday 7:30", "Is the patio open yet?"] };
@@ -39,26 +39,25 @@
 
   /* ---- First screen: the tree has it to itself. Type a name or pick a kind, and a tag with that homepage drops out of the blossom ---- */
   let petals = null; grown.then(() => { petals = Bloom.petals($("#petals"), { scroll: true, count: phone.matches ? 9 : 22 }); });
-  const name = $("#tryName"), kinds = $("#kinds"), show = $("#show"), board = $(".board", show), covers = $$(".cover"), bookpic = $("#bookpic"), stage = $("#stage");
-  let kind = "build", used = false, picked = false, out = false, job = 0, booked = 0;
+  const name = $("#tryName"), kinds = $("#kinds"), show = $("#show"), draft = $(".s2 .cover"), bookpic = $("#bookpic"), stage = $("#stage");
+  for (let i = 1; i < (phone.matches ? 3 : 4); i++) show.append($(".hang", show).cloneNode(true));
+  const spots = $$(".hang", show); let kind = "build", used = false, booked = 0, up = [], mine = null; // up = the tags on the tree, oldest first; mine = the one guessed from the name
   const typed = () => name.value.replace(/\s+/g, " ").trim(), guess = () => { const n = typed().toLowerCase(), g = GUESS.find(x => x[1].test(n)); return g ? g[0] : kind; };
   kinds.innerHTML = Object.entries(KINDS).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="false">${v[0]}${LOOP}</button>`).join("");
   const swap = (im, k) => { if (im.getAttribute("src") !== pic(k)) im.src = pic(k); };
-  const dress = c => { c.dataset.k = kind; $(".cn", c).textContent = typed() || KINDS[kind][1]; $(".ch", c).textContent = KINDS[kind][2]; $(".cb", c).textContent = KINDS[kind][3]; swap($("img", c), kind); };
+  const dress = (c, k) => { c.dataset.k = k; $(".cn", c).textContent = typed() || KINDS[k][1]; $(".ch", c).textContent = KINDS[k][2]; $(".cb", c).textContent = KINDS[k][3]; swap($("img", c), k); };
   let typing = 0, idea = 0; const hint = s => { clearInterval(typing); if (calm) { name.placeholder = s; return; } let i = 0; typing = setInterval(() => { name.placeholder = s.slice(0, ++i) + (i < s.length ? "|" : ""); if (i >= s.length) clearInterval(typing); }, 62); };
-  const words = () => { const n = typed() || KINDS[kind][1]; $(".field").classList.toggle("has", !!typed()); $$("[data-biz]").forEach(x => { x.textContent = n; }); $$("[data-kind]").forEach(x => { x.textContent = KINDS[kind][0]; }); $("#ping1").textContent = PINGS[kind][0]; $("#ping2").textContent = PINGS[kind][1]; bookpic.dataset.k = kind; swap($("img", bookpic), kind); dress(covers[1]); };
+  const words = () => { const n = typed() || KINDS[kind][1]; $(".field").classList.toggle("has", !!typed()); $$("[data-biz]").forEach(x => { x.textContent = n; }); $$("[data-kind]").forEach(x => { x.textContent = KINDS[kind][0]; }); $("#ping1").textContent = PINGS[kind][0]; $("#ping2").textContent = PINGS[kind][1]; bookpic.dataset.k = kind; swap($("img", bookpic), kind); dress(draft, kind); up.forEach(t => { if (t.on) $(".cn", t.el).textContent = typed() || KINDS[t.k][1]; }); $$("button", kinds).forEach(b => b.setAttribute("aria-pressed", up.some(t => t.k === b.dataset.k))); $("#more").classList.toggle("on", up.length > 0 && up.length < 3); };
   const fetched = k => { const i = new Image(); i.src = pic(k); return Promise.race([i.decode().catch(() => 0), new Promise(f => setTimeout(f, 700))]); };
-  // shows the tag for this kind: drops it, or turns it around if one already hangs there
-  const drop = async k => {
-    const turn = out && k !== kind, me = ++job; kind = k; if (!typed()) hint(KINDS[k][1]); press($$("button", kinds), $(`[data-k="${k}"]`, kinds)); words(); await fetched(k); if (me !== job) return;
-    if (!out) { out = true; dress(covers[0]); show.classList.add("in"); kick(15); if (petals && !calm) petals.gust(innerWidth * (phone.matches ? .6 : .78), innerHeight * (phone.matches ? .6 : .34), 170); return; }
-    if (!turn || calm) return dress(covers[0]);
-    kick(9); setTimeout(() => dress(covers[0]), 165);
-    board.animate([{ transform: "rotateY(0deg)", easing: "ease-in" }, { transform: "rotateY(90deg)", offset: .21 }, { transform: "rotateY(-90deg)", offset: .2101, easing: "cubic-bezier(.2, 1.7, .45, 1)" }, { transform: "rotateY(0deg)" }], { duration: 780 });
-  };
-  const away = () => { job++; out = false; show.classList.remove("in"); press($$("button", kinds), null); words(); };
-  kinds.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; used = picked = true; if (phone.matches) kinds.scrollTo({ left: b.offsetLeft - 60, behavior: calm ? "auto" : "smooth" }); drop(b.dataset.k); });
-  name.addEventListener("input", () => { used = true; if (!typed() && !picked) return away(); const k = picked ? kind : guess(); if (!out || k !== kind) drop(k); else { words(); dress(covers[0]); } });
+  // turns a tag around so it shows another kind
+  const turn = async (t, k) => { t.k = k; words(); await fetched(k); if (t.k !== k || !up.includes(t)) return; const c = $(".cover", t.el); if (calm) return dress(c, k); kick(t.el, 9); setTimeout(() => dress(c, t.k), 165);
+    $(".board", t.el).animate([{ transform: "rotateY(0deg)", easing: "ease-in" }, { transform: "rotateY(90deg)", offset: .21 }, { transform: "rotateY(-90deg)", offset: .2101, easing: "cubic-bezier(.2, 1.7, .45, 1)" }, { transform: "rotateY(0deg)" }], { duration: 780 }); };
+  // hangs a new tag in the first free spot. When the tree is full, the oldest tag turns into the new one
+  const hangUp = async k => { kind = k; if (!typed()) hint(KINDS[k][1]); const free = spots.find(s => !up.some(t => t.el === s)); if (!free) { const t = up.shift(); up.push(t); turn(t, k); return t; }
+    const t = { k, el: free }; up.push(t); words(); fetched(k).then(() => { if (!up.includes(t)) return; dress($(".cover", free), t.k); t.on = true; free.classList.add("in"); kick(free, up.length % 2 ? 15 : -15); const r = free.getBoundingClientRect(); if (petals && !calm) petals.gust(r.left + r.width / 2, r.top + 40, 170); }); return t; };
+  const takeDown = t => { up = up.filter(x => x !== t); t.el.classList.remove("in"); if (up.length) kind = up[up.length - 1].k; words(); };
+  kinds.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; used = true; if (phone.matches) kinds.scrollTo({ left: b.offsetLeft - 60, behavior: calm ? "auto" : "smooth" }); const t = up.find(x => x.k === b.dataset.k); if (t) takeDown(t); else hangUp(b.dataset.k); });
+  name.addEventListener("input", async () => { used = true; if (!typed()) { if (mine && up.includes(mine)) takeDown(mine); mine = null; return words(); } const k = guess(); if (!up.length) { mine = 0; mine = await hangUp(k); } else if (mine && up.length === 1 && mine.k !== k) { kind = k; turn(mine, k); } else words(); });
   // until somebody types, the empty field suggests one business after another
   grown.then(() => { hint(KINDS.build[1]); if (!calm) setInterval(() => { if (used || document.hidden || scrollY > innerHeight || document.activeElement === name) return; const l = Object.values(KINDS); hint(l[++idea % l.length][1]); }, 4200); setTimeout(() => Object.keys(KINDS).forEach(fetched), 2500); });
   $("#try").addEventListener("submit", e => { e.preventDefault(); used = true; fill({ biz: typed(), what: KINDS[kind][0] }); $("#contact").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); setTimeout(() => $("[name=name]").focus({ preventScroll: true }), 1100); });
@@ -86,23 +85,19 @@
 
   /* ---- Things on strings swing: price tags, and the keys to your site ---- */
   $$("#keys .key").forEach(k => { const w = document.createElement("div"); w.className = "keyw"; k.replaceWith(w); w.append(k); });
-  const tags = $$("#tags article"), hang = [...tags, ...$$(".keyw"), show], sw = hang.map(() => ({ a: 0, v: 0 })); let swing = 0;
+  const tags = $$("#tags article"), hang = [...tags, ...$$(".keyw"), ...spots], sw = hang.map(() => ({ a: 0, v: 0 })); let swing = 0;
   const sway = () => { swing = 0; let busy = 0; sw.forEach((s, i) => { s.v += (-s.a * 46 - s.v * 1.7) * .016; s.a += s.v * .016; if (Math.abs(s.a) > .02 || Math.abs(s.v) > .06) busy = 1; else s.a = 0; hang[i].style.setProperty("--sw", s.a.toFixed(3)); }); if (busy) swing = requestAnimationFrame(sway); };
   const nudge = (f, on) => { if (calm) return; sw.forEach((s, i) => { if (on(hang[i])) s.v = clamp(s.v + f * (1 + i % 3 * .3), -26, 26); }); if (!swing) swing = requestAnimationFrame(sway); };
-  const kick = v => { if (calm) return; sw[sw.length - 1].v += v; if (!swing) swing = requestAnimationFrame(sway); };
+  const kick = (el, v) => { if (calm) return; sw[hang.indexOf(el)].v += v; if (!swing) swing = requestAnimationFrame(sway); };
   hang.forEach((a, i) => a.addEventListener("pointerenter", e => { if (calm) return; sw[i].v += (e.movementX >= 0 ? 1 : -1) * 13; if (!swing) swing = requestAnimationFrame(sway); }));
   // where the painted bough runs, so each string starts on the wood
   const BOUGH = [.42, .40, .36, .345, .365, .39, .405, .39, .35, .31, .26, .245, .26, .275, .29, .31, .36, .40, .41]; const tie = () => { const im = $("#bough"), c = im.getBoundingClientRect(); if (!c.width) return; tags.forEach(a => { const r = a.parentNode.getBoundingClientRect(), x = clamp((r.left + a.offsetLeft + a.offsetWidth / 2 - c.left) / c.width, 0, .999) * (BOUGH.length - 1), i = x | 0; a.style.setProperty("--tie", (BOUGH[i] + (BOUGH[i + 1] - BOUGH[i]) * (x - i)) * c.width * 481 / 2200 + "px"); }); }; if (!phone.matches) { tie(); addEventListener("resize", tie); addEventListener("load", tie); }
 
-  /* ---- Premium: the scroll plays a film of a house building itself ---- */
-  const film = $("#film"), fx = film.getContext("2d"), FN = 72, shots = []; let want = 0, at = 0, gid = 0, rest = 0;
-  const ok = i => shots[i] && shots[i].ok, find = (i, d) => { while (i >= 0 && i < FN && !ok(i)) i += d; return i >= 0 && i < FN ? i : -1; };
-  const paint = () => { let a = find(Math.floor(at), -1), b = find(Math.floor(at) + 1, 1); if (a < 0) a = b; if (a < 0) return; fx.globalAlpha = 1; fx.drawImage(shots[a], 0, 0, film.width, film.height); const k = b > a ? clamp((at - a) / (b - a)) : 0; if (k > .01) { fx.globalAlpha = k; fx.drawImage(shots[b], 0, 0, film.width, film.height); } };
-  // glides after the scroll, then settles on one sharp picture
-  const glide = () => { const d = want - at; if (Math.abs(d) < .01) { at = want; gid = 0; paint(); return; } at += d * (calm ? 1 : .24); paint(); gid = requestAnimationFrame(glide); };
-  const reel = x => { want = x; if (!gid) gid = requestAnimationFrame(glide); clearTimeout(rest); rest = setTimeout(() => { const a = find(Math.floor(want), -1), b = find(Math.ceil(want), 1); want = b < 0 || (a >= 0 && want - a <= b - want) ? Math.max(a, 0) : b; if (!gid) gid = requestAnimationFrame(glide); }, 130); };
-  seen($("#premium"), () => { const rank = i => i % 8 ? i % 4 ? 2 : 1 : 0, order = [...Array(FN).keys()].filter(i => i % 2 === 0 || i === FN - 1).sort((a, b) => rank(a) - rank(b) || a - b); let n = 0;
-    const one = () => { if (n >= order.length) return; const i = order[n++], im = new Image(); im.onload = () => { im.ok = true; if (!gid) paint(); one(); }; im.onerror = one; shots[i] = im; im.src = `film/${phone.matches ? "s" : "l"}/${String(i).padStart(2, "0")}.webp`; }; for (let k = 0; k < 6; k++) one(); }, { rootMargin: "1600px" });
+  /* ---- 3D quote: a bowl on a turntable. 36 pictures on one sheet, 10 degrees apart ---- */
+  { const box = $("#spin"), i = $("i", box), N = 36; let a = 0, v = 0, id = 0, from = null; const at = () => { const f = ((Math.round(a) % N) + N) % N; i.style.backgroundPosition = `${f % 6 * 20}% ${(f / 6 | 0) * 20}%`; };
+    const roll = () => { id = 0; if (from !== null) return; a += v; v *= .955; at(); if (Math.abs(v) > .012) id = requestAnimationFrame(roll); }; const push = f => { v = clamp(v + f, -1.6, 1.6); if (!id) id = requestAnimationFrame(roll); };
+    seen(box, () => box.classList.add("seen"), { rootMargin: "700px" }); if (!calm) seen(box, () => push(1.5), { threshold: .7 });
+    box.addEventListener("pointerdown", e => { from = e.clientX; v = 0; box.setPointerCapture(e.pointerId); }); box.addEventListener("pointermove", e => { if (from === null) return; const d = (e.clientX - from) * .075; from = e.clientX; a += d; v = d; at(); }); ["pointerup", "pointercancel"].forEach(t => box.addEventListener(t, () => { if (from === null) return; from = null; if (!calm) push(0); })); at(); }
 
   /* ---- Contact: every good answer lights more golden plums ---- */
   const form = $("#form"), note = $("#note"), fields = $$("input[required]", form), tree = $("#tree"); let good = 0, party = 0;
@@ -132,7 +127,7 @@
   (async () => { try { await grown; await add("world/three.min.js"); await add("world/world.js"); W = window.theWorld = await World($("#scene"), { still: true }); aim(); W.settle(); if (!calm) W.run(false), W.run(true); aim(); root.classList.add("live"); } catch (e) { $("#scene").hidden = true; } })();
 
   /* ---- Sending the form ---- */
-  const q = new URLSearchParams(location.search); if (KINDS[q.get("for")]) { kind = q.get("for"); used = picked = true; name.value = (q.get("name") || "").slice(0, 32); fill({ biz: typed(), what: KINDS[kind][0] }); grown.then(() => drop(kind)); }
+  const q = new URLSearchParams(location.search); if (KINDS[q.get("for")]) { kind = q.get("for"); used = true; name.value = (q.get("name") || "").slice(0, 32); fill({ biz: typed(), what: KINDS[kind][0] }); grown.then(() => hangUp(kind)); }
   words(); grow();
   const FORM_KEY = "1c586e80-406f-43eb-9068-d73ef7806e20"; // Web3Forms, sends to our inbox
   const MAIL = '<a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a>';
@@ -151,11 +146,10 @@
 
   /* ---- Everything else that follows the scroll ---- */
   $(".word").innerHTML = [...$(".word").textContent].map(c => `<span>${c}</span>`).join("");
-  const any = $("#any"), prem = $("#premium"), par = $$("[data-par]"); let wait = false, oldY = scrollY;
+  const any = $("#any"), par = $$("[data-par]"); let wait = false, oldY = scrollY;
   const move = () => {
     wait = false; const vh = innerHeight, d = scrollY - oldY; oldY = scrollY; aim();
     const a = any.getBoundingClientRect(); if (a.top < vh && a.bottom > 0) { const p = (vh - a.top) / (vh + a.height); t1.setAttribute("startOffset", (-900 + p * 760).toFixed(1)); t2.setAttribute("startOffset", (-60 - p * 760).toFixed(1)); }
-    const f = prem.getBoundingClientRect(); if (f.top < vh && f.bottom > 0) { reel(calm ? FN - 1 : clamp((-f.top + vh * .25) / (f.height - vh)) * (FN - 1)); }
     if (!calm) { par.forEach(el => { const r = el.parentNode.getBoundingClientRect(); if (r.top < vh * 1.3 && r.bottom > -vh * .3) el.style.setProperty("--par", ((r.top + r.height / 2 - vh / 2) * -el.dataset.par).toFixed(1) + "px"); }); const near = el => { const r = el.getBoundingClientRect(); return r.top < vh && r.bottom > 0; }; if (d && hang.some(near)) nudge(clamp(d * .05, -3, 3), near); }
   };
   const ask = () => { if (!wait) { wait = true; requestAnimationFrame(move); } };
