@@ -9,6 +9,8 @@ window.World = async (canvas, opt = {}) => {
   gl.outputColorSpace = T.LinearSRGBColorSpace; gl.info.autoReset = false;
   [cards, shade].forEach(t => { t.colorSpace = T.NoColorSpace; }); cards.flipY = false; cards.anisotropy = 4; shade.flipY = false;
 
+  const breathe = () => new Promise(f => setTimeout(f)); // the page may answer a click between two heavy steps
+
   /* Unpack the tree */
   const hl = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), at = 4 + hl;
   const arr = (k, A, n) => new A(buf, at + H[k][0], H[k][1] * n);
@@ -41,12 +43,14 @@ window.World = async (canvas, opt = {}) => {
     vec3 haze(vec3 c, vec3 wp, vec3 eye) { vec3 v = wp - eye; float d = length(v), a = max(dot(v / d, sunDir), 0.); float f = 1. - exp(-max(0., d - 9.) * .016); return mix(c, mix(far, low, .45) + glow * str * pow(a, 5.) * .28, clamp(f, 0., .96)); }`;
   const mat = (vs, fs, o = {}) => new T.ShaderMaterial({ uniforms: U, vertexShader: HEAD + vs, fragmentShader: HEAD + fs, ...o });
 
+  await breathe();
   /* Sky */
   const dome = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: { ...U, inv: { value: new T.Matrix4() }, eye: { value: cam.position } }, depthWrite: false, depthTest: false,
     vertexShader: "varying vec2 p; void main() { p = position.xy; gl_Position = vec4(position.xy, 1., 1.); }",
     fragmentShader: HEAD + "varying vec2 p; uniform mat4 inv; uniform vec3 eye; void main() { vec4 q = inv * vec4(p, 1., 1.); vec3 c = sky(normalize(q.xyz / q.w - eye)); gl_FragColor = vec4(c + (hash(gl_FragCoord.xy) - .5) / 160., 1.); }" }));
   dome.frustumCulled = false; dome.renderOrder = -10; scene.add(dome);
 
+  await breathe();
   /* Hills behind hills, each one paler */
   const ridge = (z, y, amp, k, s) => {
     const g = new T.PlaneGeometry(z * 3.4, 1, 150, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), up = p.getY(i) > 0; const n = Math.sin(x * s + k) * .5 + Math.sin(x * s * 2.3 + k * 3) * .28 + Math.sin(x * s * 5.1 + k * 7) * .1; p.setXYZ(i, x, up ? y + n * amp : -26, -z); } g.computeBoundingSphere();
@@ -54,6 +58,7 @@ window.World = async (canvas, opt = {}) => {
       fragmentShader: HEAD + "varying vec3 wp; uniform float ty, k; void main() { vec3 d = normalize(wp - cameraPosition); float a = max(dot(d, sunDir), 0.); vec3 base = mix(mix(soil, far, .30 + k * .17), low, .06 + k * .13);  float mist = smoothstep(ty + 1.2, ty - 5. - k, wp.y); vec3 c = mix(base, mix(far, low, .62), mist * .85); c += glow * str * pow(a, 8.) * .30; gl_FragColor = vec4(c, 1.); }" })); m.renderOrder = -9 + (100 - z) / 100; scene.add(m); };
   ridge(130, 7.5, 5.5, 3, .055); ridge(92, 2.5, 3.6, 2, .075); ridge(62, -1.2, 2.4, 1, .1); ridge(40, -3.4, 1.4, 0, .15);
 
+  await breathe();
   /* The hill and its grass */
   const G = new T.PlaneGeometry(76, 60, 110, 90); G.rotateX(-Math.PI / 2); G.translate(0, 0, -4);
   scene.add(new T.Mesh(G, mat("varying vec3 wp; void main() { wp = position; wp.y = hill(wp.xz); gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.); }",
@@ -72,6 +77,7 @@ window.World = async (canvas, opt = {}) => {
     `varying float h, rnd; varying vec3 wp; uniform sampler2D shade; uniform float blossom; void main() { float sh = texture2D(shade, wp.xz / 18. + .5).r * max(blossom, .35); vec3 c = mix(soil * .9, mix(grass, lit, .10 + .22 * rnd), h * .85 + .1); c = mix(c, c * .5, sh * .75); vec3 d = normalize(wp - cameraPosition); c += rim * str * h * (.10 + pow(max(dot(d, sunDir), 0.), 3.) * .5) * (1. - sh * .8); gl_FragColor = vec4(haze(c, wp, cameraPosition), 1.); }`, { side: T.DoubleSide }));
   lawn.frustumCulled = false; scene.add(lawn);
 
+  await breathe();
   /* Trunk and branches */
   const S = H.s, wood = new T.BufferGeometry(); wood.setAttribute("position", new T.BufferAttribute(arr("v", Int16Array, 3), 3, true)); wood.setAttribute("normal", new T.BufferAttribute(arr("n", Int8Array, 3), 3, true)); wood.setAttribute("uv", new T.BufferAttribute(arr("u", Int16Array, 2), 2)); wood.setIndex(new T.BufferAttribute(arr("f", Uint16Array, 1), 1));
   const SWAY = `vec3 sway(vec3 p) { float k = smoothstep(1.2, 6., p.y); p.x += (sin(time * .8 + p.z * .4) * .05 + sin(time * 1.7 + p.y) * .015) * k * wind; p.z += cos(time * .65 + p.x * .4) * .035 * k * wind; return p; }`;
@@ -82,6 +88,7 @@ window.World = async (canvas, opt = {}) => {
       vec3 c = bark * (mix(dark, lit, up * .7) * 1.05 + lit * df * .9 * str) * (1. - cover * .42); float ed = pow(1. - max(dot(-d, n), 0.), 3.); c += rim * str * ed * (.18 + .9 * pow(max(dot(d, sunDir), 0.), 3.)); c *= mix(.62, 1., smoothstep(-.1, .7, wp.y)); gl_FragColor = vec4(haze(c, wp, cameraPosition), 1.); }`));
   trunk.frustumCulled = false; scene.add(trunk);
 
+  await breathe();
   /* Blossom, then dark plum leaves: photographs of real-looking clusters that always face you */
   const n = H.c[1], quad = new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]);
   const cloud = kind => {
@@ -101,6 +108,7 @@ window.World = async (canvas, opt = {}) => {
   };
   const petals = cloud(0), leaves = cloud(1);
 
+  await breathe();
   /* Golden plums, and the glow they get after dark */
   const np = H.p[1], pp = arr("p", Int16Array, 3), order = new Float32Array(np), pop = new Float32Array(np); { // the first plums to light up are the ones facing you at the form (yaw .95)
     const z = i => pp[i * 3 + 2] * Math.cos(.95) + pp[i * 3] * Math.sin(.95), rank = [...Array(np).keys()].map(i => [i, z(i) / 32767 * 1.6 + (i * 37 % np) / np * .5]).sort((a, b) => b[1] - a[1]); rank.forEach(([i], k) => { order[i] = k; }); }
@@ -111,6 +119,7 @@ window.World = async (canvas, opt = {}) => {
   const halo = fruit(new T.PlaneGeometry(1, 1), PV + "void main() { nn = normal; lo = position.xy * 2.; wp = where(); vec4 v = viewMatrix * vec4(wp, 1.); v.xy += position.xy * 1.9 * pop; vec4 near = projectionMatrix * vec4(v.xy, v.z + .5, 1.); gl_Position = projectionMatrix * v; gl_Position.z = near.z / near.w * gl_Position.w; }",
     "varying vec3 nn, wp; varying vec2 lo; void main() { float r = length(lo), a = pow(max(0., 1. - r), 2.2) * lamp * smoothstep(.10, .24, r); gl_FragColor = vec4(vec3(1., .66, .26) * a * .62, 0.); }", { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, }, 5);
 
+  await breathe();
   /* An orchard in the distance: small pictures of this same tree */
   const snap = new T.WebGLRenderTarget(320, 320, { samples: 4, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }), oc = new T.OrthographicCamera(-4.9, 4.9, 6.9, -.35, .1, 60); oc.position.set(0, 1.2, 20); oc.lookAt(0, 1.2, 0);
   const grove = new T.InstancedBufferGeometry(); grove.setAttribute("position", new T.BufferAttribute(new Float32Array([-.68, 0, 0, .68, 0, 0, -.68, 1, 0, .68, 1, 0]), 3)); grove.setIndex([0, 1, 2, 2, 1, 3]);
@@ -121,6 +130,7 @@ window.World = async (canvas, opt = {}) => {
   groveM.frustumCulled = false; groveM.renderOrder = 0; scene.add(groveM);
   const photo = () => { const keep = [dome, lawn, groveM, ball, halo].map(m => [m, m.visible]), bgs = scene.children.filter(m => m !== trunk && m !== petals && m !== leaves); const was = bgs.map(m => m.visible); bgs.forEach(m => { m.visible = false; }); gl.setRenderTarget(snap); gl.setClearColor(0, 0); gl.clear(); const y = U.yaw.value, d = U.far.value; gl.render(scene, oc); gl.setRenderTarget(null); bgs.forEach((m, i) => { m.visible = was[i]; }); keep.forEach(([m, v]) => { m.visible = v; }); U.yaw.value = y; U.far.value = d; };
 
+  await breathe();
   /* Where the camera stands and what time it is. go = what the page wants, now = where we are */
   const now = { day: null, season: 1, yaw: 0, dist: 13, h: 1.15, look: 2.75, sx: 0, sy: 0, fov: 32, lamp: 0, bloom: 1 }, go = { ...now }, mixc = {}; let from = "dawn", spin = 0, spinV = 0, need = 0, on = true, id = 0, last = 0, w = 0, h = 0;
   for (const k in DAY.dawn) mixc[k] = k === "str" ? 1 : DAY.dawn[k].clone();
@@ -154,5 +164,6 @@ window.World = async (canvas, opt = {}) => {
     run(v) { v = v && !document.hidden; if (v === on) { wake(); return; } on = v; if (on) wake(); },
   };
   addEventListener("resize", () => { if (calm) wake(); }); document.addEventListener("visibilitychange", () => { if (document.hidden) on = false; });
+  size(); place(); await breathe(); await gl.compileAsync(scene, cam).catch(() => 0); // let the graphics card get ready without holding up the page
   if (!opt.still) wake(); return api;
 };

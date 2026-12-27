@@ -6,17 +6,16 @@
   const seen = (el, fn, o = { threshold: .3 }) => el && new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); fn(el); } }, o).observe(el);
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const add = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
-  const KINDS = { build: ["Builder", "Northgate Homes"], law: ["Law firm", "Hale & Partners"], clinic: ["Clinic", "Willow Dental"], home: ["Home repair", "Riverside Repairs"], gym: ["Gym", "Ironside"], shop: ["Shop", "Kiln & Kettle"], salon: ["Salon", "Juniper & Co"], food: ["Restaurant", "Copper Spoon"] };
+  // name on the button, made-up business, homepage headline, homepage button
+  const KINDS = { build: ["Builder", "Northgate Homes", "Built to stay.", "See our homes"], law: ["Law firm", "Hale & Partners", "On your side.", "Talk to a lawyer"], clinic: ["Clinic", "Willow Dental", "Go on, smile.", "Book a visit"], home: ["Home repair", "Riverside Repairs", "Drip? Gone.", "Call us now"], gym: ["Gym", "Ironside", "Lift it. Again.", "Try a class"], shop: ["Shop", "Kiln & Kettle", "Made by hand.", "Shop now"], salon: ["Salon", "Juniper & Co", "Good hair days.", "Book a chair"], food: ["Restaurant", "Copper Spoon", "Slurp loudly.", "Order now"] };
+  // a word in the name is enough to guess what it is, until somebody picks a kind themselves
+  const GUESS = [["law", /\blaw\b|lawyer|legal|attorney|notary/], ["clinic", /dent|clinic|medic|doctor|physio|therap|\bvet|ortho|chiro|optic/], ["salon", /salon|\bhair|barber|beaut|\bnail|\bspa\b|\bbrow|\blash|tattoo/], ["food", /restaurant|cafe|coffee|bake|pizza|grill|kitchen|bistro|burger|taco|sushi|ramen|noodle|\bbar\b|diner|deli\b|food|cater/], ["gym", /\bgym|fitness|yoga|pilates|boxing|crossfit|martial/], ["home", /plumb|hvac|\bheat|cooling|electric|repair|clean|painter|painting|pest|handy|drain|sewer/], ["build", /build|construct|homes|architect|remodel|contract|real ?estate|propert|roof|carpent/], ["shop", /shop|store|boutique|\bmarket\b|jewel|florist|flower|books|potter|ceramic|goods|gift/]];
   const PINGS = { build: ["Site visit, Friday 2:30", "Could you look at our kitchen?"], law: ["First call, Tuesday 10:00", "Can you read a lease for me?"], clinic: ["Check-up, Friday 2:30", "Do you see kids on Saturdays?"], home: ["Leaking faucet, today 4:00", "Do you come out on Sundays?"], gym: ["First class, Monday 6:15", "I haven't trained in years. OK?"], shop: ["Order: two bowls, one mug", "Is the blue one coming back?"], salon: ["Cut and color, Thursday 5:45", "Can you fix a home dye job?"], food: ["Table for four, Saturday 7:30", "Is the patio open yet?"] };
-  const SHOTS = { build: "builder", law: "law", clinic: "clinic", home: "builder", gym: "gym", shop: "pot2", salon: "salon", food: "food" };
+  const pic = k => `img/kind-${k}.webp`;
   const LOOP = '<svg class="loop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 9C34 1 78 0 93 11c10 9-3 22-29 25C38 39 8 37 4 24 1 13 20 5 46 4"/></svg>';
 
-  /* ---- Loading screen: buds open on a small tree, then the page opens as a circle ---- */
-  const load = $("#load"), bar = $("#bar"), t0 = performance.now(); let loaded = false;
-  $("#buds").innerHTML = [[34, 58], [44, 52], [58, 46], [52, 66], [68, 78], [84, 34], [78, 46], [92, 60], [101, 74], [120, 36], [112, 50], [128, 44], [146, 44], [138, 60], [168, 58], [156, 62], [142, 76], [70, 58], [104, 28], [30, 70], [172, 70]].map(([x, y], i) => { const r = 5.6 + (i * 7 % 4), g = i % 6 === 4; return `<g style="animation-delay:${(.62 + (i * 5 % 21) * .038).toFixed(2)}s">${g ? `<circle cx="${x}" cy="${y + 5}" r="6.5" fill="#f2b135"/>` : [0, 1, 2, 3, 4].map(k => `<circle cx="${(x + Math.cos(k * 1.257 + i) * r * .62).toFixed(1)}" cy="${(y + Math.sin(k * 1.257 + i) * r * .62).toFixed(1)}" r="${(r * .56).toFixed(1)}" fill="${k % 2 ? "#f8d3dd" : "#f8edf0"}"/>`).join("") + `<circle cx="${x}" cy="${y}" r="1.7" fill="#f2b135"/>`}</g>`; }).join("");
-  const part = n => bar.style.setProperty("--p", n + "%");
-  const enter = () => { if (loaded) return; loaded = true; part(100); setTimeout(() => { load.classList.add("go"); root.classList.add("ready"); lines(); setTimeout(() => load.remove(), 1400); }, calm ? 0 : Math.max(120, 1700 - (performance.now() - t0))); };
-  part(18); setTimeout(enter, 5200);
+  /* ---- Opening: CSS grows the tree (see the script in index.html). Heavy work waits until it has finished ---- */
+  const grown = (window.grown || Promise.resolve()).then(() => { lines(); return new Promise(ok => setTimeout(() => { root.classList.add("ready", "settled"); ok(); }, calm || root.classList.contains("late") ? 60 : 1500)); });
 
   /* ---- Buttons: colour floods in from the pointer, words roll, a click shakes petals loose ---- */
   $$(".btn").forEach(b => { const s = b.textContent; b.innerHTML = '<span class="roll"><span></span></span>'; const i = $(".roll span", b); i.textContent = s; i.dataset.t = s;
@@ -25,7 +24,7 @@
   addEventListener("click", e => { const b = e.target.closest(".btn, .kinds button, .slots button, .go"); if (b) { const r = b.getBoundingClientRect(); shake(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, b.matches(".btn, .go") ? 12 : 6); } });
 
   /* ---- Rising lines: each line of a heading comes up from behind an edge ---- */
-  const rise = $$("h1, h2:not(.sr), .rise, .stage .lead, .start .lead, .any .end"); if (!calm) rise.forEach(h => h.classList.add("pre"));
+  const rise = $$("h2:not(.sr), .rise, .start .lead, .any .end"); if (!calm) rise.forEach(h => h.classList.add("pre"));
   const split = h => { const keep = h.innerHTML, ws = []; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t ? " " : ""); const s = document.createElement("span"); s.style.display = "inline-block"; s.textContent = t; ws.push(s); f.append(s); }); c.replaceWith(f); } else walk(c); }); };
     if (h.querySelector("a, b, i")) { h.classList.remove("pre"); return; } walk(h); const rows = []; let y = null; ws.forEach(w => { if (y === null || Math.abs(w.offsetTop - y) > 6) { rows.push([]); y = w.offsetTop; } rows[rows.length - 1].push(w.textContent); });
     h.innerHTML = rows.map((r, i) => `<span class="ln"><span style="--i:${i}">${r.join(" ").replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span></span>`).join(" "); h.classList.remove("pre"); void h.offsetWidth; h.classList.add("up"); setTimeout(() => { h.innerHTML = keep; h.classList.remove("up"); }, 1300 + rows.length * 100); };
@@ -38,39 +37,35 @@
   mega.addEventListener("click", e => { if (e.target.closest("a")) menu(false); }); $$("[data-pic]", mega).forEach(a => ["pointerenter", "focus"].forEach(t => a.addEventListener(t, () => { megapic.style.backgroundImage = shot(a.dataset.pic); })));
   if (mouse) $$("[data-peek]").forEach(a => { a.addEventListener("pointerenter", () => { peek.style.backgroundImage = shot(a.dataset.peek); peek.classList.add("on"); }); a.addEventListener("pointerleave", () => peek.classList.remove("on")); a.addEventListener("pointermove", e => { const w = peek.offsetWidth, h = peek.offsetHeight, up = e.clientY > innerHeight / 2; peek.style.translate = `${clamp(e.clientX - w / 2, 10, innerWidth - w - 10)}px ${up ? e.clientY - h - 26 : e.clientY + 30}px`; }); });
 
-  /* ---- Previews are real pages drawn at full width and scaled down ---- */
-  const fit = el => { const f = $("iframe", el), w = +el.dataset.w, s = el.clientWidth / w; if (!s) return; f.style.width = w + "px"; f.style.height = Math.ceil(el.clientHeight / s) + "px"; f.style.transform = `scale(${s})`; };
-  if (phone.matches) $$(".fit").forEach(f => { f.dataset.w = 390; });
-  const ro = new ResizeObserver(e => e.forEach(x => fit(x.target))); $$(".fit").forEach(f => ro.observe(f));
-
-  /* ---- First screen: type a name, and a homepage climbs out of the grass ---- */
-  const petals = Bloom.petals($("#petals"), { scroll: true, count: phone.matches ? 9 : 22 });
-  const name = $("#tryName"), kinds = $("#kinds"), show = $("#show"), url = $("#url"), full = $("#full"), frame = $(".show iframe"), later = $$("iframe.later"), stage = $("#stage");
-  let kind = "build", used = false, turn = 0, up = false, booked = 0;
-  const typed = () => name.value.replace(/\s+/g, " ").trim(), site = n => n.toLowerCase().replace(/&/g, "and").replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 30) || "yourbusiness";
+  /* ---- First screen: the tree has it to itself. Type a name or pick a kind, and a tag with that homepage drops out of the blossom ---- */
+  let petals = null; grown.then(() => { petals = Bloom.petals($("#petals"), { scroll: true, count: phone.matches ? 9 : 22 }); });
+  const name = $("#tryName"), kinds = $("#kinds"), show = $("#show"), board = $(".board", show), covers = $$(".cover"), bookpic = $("#bookpic"), stage = $("#stage");
+  let kind = "build", used = false, picked = false, out = false, job = 0, booked = 0;
+  const typed = () => name.value.replace(/\s+/g, " ").trim(), guess = () => { const n = typed().toLowerCase(), g = GUESS.find(x => x[1].test(n)); return g ? g[0] : kind; };
   kinds.innerHTML = Object.entries(KINDS).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="false">${v[0]}${LOOP}</button>`).join("");
-  const tell = m => [frame, ...later].forEach(f => f.contentWindow && f.src && f.contentWindow.postMessage(m, "*"));
-  const wakeFrames = () => { [...later, $(".oldie")].forEach(f => { if (!f.src) f.src = f.dataset.src.replace(/for=build/, "for=" + kind) + (f.classList.contains("later") ? "&name=" + encodeURIComponent(typed()) : ""); }); }; ["#why", "#how"].forEach(s => seen($(s), wakeFrames, { rootMargin: "600px" }));
-  let typing = 0; const hint = s => { clearInterval(typing); if (calm || used) { name.placeholder = s; return; } let i = 0; typing = setInterval(() => { name.placeholder = s.slice(0, ++i) + (i < s.length ? "|" : ""); if (i >= s.length) clearInterval(typing); }, 62); };
-  const words = () => { const n = typed() || KINDS[kind][1]; url.textContent = site(n) + (typed() ? ".com" : ".example"); full.href = `preview/index.html?for=${kind}&name=${encodeURIComponent(typed())}`; $(".field").classList.toggle("has", !!typed()); hint(KINDS[kind][1]); $$("[data-biz]").forEach(x => { x.textContent = n; }); $$("[data-kind]").forEach(x => { x.textContent = KINDS[kind][0]; }); $("#ping1").textContent = PINGS[kind][0]; $("#ping2").textContent = PINGS[kind][1]; $("#bookpic").src = `preview/img/${SHOTS[kind]}.webp`; };
-  const raise = () => { if (up) return; up = true; show.classList.add("in"); if (petals && !calm) petals.gust(innerWidth * .72, innerHeight * .8, 260); aim(); };
-  const showKind = k => { kind = k; const b = $(`[data-k="${k}"]`, kinds); press($$("button", kinds), b); if (phone.matches) kinds.scrollTo({ left: b.offsetLeft - 60, behavior: calm ? "auto" : "smooth" }); raise(); tell({ show: k, name: typed(), wipe: true }); words(); if (petals && !calm && scrollY < innerHeight) petals.gust(innerWidth * .74, innerHeight * .4, 170); };
-  const next = () => { clearTimeout(turn); if (used || calm) return; turn = setTimeout(() => { const ks = Object.keys(KINDS); if (scrollY < innerHeight * .5 && !document.hidden) showKind(ks[(ks.indexOf(kind) + 1) % ks.length]); next(); }, 5600); };
-  const take = () => { used = true; clearTimeout(turn); };
-  kinds.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { take(); showKind(b.dataset.k); } });
-  name.addEventListener("input", () => { take(); if (!up) showKind(kind); else { tell({ name: typed() }); words(); } }); name.addEventListener("focus", take);
-  $("#try").addEventListener("submit", e => { e.preventDefault(); take(); fill({ biz: typed(), what: KINDS[kind][0] }); $("#contact").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); setTimeout(() => $("[name=name]").focus({ preventScroll: true }), 1100); });
-  // The tree gets a few seconds alone. Then the 2009 site turns up, and gets swept away
-  addEventListener("message", e => { if (e.data !== "site-ready" || e.source !== frame.contentWindow) return; const go = () => { if (used) { if (up) tell({ show: kind, name: typed(), wipe: true }); return; } raise(); setTimeout(() => { if (!used) { showKind(kind); next(); } else tell({ show: kind, name: typed(), wipe: true }); }, calm ? 0 : 1500); }; setTimeout(go, loaded ? 2600 : 4600); });
-  const loadFrame = () => { frame.src = frame.dataset.src; }; if (document.readyState === "complete") loadFrame(); else addEventListener("load", loadFrame, { once: true });
+  const swap = (im, k) => { if (im.getAttribute("src") !== pic(k)) im.src = pic(k); };
+  const dress = c => { c.dataset.k = kind; $(".cn", c).textContent = typed() || KINDS[kind][1]; $(".ch", c).textContent = KINDS[kind][2]; $(".cb", c).textContent = KINDS[kind][3]; swap($("img", c), kind); };
+  let typing = 0, idea = 0; const hint = s => { clearInterval(typing); if (calm) { name.placeholder = s; return; } let i = 0; typing = setInterval(() => { name.placeholder = s.slice(0, ++i) + (i < s.length ? "|" : ""); if (i >= s.length) clearInterval(typing); }, 62); };
+  const words = () => { const n = typed() || KINDS[kind][1]; $(".field").classList.toggle("has", !!typed()); $$("[data-biz]").forEach(x => { x.textContent = n; }); $$("[data-kind]").forEach(x => { x.textContent = KINDS[kind][0]; }); $("#ping1").textContent = PINGS[kind][0]; $("#ping2").textContent = PINGS[kind][1]; bookpic.dataset.k = kind; swap($("img", bookpic), kind); dress(covers[1]); };
+  const fetched = k => { const i = new Image(); i.src = pic(k); return Promise.race([i.decode().catch(() => 0), new Promise(f => setTimeout(f, 700))]); };
+  // shows the tag for this kind: drops it, or turns it around if one already hangs there
+  const drop = async k => {
+    const turn = out && k !== kind, me = ++job; kind = k; if (!typed()) hint(KINDS[k][1]); press($$("button", kinds), $(`[data-k="${k}"]`, kinds)); words(); await fetched(k); if (me !== job) return;
+    if (!out) { out = true; dress(covers[0]); show.classList.add("in"); kick(15); if (petals && !calm) petals.gust(innerWidth * (phone.matches ? .6 : .78), innerHeight * (phone.matches ? .6 : .34), 170); return; }
+    if (!turn || calm) return dress(covers[0]);
+    kick(9); setTimeout(() => dress(covers[0]), 165);
+    board.animate([{ transform: "rotateY(0deg)", easing: "ease-in" }, { transform: "rotateY(90deg)", offset: .21 }, { transform: "rotateY(-90deg)", offset: .2101, easing: "cubic-bezier(.2, 1.7, .45, 1)" }, { transform: "rotateY(0deg)" }], { duration: 780 });
+  };
+  const away = () => { job++; out = false; show.classList.remove("in"); press($$("button", kinds), null); words(); };
+  kinds.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; used = picked = true; if (phone.matches) kinds.scrollTo({ left: b.offsetLeft - 60, behavior: calm ? "auto" : "smooth" }); drop(b.dataset.k); });
+  name.addEventListener("input", () => { used = true; if (!typed() && !picked) return away(); const k = picked ? kind : guess(); if (!out || k !== kind) drop(k); else { words(); dress(covers[0]); } });
+  // until somebody types, the empty field suggests one business after another
+  grown.then(() => { hint(KINDS.build[1]); if (!calm) setInterval(() => { if (used || document.hidden || scrollY > innerHeight || document.activeElement === name) return; const l = Object.values(KINDS); hint(l[++idea % l.length][1]); }, 4200); setTimeout(() => Object.keys(KINDS).forEach(fetched), 2500); });
+  $("#try").addEventListener("submit", e => { e.preventDefault(); used = true; fill({ biz: typed(), what: KINDS[kind][0] }); $("#contact").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); setTimeout(() => $("[name=name]").focus({ preventScroll: true }), 1100); });
 
-  /* ---- Drag the plum: old site against new, rough against polished ---- */
-  [["#duel", "#cut"], ["#polish", "#cut2"]].forEach(([box, inp]) => { const b = $(box), i = $(inp), set = () => b.style.setProperty("--cut", i.value + "%"); i.addEventListener("input", () => { i.dataset.own = 1; set(); });
+  /* ---- Drag the plum: rough against polished ---- */
+  [["#polish", "#cut2"]].forEach(([box, inp]) => { const b = $(box), i = $(inp), set = () => b.style.setProperty("--cut", i.value + "%"); i.addEventListener("input", () => { i.dataset.own = 1; set(); });
     if (!calm) seen(b, () => { const from = +i.value, t = performance.now(), go = n => { if (i.dataset.own) return; const k = Math.min(1, (n - t) / 2200); i.value = from + Math.sin(k * 6.283) * 26 * (1 - k * .4); set(); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: .6 }); });
-
-  /* ---- The sentence that fills in ---- */
-  const say = $("#say"); [...say.childNodes].forEach(n => { if (n.nodeType !== 3) return; const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t ? " " : ""); const w = document.createElement("span"); w.className = "w"; w.textContent = t; f.append(w); }); n.replaceWith(f); });
-  const parts = $$(".w, .pic", say);
 
   /* ---- Words on ribbons ---- */
   const ribbon = (el, list) => { const s = Array(3).fill(list).flat(); el.innerHTML = s.map(w => `<tspan>${w}</tspan>`).join("<tspan>\u2003</tspan>").replace(/<tspan>\u2003<\/tspan>/g, "\u2003"); };
@@ -91,9 +86,10 @@
 
   /* ---- Things on strings swing: price tags, and the keys to your site ---- */
   $$("#keys .key").forEach(k => { const w = document.createElement("div"); w.className = "keyw"; k.replaceWith(w); w.append(k); });
-  const tags = $$("#tags article"), hang = [...tags, ...$$(".keyw")], sw = hang.map(() => ({ a: 0, v: 0 })); let swing = 0;
+  const tags = $$("#tags article"), hang = [...tags, ...$$(".keyw"), show], sw = hang.map(() => ({ a: 0, v: 0 })); let swing = 0;
   const sway = () => { swing = 0; let busy = 0; sw.forEach((s, i) => { s.v += (-s.a * 46 - s.v * 1.7) * .016; s.a += s.v * .016; if (Math.abs(s.a) > .02 || Math.abs(s.v) > .06) busy = 1; else s.a = 0; hang[i].style.setProperty("--sw", s.a.toFixed(3)); }); if (busy) swing = requestAnimationFrame(sway); };
   const nudge = (f, on) => { if (calm) return; sw.forEach((s, i) => { if (on(hang[i])) s.v = clamp(s.v + f * (1 + i % 3 * .3), -26, 26); }); if (!swing) swing = requestAnimationFrame(sway); };
+  const kick = v => { if (calm) return; sw[sw.length - 1].v += v; if (!swing) swing = requestAnimationFrame(sway); };
   hang.forEach((a, i) => a.addEventListener("pointerenter", e => { if (calm) return; sw[i].v += (e.movementX >= 0 ? 1 : -1) * 13; if (!swing) swing = requestAnimationFrame(sway); }));
   // where the painted bough runs, so each string starts on the wood
   const BOUGH = [.42, .40, .36, .345, .365, .39, .405, .39, .35, .31, .26, .245, .26, .275, .29, .31, .36, .40, .41]; const tie = () => { const im = $("#bough"), c = im.getBoundingClientRect(); if (!c.width) return; tags.forEach(a => { const r = a.parentNode.getBoundingClientRect(), x = clamp((r.left + a.offsetLeft + a.offsetWidth / 2 - c.left) / c.width, 0, .999) * (BOUGH.length - 1), i = x | 0; a.style.setProperty("--tie", (BOUGH[i] + (BOUGH[i + 1] - BOUGH[i]) * (x - i)) * c.width * 481 / 2200 + "px"); }); }; if (!phone.matches) { tie(); addEventListener("resize", tie); addEventListener("load", tie); }
@@ -124,17 +120,19 @@
   const aim = () => {
     const vh = innerHeight, p = phone.matches, tall = p ? 1 : clamp(1.62 / (innerWidth / vh), 1, 1.8), H = hero.getBoundingClientRect(), Q = how.getBoundingClientRect(), S = start.getBoundingClientRect(); let on = false, s = null, open = 0;
     const z = clamp(-H.top / (H.height - vh || 1)); stage.style.setProperty("--z", z.toFixed(3)); stage.classList.toggle("gone", z > .5);
-    if (H.bottom > 0) { veil.style.opacity = smooth(.66, .97, z).toFixed(3); on = z < .985; const k = smooth(.04, .95, z); s = { day: ["dawn", "spring", k * .8], season: 1, lamp: 0, bloom: 1, plums: 0, yaw: -.25 + mx * .10 + k * .5, dist: (p ? 27 : (up ? 15.6 : 14.6) * tall) * (1 - k) + 2.3 * k, h: (1.15 + my * .25) * (1 - k) + 4.1 * k, look: (p ? 2.5 : up ? 2.95 : 2.85) * (1 - k) + 4.3 * k, sx: p ? 0 : .42 * (1 - k), sy: p ? -.46 * (1 - k) : tall > 1.3 ? -.22 * (1 - k) : up ? .05 * (1 - k) : 0, fov: 32 + k * 14 }; }
+    if (H.bottom > 0) { veil.style.opacity = smooth(.66, .97, z).toFixed(3); on = z < .985; const k = smooth(.04, .95, z); s = { day: ["dawn", "spring", k * .8], season: 1, lamp: 0, bloom: 1, plums: 0, yaw: -.25 + mx * .10 + k * .5, dist: (p ? 27 : 14.6 * tall) * (1 - k) + 2.3 * k, h: (1.15 + my * .25) * (1 - k) + 4.1 * k, look: (p ? 2.5 : 2.85) * (1 - k) + 4.3 * k, sx: p ? 0 : .42 * (1 - k), sy: p ? -.46 * (1 - k) : tall > 1.3 ? -.22 * (1 - k) : 0, fov: 32 + k * 14 }; }
     if (Q.top < vh && Q.bottom > 0) { const q = clamp(-Q.top / (Q.height - vh)), o = open = smooth(.0, .15, q), x = clamp((q - .2) / .8) * 4, n = Math.min(3, x | 0), f = smooth(.72, 1, x - n); iris.style.setProperty("--r", (o * o * Math.hypot(innerWidth, vh)).toFixed(0) + "px"); iris.style.visibility = o >= 1 ? "hidden" : "visible"; if (q > .1) setStep(n); else if (step !== 0) setStep(0); const se = n + (n < 3 ? f : 0); on = o > .002; s = { day: [YEAR[n], YEAR[Math.min(3, n + 1)], f], season: se, lamp: 0, bloom: 1, plums: undefined, yaw: .3 + x * .32 + mx * .06, dist: p ? 25 : 14.4 * tall, h: 1.2 + my * .2, look: p ? 2.4 : 2.95, sx: p ? 0 : .40, sy: p ? .34 : .02, fov: 32 }; }
     if (S.top < vh && S.bottom > 0) { on = true; s = { day: ["night"], season: 1, lamp: 1, bloom: .8 + good * .04, plums: party ? 61 : 8 + good * 10, yaw: .9 + mx * .05, dist: p ? 25 : 13.6 * tall, h: 1.3, look: p ? 2.6 : 3.05, sx: p ? 0 : .43, sy: p ? .44 : .04, fov: 32 }; }
     $("#nav").classList.toggle("solid", z >= .6 && !(open >= .9 && Q.bottom > vh * .5) && !(S.top < 4 && S.height < vh * 1.08 && S.bottom > vh * .6)); $("#world").classList.toggle("off", !on);
     if (W) { if (s) W.set(s); W.run(on); }
   };
-  if (mouse && !calm) addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; show.style.setProperty("--mx", mx.toFixed(3)); show.style.setProperty("--my", my.toFixed(3)); if (W && !root.classList.contains("open")) { W.touch(e.clientX, e.clientY, Math.min(1, Math.hypot(e.movementX, e.movementY) / 18)); aim(); } }, { passive: true });
-  (async () => { try { await add("world/three.min.js"); part(48); await add("world/world.js"); part(62); const c = $("#scene"); W = window.theWorld = await World(c, { still: true }); part(90); aim(); W.settle(); if (!calm) W.run(false), W.run(true); aim(); } catch (e) { $("#scene").hidden = true; } enter(); })();
+  if (mouse && !calm) addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; show.style.setProperty("--mx", mx.toFixed(3)); if (W && !root.classList.contains("open")) { W.touch(e.clientX, e.clientY, Math.min(1, Math.hypot(e.movementX, e.movementY) / 18)); aim(); } }, { passive: true });
+  // the files travel while the tree grows; building the live one starts after that
+  ["three.min.js", "world.js", "tree.bin", "cards.webp", "shade.webp"].forEach(f => fetch("world/" + f, { priority: "low" }).catch(() => 0));
+  (async () => { try { await grown; await add("world/three.min.js"); await add("world/world.js"); W = window.theWorld = await World($("#scene"), { still: true }); aim(); W.settle(); if (!calm) W.run(false), W.run(true); aim(); root.classList.add("live"); } catch (e) { $("#scene").hidden = true; } })();
 
   /* ---- Sending the form ---- */
-  const q = new URLSearchParams(location.search); if (KINDS[q.get("for")]) { kind = q.get("for"); used = true; name.value = (q.get("name") || "").slice(0, 32); fill({ biz: typed(), what: KINDS[kind][0] }); press($$("button", kinds), $(`[data-k="${kind}"]`, kinds)); }
+  const q = new URLSearchParams(location.search); if (KINDS[q.get("for")]) { kind = q.get("for"); used = picked = true; name.value = (q.get("name") || "").slice(0, 32); fill({ biz: typed(), what: KINDS[kind][0] }); grown.then(() => drop(kind)); }
   words(); grow();
   const FORM_KEY = "1c586e80-406f-43eb-9068-d73ef7806e20"; // Web3Forms, sends to our inbox
   const MAIL = '<a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a>';
@@ -156,7 +154,6 @@
   const any = $("#any"), prem = $("#premium"), par = $$("[data-par]"); let wait = false, oldY = scrollY;
   const move = () => {
     wait = false; const vh = innerHeight, d = scrollY - oldY; oldY = scrollY; aim();
-    const s = say.getBoundingClientRect(); if (s.bottom > -vh && s.top < vh * 1.2) { const n = calm ? parts.length : Math.round(clamp((vh * .86 - s.top) / (s.height + vh * .3)) * parts.length); parts.forEach((w, i) => w.classList.toggle("on", i < n)); }
     const a = any.getBoundingClientRect(); if (a.top < vh && a.bottom > 0) { const p = (vh - a.top) / (vh + a.height); t1.setAttribute("startOffset", (-900 + p * 760).toFixed(1)); t2.setAttribute("startOffset", (-60 - p * 760).toFixed(1)); }
     const f = prem.getBoundingClientRect(); if (f.top < vh && f.bottom > 0) { reel(calm ? FN - 1 : clamp((-f.top + vh * .25) / (f.height - vh)) * (FN - 1)); }
     if (!calm) { par.forEach(el => { const r = el.parentNode.getBoundingClientRect(); if (r.top < vh * 1.3 && r.bottom > -vh * .3) el.style.setProperty("--par", ((r.top + r.height / 2 - vh / 2) * -el.dataset.par).toFixed(1) + "px"); }); const near = el => { const r = el.getBoundingClientRect(); return r.top < vh && r.bottom > 0; }; if (d && hang.some(near)) nudge(clamp(d * .05, -3, 3), near); }

@@ -19,17 +19,19 @@
 <meta name="theme-color" content="#43102f">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="world/tree.bin" as="fetch" crossorigin>
-<link rel="preload" href="world/cards.webp" as="image">
+<link rel="preload" href="img/hero-wide.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" href="img/hero-tall.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="flow.css">
 </head>
 <body>
-<div class="load" id="load" role="status" aria-label="Loading"><div class="grow" aria-hidden="true">
-  <svg viewBox="0 0 200 170"><g class="limbs"><path pathLength="1" d="M101 168C98 146 104 130 99 112C96 100 99 92 101 82"/><path pathLength="1" d="M100 116C88 100 70 96 58 78C52 69 46 62 34 58"/><path pathLength="1" d="M100 108C114 96 130 94 142 76C148 66 156 60 168 58"/><path pathLength="1" d="M101 84C98 66 90 54 84 34"/><path pathLength="1" d="M101 84C106 66 116 56 120 36"/><path pathLength="1" d="M66 88C60 74 62 62 58 46"/><path pathLength="1" d="M136 84C142 70 140 58 146 44"/></g><g class="buds" id="buds"></g></svg>
-  <b>Plumtree Web</b><i id="bar"></i></div></div>
-
-<div class="world" id="world" aria-hidden="true"><canvas id="scene"></canvas></div>
+<div class="world" id="world" aria-hidden="true"><div class="dawn" id="dawn"><i class="sky"></i><i class="trunk"></i><i class="bloom"></i><b class="seed"></b></div><canvas id="scene"></canvas></div>
+<script>
+// The first tree grows as soon as its three pictures are here (or after 2.5 seconds, whichever comes first)
+{ const r = document.documentElement, k = matchMedia("(max-width: 760px)").matches ? "tall" : "wide"; r.classList.add("js"); if (scrollY > innerHeight || location.hash.length > 1) r.classList.add("late");
+  const all = ["", "-trunk", "-bloom"].map(x => { const i = new Image(); i.src = `img/hero-${k}${x}.webp`; return i.decode().catch(() => 0); }); all.push(document.fonts.load("680 1em Mona").catch(() => 0));
+  window.grown = Promise.race([Promise.all(all), new Promise(f => setTimeout(f, 2500))]).then(() => { r.classList.add("grown"); }); }
+</script>
 <canvas class="petals" id="petals" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -46,37 +48,16 @@
   <div class="stage" id="stage">
     <div class="talk">
       <h1>We design websites that bring you more customers.</h1>
-      <p class="lead">Type your business name and a homepage appears. Then we design your real one, free, before you pay anything.</p>
+      <p class="lead">Type your business name and see it on a homepage. Then we design your real one, free, before you pay anything.</p>
       <form class="try" id="try" autocomplete="off">
         <label for="tryName">Your business name</label>
         <div class="field"><input id="tryName" name="try" maxlength="32" placeholder="Northgate Homes" autocomplete="organization"><button class="btn" type="submit">Design mine for free</button></div>
         <div class="kinds" id="kinds" role="group" aria-label="What kind of business is it?"></div>
       </form>
     </div>
-    <div class="show" id="show">
-      <div class="win"><div class="bar"><i></i><i></i><i></i><span id="url">yourbusiness.com</span><a id="full" href="preview/index.html?for=build" target="_blank" rel="noopener">Full screen</a></div><div class="fit" data-w="1280"><iframe data-src="preview/index.html?embed=1&amp;for=old" title="Instant preview of a website for your business" tabindex="-1"></iframe></div></div>
-    </div>
+    <div class="show" id="show" aria-hidden="true"><div class="cords"></div><div class="board"><div class="cover" data-k="build"><b class="cn">Northgate Homes</b><p class="ch">Built to stay.</p><img src="img/kind-build.webp" alt="" width="640" height="640" loading="lazy"><span class="cb">See our homes</span></div></div></div>
     <div class="veil" id="veil" aria-hidden="true"></div>
   </div>
-</section>
-
-<section class="why" id="why">
-  <img class="sprig" src="img/sprig.webp" alt="" width="1000" height="1541" loading="lazy" data-par="-.10">
-  <p id="say">People look you up before they <i class="pic" style="background-image:url(preview/img/builder.webp)"></i> call, <i class="pic" style="background-image:url(preview/img/salon.webp)"></i> book or <i class="pic" style="background-image:url(preview/img/room.webp)"></i> walk in. An old website sends them to somebody else. Ours gives them a reason to pick you.</p>
-  
-  <div class="versus" id="versus">
-    <div class="head"><h2>Same business. Same phone number.</h2><p class="rise">Drag the plum across. Which one would you call?</p></div>
-    <div class="duel" id="duel"><div class="fit" data-w="1280"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="A new website for the same business" tabindex="-1"></iframe></div><div class="fit was" data-w="1280"><iframe class="oldie" data-src="preview/index.html?embed=1&amp;for=old&amp;name=Northgate+Homes" title="An old website" tabindex="-1"></iframe></div>
-      <span class="yr a">2009</span><span class="yr b">Now</span><input id="cut" type="range" min="4" max="96" value="52" aria-label="Slide between the old website and the new one"><i class="knob" aria-hidden="true"></i></div>
-  </div>
-</section>
-
-<section class="any" id="any">
-  <h2 class="sr">Any kind of business</h2>
-  <img class="fl f1" src="preview/img/builder.webp" alt="" loading="lazy" data-par=".16"><img class="fl f2" src="preview/img/salon.webp" alt="" loading="lazy" data-par="-.12"><img class="fl f3" src="preview/img/gym.webp" alt="" loading="lazy" data-par=".22"><img class="fl f4" src="preview/img/room.webp" alt="" loading="lazy" data-par="-.2"><img class="fl f5" src="preview/img/pot2.webp" alt="" loading="lazy" data-par=".1">
-  <svg class="band" id="band" viewBox="0 0 1440 560" role="img" aria-label="Builders, law firms, clinics, roofers, architects, dentists, gyms, shops, salons, hotels, repair shops and restaurants"><defs><path id="w1" d="M-420 420C-120 460 60 150 330 170S760 470 1040 400S1420 80 1900 150"/><path id="w2" d="M-420 90C-60 60 180 420 520 400S980 70 1240 130S1620 460 1900 430"/></defs>
-    <use href="#w2" class="rb two"/><text class="t2" dy=".34em"><textPath href="#w2" id="t2"></textPath></text><use href="#w1" class="rb one"/><text class="t1" dy=".35em"><textPath href="#w1" id="t1"></textPath></text></svg>
-  <p class="end">And yours, even if nobody can explain what it does at parties.</p>
 </section>
 
 <section class="get" id="deliver">
@@ -86,11 +67,11 @@
     <div class="panel map" id="map"><div class="ptext"><p class="rise">We set up your Google Business Profile, so when somebody nearby needs what you do, the pin they see is yours.</p></div><div class="city" id="city"></div></div>
     <h3 class="sign" style="--i:1"><span>Booked while you're busy</span><em>calls, bookings, orders</em></h3>
     <div class="panel book" id="book"><div class="ptext"><p class="rise">One tap to call, book or buy. It lands in your inbox or straight in your calendar.</p><p class="hand">go on, book something</p></div>
-      <div class="phone dial"><div class="scr"><p class="nm" data-biz>Northgate Homes</p><img src="preview/img/salon.webp" alt="" loading="lazy" id="bookpic"><p class="q">When suits you?</p><div class="slots" id="slots" role="group" aria-label="Pick a time"></div><button type="button" class="go" id="bookgo">Book it</button></div></div>
+      <div class="phone dial"><div class="scr"><p class="nm" data-biz>Northgate Homes</p><div class="bp" id="bookpic" data-k="build"><img src="img/kind-build.webp" alt="" width="640" height="640" loading="lazy"></div><p class="q">When suits you?</p><div class="slots" id="slots" role="group" aria-label="Pick a time"></div><button type="button" class="go" id="bookgo">Book it</button></div></div>
       <div class="inbox" id="inbox" aria-live="polite"><p class="hand">your phone, a second later</p></div></div>
     <h3 class="sign" style="--i:2"><span>Your words and photos, polished</span><em>you approve everything</em></h3>
     <div class="panel fix" id="fix"><div class="ptext"><p class="rise">Tell us what you do in your own way and send the pictures on your phone. We write every page and make the photos look their best.</p></div>
-      <div class="polish" id="polish"><figure class="good"><img src="preview/img/room.webp" alt="" loading="lazy"><figcaption>Ten quiet rooms above the harbor. Breakfast until eleven, because holidays.</figcaption></figure><figure class="bad"><img src="preview/img/room.webp" alt="" loading="lazy"><figcaption>we have 10 rooms nr harbor w/ brekfast incl. call for price thx</figcaption></figure><input type="range" min="4" max="96" value="46" aria-label="Slide between what you send and what goes live" id="cut2"><i class="knob" aria-hidden="true"></i></div></div>
+      <div class="polish" id="polish"><figure class="good"><img src="img/room.webp" alt="" loading="lazy"><figcaption>Ten quiet rooms above the harbor. Breakfast until eleven, because holidays.</figcaption></figure><figure class="bad"><img src="img/room.webp" alt="" loading="lazy"><figcaption>we have 10 rooms nr harbor w/ brekfast incl. call for price thx</figcaption></figure><input type="range" min="4" max="96" value="46" aria-label="Slide between what you send and what goes live" id="cut2"><i class="knob" aria-hidden="true"></i></div></div>
     <h3 class="sign" style="--i:3"><span>Yours to keep</span><em>all of it, for free</em></h3>
     <div class="panel own" id="own"><div class="ptext"><p class="rise">The domain is in your name, and the files and logins are handed over free. Some studios switch your website off when you leave. We don't.</p></div>
       <div class="keys" id="keys"><div class="key"><b>Your domain</b><span>yourbusiness.com, in your name</span></div><div class="key"><b>Your files</b><span>every page and picture</span></div><div class="key"><b>Your logins</b><span>all of them, written down</span></div></div></div>
@@ -110,7 +91,7 @@
     </div>
     <div class="slips" id="slips" aria-hidden="true">
       <div class="slip s1"><p class="hand">New request</p><p><b data-biz>Northgate Homes</b><span data-kind>Builder</span></p><p class="small">"The website's from 2009. Help."</p></div>
-      <div class="slip s2"><div class="fit" data-w="1280"><iframe class="later" data-src="preview/index.html?embed=1&amp;for=build" title="" tabindex="-1"></iframe></div><p class="hand">first draft, tell us what you'd change</p></div>
+      <div class="slip s2"><div class="cover" data-k="build"><b class="cn">Northgate Homes</b><p class="ch">Built to stay.</p><img src="img/kind-build.webp" alt="" width="640" height="640" loading="lazy"><span class="cb">See our homes</span></div><p class="hand">first draft, tell us what you'd change</p></div>
       <div class="slip s3"><p>Growth website</p><b class="big">$2,500</b><p class="small">Words, domain and first 30 days of hosting included</p><span class="stamp">Fixed</span></div>
       <div class="slip s4"><p class="ping"><b>New booking</b><span id="ping1">Site visit, Friday 2:30</span></p><p class="ping"><b>New message</b><span id="ping2">Could you look at our kitchen?</span></p></div>
     </div>
@@ -138,6 +119,14 @@
   <div class="reel" id="reel"><div class="ptxt"><h2>Premium is a website people play with.</h2><p class="sub">Real 3D, built around your product, in any design you want. Scroll, and this house builds itself.</p>
     <ul><li>Everything in Authority</li><li>Real 3D scenes, built for your product</li><li>Fully custom design, no templates</li><li>Unlimited rounds of changes before launch</li></ul>
     <p class="amt">By quote</p><div class="row"><a class="btn" href="#contact" data-plan="Premium">Get a quote</a></div></div><canvas id="film" width="1280" height="720" aria-label="A hillside house building itself piece by piece" role="img"></canvas></div>
+</section>
+
+<section class="any" id="any">
+  <h2>We build around what you sell.</h2>
+  <img class="fl f1" src="img/kind-law.webp" alt="" width="640" height="640" loading="lazy" data-par=".10"><img class="fl f2" src="img/kind-salon.webp" alt="" width="640" height="640" loading="lazy" data-par="-.10"><img class="fl f3" src="img/kind-gym.webp" alt="" width="640" height="640" loading="lazy" data-par=".14"><img class="fl f4" src="img/kind-shop.webp" alt="" width="640" height="640" loading="lazy" data-par="-.12"><img class="fl f5" src="img/kind-clinic.webp" alt="" width="640" height="640" loading="lazy" data-par=".08">
+  <svg class="band" id="band" viewBox="0 0 1440 560" role="img" aria-label="Builders, law firms, clinics, roofers, architects, dentists, gyms, shops, salons, hotels, repair shops and restaurants"><defs><path id="w1" d="M-420 420C-120 460 60 150 330 170S760 470 1040 400S1420 80 1900 150"/><path id="w2" d="M-420 90C-60 60 180 420 520 400S980 70 1240 130S1620 460 1900 430"/></defs>
+    <use href="#w2" class="rb two"/><text class="t2" dy=".34em"><textPath href="#w2" id="t2"></textPath></text><use href="#w1" class="rb one"/><text class="t1" dy=".35em"><textPath href="#w1" id="t1"></textPath></text></svg>
+  <p class="end">And yours, even if nobody can explain what it does at parties.</p>
 </section>
 
 <section class="ask" id="faq">
@@ -178,11 +167,11 @@
   <div class="foot">
     <p><a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a></p>
     <p><a href="#deliver" data-peek="deliver">What you get</a> <a href="#how" data-peek="how">How it works</a> <a href="#pricing" data-peek="pricing">Prices</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
-    <details><summary>Photo credits</summary><p>Photos from Flickr, cropped, under <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/spine/1400594376" rel="noopener">Asian Style Duck Breast</a> by rick, <a href="https://www.flickr.com/photos/jakecaptive/4847088512/" rel="noopener">Falsled Kro</a> by Jacob Bøtter, <a href="https://www.flickr.com/photos/thekingstrident/6385445839" rel="noopener">red hair</a> by Keera Russell, <a href="https://www.flickr.com/photos/ucniss/7666327326" rel="noopener">USOC gym</a> by ucniss, <a href="https://www.flickr.com/photos/sunnyviewdental/11042914985" rel="noopener">SunnyView Dental Georgetown operatory_2</a> by SunnyView Dental, <a href="https://www.flickr.com/photos/pasa/11348348954" rel="noopener">Books</a> by Paul Sableman, <a href="https://www.flickr.com/photos/egfocus/9089723477" rel="noopener">Nine Elms Battersea: Embassy Garden&#x27;s show apartments</a> by EG Focus, <a href="https://www.flickr.com/photos/slightlyeverything/6085250160" rel="noopener">after the washing up</a> by kate hiscock, <a href="https://www.flickr.com/photos/deanpieranunzi/13139153485" rel="noopener">DOUBLE-DIPPED</a> by Dean Pie, <a href="https://www.flickr.com/photos/juxdotcom/5625875561" rel="noopener">Bowl</a> by Jux, <a href="https://www.flickr.com/photos/mehgrapher/8784522992" rel="noopener">I&#x27;m in Charge!</a> by Lauren Liston. The repair photos are AI-generated.</p></details>
+    <details><summary>Photo credit</summary><p>The hotel room photo is <a href="https://www.flickr.com/photos/jakecaptive/4847088512/" rel="noopener">Falsled Kro</a> by Jacob Bøtter, cropped, under <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>.</p></details>
     <p>&copy; 2026 Plumtree Web</p>
   </div>
 </footer>
-<noscript><style>.load, .veil, .iris { display: none !important; }</style></noscript>
+<noscript><style>.veil, .iris { display: none !important; }</style></noscript>
 <script src="bloom.js"></script>
 <script src="site.js"></script>
 <script src="flow.js"></script>
