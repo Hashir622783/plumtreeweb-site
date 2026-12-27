@@ -86,7 +86,7 @@ nav a:hover { background-size: 100% 1.5px; background-position: 0 100%; }
 .swatches button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.1rem; height: 3px; background: var(--cedar); scale: 0 1; transition: scale .4s var(--ease); }
 .swatches button[aria-pressed=true]::after { scale: 1 1; bottom: -1.5rem; }
 
-.yours { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 1rem 3vw; padding: clamp(5rem, 8vw, 8rem) var(--side); background: var(--stone); color: var(--night); }
+.yours { position: relative; display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 1rem 3vw; padding: clamp(5rem, 8vw, 8rem) var(--side); background: var(--stone); color: var(--night); }
 .line { font-size: clamp(1.9rem, 3.9vw, 4.1rem); font-weight: 520; line-height: 1.16; letter-spacing: -.045em; }
 .line button { display: inline; font-weight: 600; letter-spacing: inherit; color: #a93f12; cursor: ew-resize; touch-action: pan-y; user-select: none; background: repeating-linear-gradient(90deg, #a93f12 0 .12em, #0000 .12em .24em) 0 96%/100% .055em no-repeat; white-space: nowrap; }
 .line button:hover, .line button.held { background: #a93f12; color: var(--stone); }
