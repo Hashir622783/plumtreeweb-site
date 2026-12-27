@@ -99,11 +99,14 @@
   const BOUGH = [.42, .40, .36, .345, .365, .39, .405, .39, .35, .31, .26, .245, .26, .275, .29, .31, .36, .40, .41]; const tie = () => { const im = $("#bough"), c = im.getBoundingClientRect(); if (!c.width) return; tags.forEach(a => { const r = a.parentNode.getBoundingClientRect(), x = clamp((r.left + a.offsetLeft + a.offsetWidth / 2 - c.left) / c.width, 0, .999) * (BOUGH.length - 1), i = x | 0; a.style.setProperty("--tie", (BOUGH[i] + (BOUGH[i + 1] - BOUGH[i]) * (x - i)) * c.width * 481 / 2200 + "px"); }); }; if (!phone.matches) { tie(); addEventListener("resize", tie); addEventListener("load", tie); }
 
   /* ---- Premium: the scroll plays a film of a house building itself ---- */
-  const film = $("#film"), fx = film.getContext("2d"), FN = 72, shots = []; let want = 0, drawn = -1;
+  const film = $("#film"), fx = film.getContext("2d"), FN = 72, shots = []; let want = 0, at = 0, gid = 0, rest = 0;
   const ok = i => shots[i] && shots[i].ok, find = (i, d) => { while (i >= 0 && i < FN && !ok(i)) i += d; return i >= 0 && i < FN ? i : -1; };
-  const paint = () => { if (Math.abs(want - drawn) < .02) return; let a = find(Math.floor(want), -1), b = find(Math.floor(want) + 1, 1); if (a < 0) a = b; if (a < 0) return; drawn = want; fx.globalAlpha = 1; fx.drawImage(shots[a], 0, 0, film.width, film.height); if (b > a) { fx.globalAlpha = clamp((want - a) / (b - a)); fx.drawImage(shots[b], 0, 0, film.width, film.height); } };
-  seen($("#premium"), () => { const step = phone.matches ? 2 : 1, rank = i => i % 8 ? i % 4 ? i % 2 ? 3 : 2 : 1 : 0, order = [...Array(FN).keys()].filter(i => i % step === 0 || i === FN - 1).sort((a, b) => rank(a) - rank(b) || a - b); let n = 0;
-    const one = () => { if (n >= order.length) return; const i = order[n++], im = new Image(); im.onload = () => { im.ok = true; drawn = -1; paint(); one(); }; im.onerror = one; shots[i] = im; im.src = `film/${phone.matches ? "s" : "l"}/${String(i).padStart(2, "0")}.webp`; }; for (let k = 0; k < 6; k++) one(); }, { rootMargin: "1600px" });
+  const paint = () => { let a = find(Math.floor(at), -1), b = find(Math.floor(at) + 1, 1); if (a < 0) a = b; if (a < 0) return; fx.globalAlpha = 1; fx.drawImage(shots[a], 0, 0, film.width, film.height); const k = b > a ? clamp((at - a) / (b - a)) : 0; if (k > .01) { fx.globalAlpha = k; fx.drawImage(shots[b], 0, 0, film.width, film.height); } };
+  // glides after the scroll, then settles on one sharp picture
+  const glide = () => { const d = want - at; if (Math.abs(d) < .01) { at = want; gid = 0; paint(); return; } at += d * (calm ? 1 : .24); paint(); gid = requestAnimationFrame(glide); };
+  const reel = x => { want = x; if (!gid) gid = requestAnimationFrame(glide); clearTimeout(rest); rest = setTimeout(() => { const a = find(Math.floor(want), -1), b = find(Math.ceil(want), 1); want = b < 0 || (a >= 0 && want - a <= b - want) ? Math.max(a, 0) : b; if (!gid) gid = requestAnimationFrame(glide); }, 130); };
+  seen($("#premium"), () => { const rank = i => i % 8 ? i % 4 ? 2 : 1 : 0, order = [...Array(FN).keys()].filter(i => i % 2 === 0 || i === FN - 1).sort((a, b) => rank(a) - rank(b) || a - b); let n = 0;
+    const one = () => { if (n >= order.length) return; const i = order[n++], im = new Image(); im.onload = () => { im.ok = true; if (!gid) paint(); one(); }; im.onerror = one; shots[i] = im; im.src = `film/${phone.matches ? "s" : "l"}/${String(i).padStart(2, "0")}.webp`; }; for (let k = 0; k < 6; k++) one(); }, { rootMargin: "1600px" });
 
   /* ---- Contact: every good answer lights more golden plums ---- */
   const form = $("#form"), note = $("#note"), fields = $$("input[required]", form), tree = $("#tree"); let good = 0, party = 0;
@@ -155,7 +158,7 @@
     wait = false; const vh = innerHeight, d = scrollY - oldY; oldY = scrollY; aim();
     const s = say.getBoundingClientRect(); if (s.bottom > -vh && s.top < vh * 1.2) { const n = calm ? parts.length : Math.round(clamp((vh * .86 - s.top) / (s.height + vh * .3)) * parts.length); parts.forEach((w, i) => w.classList.toggle("on", i < n)); }
     const a = any.getBoundingClientRect(); if (a.top < vh && a.bottom > 0) { const p = (vh - a.top) / (vh + a.height); t1.setAttribute("startOffset", (-900 + p * 760).toFixed(1)); t2.setAttribute("startOffset", (-60 - p * 760).toFixed(1)); }
-    const f = prem.getBoundingClientRect(); if (f.top < vh && f.bottom > 0) { want = clamp((-f.top + vh * .25) / (f.height - vh)) * (FN - 1); if (calm) want = FN - 1; paint(); }
+    const f = prem.getBoundingClientRect(); if (f.top < vh && f.bottom > 0) { reel(calm ? FN - 1 : clamp((-f.top + vh * .25) / (f.height - vh)) * (FN - 1)); }
     if (!calm) { par.forEach(el => { const r = el.parentNode.getBoundingClientRect(); if (r.top < vh * 1.3 && r.bottom > -vh * .3) el.style.setProperty("--par", ((r.top + r.height / 2 - vh / 2) * -el.dataset.par).toFixed(1) + "px"); }); const near = el => { const r = el.getBoundingClientRect(); return r.top < vh && r.bottom > 0; }; if (d && hang.some(near)) nudge(clamp(d * .05, -3, 3), near); }
   };
   const ask = () => { if (!wait) { wait = true; requestAnimationFrame(move); } };
