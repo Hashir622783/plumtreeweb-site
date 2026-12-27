@@ -7,7 +7,7 @@
 <meta name="description" content="A concept website by Plumtree Web for a house builder. Turn the house, move the sun, step into the rooms and price your own.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#151918">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +23,7 @@
   <div class="hello"><h1>Walk around your house before we build it.</h1><p>Harlock designs and builds one house at a time. You turn it, light it and step inside it first, then we pour the concrete.</p></div>
   <div class="under">
     <p class="into" id="into"><span>Step into</span></p>
-    <label class="sun"><span class="sr">Time of day</span><svg viewBox="0 0 240 92" aria-hidden="true"><path class="arc" d="M14 84A118 118 0 0 1 226 84"/><g id="ball"><circle r="17" class="halo"/><circle r="9"/></g></svg><input type="range" id="time" min="0" max="100" value="38" aria-label="Time of day"><b id="clock">6:40 PM</b></label>
+    <label class="sun"><span class="sr">Time of day</span><svg viewBox="0 0 240 92" aria-hidden="true"><path class="arc" d="M14 84A118 118 0 0 1 226 84"/><g id="ball"><circle r="17" class="halo"/><circle r="9"/></g></svg><input type="range" id="time" min="0" max="100" value="30" aria-label="Time of day"><b id="clock">6:40 PM</b></label>
   </div>
   <p class="drag" id="drag" aria-hidden="true">Drag the house</p>
 </section>
@@ -58,7 +58,7 @@
 
 <footer><p>Harlock isn't a real builder. This is a concept website by <a href="../../index.html">Plumtree Web</a>, and everything on it was designed and rendered by us.</p><a class="top" href="#house">Back up the hill</a></footer>
 
-<dialog id="room" aria-labelledby="rname"><canvas id="look"></canvas><div class="rtext"><h2 id="rname"></h2><p id="rabout"></p></div><div class="rnav"><button type="button" id="rnext"></button><button type="button" id="rout">Back outside</button></div></dialog>
+<dialog id="room" aria-labelledby="rname"><canvas id="look" role="img" aria-label="The room around you. Drag, or use the arrow keys, to look around."></canvas><div class="rtext"><h2 id="rname"></h2><p id="rabout"></p><p class="tip">Drag to look around.</p></div><div class="rnav"><button type="button" id="rnext"></button><button type="button" id="rout">Back outside</button></div></dialog>
 <noscript><style>.load { display: none; }</style></noscript>
 <script src="app.js"></script>
 </body>
