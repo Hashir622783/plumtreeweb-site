@@ -56,8 +56,8 @@ button, select { font: inherit; color: inherit; }
 
 /* Restaurant: a dark room, one plate */
 .k-food { --bg: #17110d; --ink: #f6ead8; --rule: #f6ead833; --acc: #e4a853; --on: #17110d; --body: "Source Sans", sans-serif; --logo: 600 31px/1 Cormorant, serif; --h1: 500 clamp(54px, 7.7vw, 104px)/.92 Cormorant, serif; --h2: 500 clamp(38px, 4.6vw, 62px)/1 Cormorant, serif; --deep: #2b1c12; --deepon: #f6ead8; }
-.k-food .pic { position: absolute; inset: 0; background: url(img/food.webp) 100% 45%/auto 112% no-repeat; }
-.k-food .pic::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #17110d 34%, #17110dc4 46%, #17110d4d 60%, #17110d00 76%), linear-gradient(#17110d99, #17110d00 22%); }
+.k-food .pic { position: absolute; inset: 0 0 0 28%; background: url(img/food.webp) 50% 42%/cover; }
+.k-food .pic::before { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(90deg, #17110d 5%, #17110dc4 22%, #17110d4d 42%, #17110d00 66%), linear-gradient(#17110d99, #17110d00 22%); }
 .k-food .say { position: relative; margin: auto 0 34px; padding: 0 var(--pad); max-width: 780px; display: grid; gap: 26px; justify-items: start; }
 .k-food .say p { font-size: 20px; max-width: 36ch; }
 .k-food .tonight { position: relative; display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 0 34px; padding: 22px var(--pad); background: #17110df0; border-top: 1px solid #f6ead82e; }
@@ -131,7 +131,7 @@ button, select { font: inherit; color: inherit; }
   .k-shop .say { grid-template-columns: minmax(0, 1fr); padding: 12px 20px 20px; } .goods { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0 20px 24px; gap: 16px 12px; } .goods article { min-height: 0; } .goods .im { aspect-ratio: 1; } .goods .ln { font-size: 15px; } .goods .ln small { font-size: 15px; } .goods button { min-width: 44px; height: 44px; }
   .k-build .shot { display: flex; flex-direction: column; background: none; } .k-build .shot::before { content: ""; flex: 1; min-height: 34vh; background: url(img/builder.webp) 60% 50%/cover; } .k-build .say { position: static; width: auto; padding: 24px 20px 28px; gap: 16px; }
   .k-clinic .split { grid-template-columns: minmax(0, 1fr); } .k-clinic .say { padding: 14px 20px 24px; gap: 18px; } .k-clinic .say p { font-size: 18px; } .k-clinic .ph { border-radius: 0; min-height: 360px; } .k-clinic .next { left: 20px; right: 20px; bottom: 20px; }
-  .k-law .split { grid-template-columns: minmax(0, 1fr); grid-template-rows: 30vh auto; } .k-law .say { padding: 26px 20px 30px; gap: 18px; } .k-law .areas { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .k-law .split { grid-template-columns: minmax(0, 1fr); grid-template-rows: max(30vh, 200px) auto; } .k-law .ph { min-height: 0; } .k-law .say { padding: 26px 20px 30px; gap: 18px; } .k-law .areas { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
   .k-gym .row { flex-direction: column; align-items: start; gap: 18px; } .k-gym .cls { grid-template-columns: 1fr 1fr; } .k-gym .cls span, .k-gym .cls span + span { padding: 14px 20px; } .k-gym .cls span:nth-child(n+3) { display: none; }
   .k-home .split { grid-template-columns: minmax(0, 1fr); } .k-home .ph { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); min-height: 260px; } .k-home .say { padding: 16px 20px 18px; gap: 16px; } .k-home .say .b { font-size: 28px; min-height: 60px; }
   .k-old .oh b { font-size: 27px; } .k-old .oh small, .k-old .on { font-size: 14px; } .k-old .on a { margin: 0 4px; } .k-old .ob { grid-template-columns: minmax(0, 1fr); font-size: 17px; gap: 16px; margin: 18px auto; } .k-old .oi { height: 150px; } .k-old h1 { font-size: 24px; }
