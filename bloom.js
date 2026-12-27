@@ -2,7 +2,7 @@
 // Bloom.tree(canvas) = a plum tree you can turn; .grow(0..1) opens the blossom and .plums(n) hangs golden plums on it.
 window.Bloom = (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const start = canvas => { const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) canvas.hidden = true; return gl; };
+  const start = (canvas, smooth = true) => { const gl = canvas.getContext("webgl2", { alpha: true, antialias: smooth, premultipliedAlpha: true }); if (!gl) canvas.hidden = true; return gl; };
   const prog = (gl, vs, fs) => {
     const p = gl.createProgram();
     [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([k, s]) => { const o = gl.createShader(k); gl.shaderSource(o, "#version 300 es\nprecision highp float;\n" + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); });
@@ -29,7 +29,7 @@ window.Bloom = (() => {
     vec3 petal(vec2 q, float lit, float warm) { float r = length(q); vec3 c = mix(vec3(.9, .52, .64), vec3(.995, .925, .94), smoothstep(-.9, .5, q.y)); c = mix(c, vec3(.97, .78, .83), warm * .5); return c * (.62 + .42 * lit) + .05 * (1. - r); }`;
 
   const petals = (canvas, opt = {}) => {
-    const gl = start(canvas); if (!gl) return;
+    const gl = start(canvas, false); if (!gl) return;
     const n = opt.count || (innerWidth < 700 ? 16 : 34), P = [], inst = new Float32Array(n * 8), rnd = (a, b) => a + Math.random() * (b - a);
     const S = prog(gl, `layout(location=0) in vec2 a; layout(location=1) in vec4 p; layout(location=2) in vec4 r; uniform vec2 res; out vec2 q; out float lit; out float al; out float wm;
       void main() { q = a; float cx = cos(r.x), sx = sin(r.x), cy = cos(r.y), sy = sin(r.y), cz = cos(r.z), sz = sin(r.z);

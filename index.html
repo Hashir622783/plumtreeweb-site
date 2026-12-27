@@ -46,6 +46,7 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="stage" id="stage">
+    <div class="shadeL" aria-hidden="true"></div>
     <div class="talk">
       <h1>We design websites that bring you more customers.</h1>
       <p class="lead">Type your business name and see it on a homepage. Then we design your real one, free, before you pay anything.</p>
@@ -110,21 +111,31 @@
   </div>
   <div class="three" id="premium">
     <div class="ttxt"><h3>Want a website in real 3D?</h3><p>Your product, built in 3D, so people can turn it, open it and play with it. Fully custom, with everything in Authority and unlimited changes before launch.</p></div>
-    <div class="spin" id="spin" role="img" aria-label="A bowl of ramen you can turn by dragging it"><i></i><p class="hand">go on, spin the noodles</p></div>
+    <div class="trio" id="trio">
+      <div class="spin" data-spin="headphones" role="img" aria-label="Headphones you can turn by dragging them"><canvas width="320" height="301"></canvas></div>
+      <div class="spin" data-spin="sneaker" role="img" aria-label="A sneaker you can turn by dragging it"><canvas width="320" height="301"></canvas></div>
+      <div class="spin" data-spin="watch" role="img" aria-label="A watch you can turn by dragging it"><canvas width="320" height="301"></canvas></div>
+      <p class="hand">go on, give them a spin</p>
+    </div>
     <div class="tgo"><p class="amt">By quote</p><a class="btn" href="#contact" data-plan="Premium">Get a quote</a></div>
+  </div>
+  <div class="shopq" id="store">
+    <img src="img/kind-store.webp" alt="" width="640" height="640" loading="lazy">
+    <div class="ttxt"><h3>Selling online?</h3><p>We build online stores too: your products, a cart and a checkout that's quick on a phone. Orders land in your inbox and the money goes to your account, not ours.</p></div>
+    <div class="tgo"><p class="amt">By quote</p><a class="btn dark" href="#contact" data-plan="Online store">Get a quote</a></div>
   </div>
   <div class="care">
     <div><h3>After launch</h3><p>Hosting is included for the first 30 days. Then pick a plan, or take your files and host it anywhere. Cancel any time.</p></div>
     <div><p class="amt">$99<small> a month</small></p><h4>Care</h4><p>Hosting, backups, security updates and minor adjustments each month. Contact service available.</p></div>
     <div><p class="amt">$199<small> a month</small></p><h4>Care Plus</h4><p>Everything in Care, plus 5 major adjustments a month, a monthly Google Business Profile post and a short report. Contact service available.</p></div>
-    <p class="fine"><b>Minor</b> means swapping text or photos, or changing hours and prices. <b>Major</b> means a new section or a reworked one. New pages, online shops and bigger projects are quoted first. You pay by US bank transfer (ACH) or card.</p>
+    <p class="fine"><b>Minor</b> means swapping text or photos, or changing hours and prices. <b>Major</b> means a new section or a reworked one. New pages, online stores and bigger projects are quoted first. You pay by US bank transfer (ACH) or card.</p>
   </div>
 </section>
 
 <section class="any" id="any">
   <h2>We build around what you sell.</h2>
-  <img class="fl f1" src="img/kind-law.webp" alt="" width="640" height="640" loading="lazy" data-par=".10"><img class="fl f2" src="img/kind-salon.webp" alt="" width="640" height="640" loading="lazy" data-par="-.10"><img class="fl f3" src="img/kind-gym.webp" alt="" width="640" height="640" loading="lazy" data-par=".14"><img class="fl f4" src="img/kind-shop.webp" alt="" width="640" height="640" loading="lazy" data-par="-.12"><img class="fl f5" src="img/kind-clinic.webp" alt="" width="640" height="640" loading="lazy" data-par=".08">
-  <svg class="band" id="band" viewBox="0 0 1440 560" role="img" aria-label="Builders, law firms, clinics, roofers, architects, dentists, gyms, shops, salons, hotels, repair shops and restaurants"><defs><path id="w1" d="M-420 420C-120 460 60 150 330 170S760 470 1040 400S1420 80 1900 150"/><path id="w2" d="M-420 90C-60 60 180 420 520 400S980 70 1240 130S1620 460 1900 430"/></defs>
+  <span class="fl f1" data-par=".10"><img src="img/kind-law.webp" alt="" width="640" height="640" loading="lazy"></span><span class="fl f2" data-par="-.10"><img src="img/kind-salon.webp" alt="" width="640" height="640" loading="lazy"></span><span class="fl f3" data-par=".14"><img src="img/kind-gym.webp" alt="" width="640" height="640" loading="lazy"></span><span class="fl f4" data-par="-.12"><img src="img/kind-shop.webp" alt="" width="640" height="640" loading="lazy"></span><span class="fl f5" data-par=".08"><img src="img/kind-clinic.webp" alt="" width="640" height="640" loading="lazy"></span>
+  <svg class="band" id="band" viewBox="0 0 1440 560" role="img" aria-label="Builders, law firms, clinics, roofers, architects, dentists, online stores, gyms, shops, salons, hotels, repair shops and restaurants"><defs><path id="w1" d="M-420 420C-120 460 60 150 330 170S760 470 1040 400S1420 80 1900 150"/><path id="w2" d="M-420 90C-60 60 180 420 520 400S980 70 1240 130S1620 460 1900 430"/></defs>
     <use href="#w2" class="rb two"/><text class="t2" dy=".34em"><textPath href="#w2" id="t2"></textPath></text><use href="#w1" class="rb one"/><text class="t1" dy=".35em"><textPath href="#w1" id="t1"></textPath></text></svg>
   <p class="end">And yours, even if nobody can explain what it does at parties.</p>
 </section>
@@ -132,7 +143,7 @@
 <section class="ask" id="faq">
   <div class="side"><h2>Fair questions.</h2><p>Got another one? Write to <a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a> and you'll hear back within 24 hours.</p><img class="fruit" src="img/plums.webp" alt="Golden plums on a branch" width="900" height="900" loading="lazy" data-par=".05"></div>
   <div class="faq">
-    <details name="q" open><summary>Do you work with my kind of business?</summary><p>Yes. Restaurants, salons, shops, builders, clinics, lawyers, gyms, repair companies and the ones that don't fit a list. We design around what you sell and how people buy it. We work remotely, by email and video call, so it doesn't matter where you are.</p></details>
+    <details name="q" open><summary>Do you work with my kind of business?</summary><p>Yes. Builders, lawyers, clinics, online stores, gyms, shops, salons, restaurants, repair companies and the ones that don't fit a list. We design around what you sell and how people buy it. We work remotely, by email and video call, so it doesn't matter where you are.</p></details>
     <details name="q"><summary>What does the free demo really cost?</summary><p>Nothing. After you send the form, we design the homepage of your new site using your real business. If you like it, we agree a price. If you don't, you keep our honest notes on your current site and owe nothing.</p></details>
     <details name="q"><summary>Is the instant preview what I'll get?</summary><p>No, it's a taste. It shows what a site for your kind of business could feel like, with your name on it. Your real design is made by hand around your services, photos and customers.</p></details>
     <details name="q"><summary>How long does it take, and what do you need from me?</summary><p>Most sites go live 2 to 3 weeks after the deposit. We need your logo if you have one, some photos, what you sell and what it costs, your opening hours, and any reviews you want shown. We write everything else. Quick replies mean a quick launch.</p></details>
