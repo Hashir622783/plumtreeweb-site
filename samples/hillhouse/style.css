@@ -22,7 +22,7 @@ canvas { display: block; }
 .load p { display: flex; justify-content: space-between; font-size: 1.2rem; }
 .load b { font-weight: 640; letter-spacing: -.03em; }
 
-header { position: fixed; z-index: 30; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.3rem var(--side); transition: color .3s; } header.ink { color: var(--night); }
+header { position: fixed; z-index: 30; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.3rem var(--side); transition: color .3s, translate .45s var(--ease); } header.away:not(:focus-within) { translate: 0 -110%; } header.ink { color: var(--night); }
 .mark { font-size: 1.55rem; font-weight: 640; letter-spacing: -.05em; text-decoration: none; }
 nav { display: flex; gap: 2rem; }
 nav a { text-decoration: none; padding: .4rem 0; background: linear-gradient(currentColor, currentColor) 100% 100%/0 1.5px no-repeat; transition: background-size .4s var(--ease); }
