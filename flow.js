@@ -6,15 +6,15 @@
 
   /* 1. Mouse wheel: each notch becomes one long glide. Trackpads and phones already glide, so they are left alone. */
   if (matchMedia("(pointer: fine)").matches) {
-    var speed = +opt.glide || 7.5, goal = 0, pos = 0, last = 0, moving = false, padUntil = 0;
+    var speed = +opt.glide || 13, goal = 0, pos = 0, vel = 0, end = 0, last = 0, moving = false, padUntil = 0;
     var room = function () { return root.scrollHeight - innerHeight; };
     var stop = function () { moving = false; };
     var step = function (now) {
       if (!moving) return;
       var dt = Math.min(50, now - last) / 1000; last = now;
-      goal = Math.max(0, Math.min(room(), goal));
-      pos += (goal - pos) * (1 - Math.exp(-speed * dt));
-      if (Math.abs(goal - pos) < .5) { pos = goal; moving = false; }
+      // a spring without any bounce: it speeds up softly and slows down softly, so notches melt into one movement
+      for (var h = dt / 4, i = 0; i < 4; i++) { vel += ((goal - pos) * speed * speed - 2 * speed * vel) * h; pos += vel * h; }
+      if (Math.abs(goal - pos) < .4 && Math.abs(vel) < 12) { pos = goal; vel = 0; moving = false; }
       scrollTo({ top: pos, behavior: "instant" });
       if (moving) requestAnimationFrame(step);
     };
@@ -32,8 +32,8 @@
       var from = moving ? goal : scrollY;
       if (dy < 0 ? from <= 0 : from >= room() - 1) { if (!moving) return; }
       e.preventDefault();
-      if (!moving) { pos = goal = scrollY; last = now; moving = true; requestAnimationFrame(step); }
-      goal = Math.max(0, Math.min(room(), goal + dy));
+      if (!moving) { pos = goal = scrollY; vel = 0; last = now; moving = true; requestAnimationFrame(step); }
+      goal = Math.max(0, Math.min(end = room(), goal + dy));
     }, { passive: false });
     ["pointerdown", "keydown", "touchstart"].forEach(function (n) { addEventListener(n, stop, { passive: true }); });
   }
