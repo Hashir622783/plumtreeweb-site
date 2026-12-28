@@ -136,7 +136,7 @@
         body: JSON.stringify({ access_key: FORM_KEY, subject: "New website enquiry: " + d.get("biz"), from_name: "Plumtree Web site", replyto: d.get("email"), name: d.get("name"), email: d.get("email"), business: d.get("biz"), town: d.get("town"), what_they_do: d.get("what"), package: d.get("plan") || "not picked", botcheck: "" }) });
       const j = await r.json(); if (!j.success) throw Error(j.message);
       if (window.fbq) fbq("track", "Lead");
-      party = 1; fields.forEach(f => { f.value = ""; f.classList.remove("ok"); }); aim(); if (W) W.spin(5); note.textContent = "Thanks, it's sent. You'll get a demo or a reply within 24 hours.";
+      party = 1; fields.forEach(f => { f.value = ""; f.classList.remove("ok"); }); aim(); if (W) W.spin(5); note.textContent = "Thanks, it's sent. Your free homepage demo, or a reply, will be in your inbox within 24 hours.";
     } catch (err) { note.innerHTML = `That didn't send. Please email ${MAIL} instead, sorry about that.`; } finally { btn.disabled = false; }
   });
 
