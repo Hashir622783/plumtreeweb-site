@@ -127,6 +127,40 @@
   words(); grow();
   const FORM_KEY = "1c586e80-406f-43eb-9068-d73ef7806e20"; // Web3Forms, sends to our inbox
   const MAIL = '<a href="mailto:hashir@plumtreeweb.com">hashir@plumtreeweb.com</a>';
+  // The thank-you: a plum falls from the tree to the middle of the screen and bursts into petals and gold
+  const ripe = $("#ripe"), plum = $(".plum", ripe), layers = $$("canvas", ripe).map(c => c.getContext("2d")); let bits = [], raf = 0;
+  const TINT = ["#f6bccb", "#f8edf0", "#e88aa8", "#f2b135", "#ffd577", "#f2b135"], rnd = (a, b) => a + Math.random() * (b - a);
+  const burst = (x, y, n, power) => {
+    if (calm) return;
+    for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), v = power * rnd(.25, 1), tint = Math.random() * TINT.length | 0; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - power * .45, r: rnd(5, 12), a: rnd(0, 6), va: rnd(-4, 4), f: rnd(0, 6), vf: rnd(3, 9), k: rnd(0, 6), tint, gold: tint > 2, front: Math.random() < .22 }); }
+    if (!raf) { let last = performance.now(); const tick = now => { const dt = Math.min(.04, (now - last) / 1000); last = now; raf = drift(dt) ? requestAnimationFrame(tick) : 0; }; raf = requestAnimationFrame(tick); }
+  };
+  const drift = dt => {
+    const w = innerWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1);
+    layers.forEach(c => { if (c.canvas.width !== Math.round(w * d) || c.canvas.height !== Math.round(h * d)) { c.canvas.width = Math.round(w * d); c.canvas.height = Math.round(h * d); } c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); });
+    bits = bits.filter(b => b.y < h + 30);
+    bits.forEach(b => {
+      const drag = Math.exp(-dt * 1.9); b.vx = b.vx * drag + Math.sin(b.f * .5 + b.k) * 60 * dt; b.vy = b.vy * drag + (b.gold ? 330 : 230) * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; b.f += b.vf * dt;
+      const c = layers[b.front ? 1 : 0], flip = Math.cos(b.f), r = b.r; c.save(); c.translate(b.x, b.y); c.rotate(b.a); c.scale(1, .15 + .85 * Math.abs(flip)); c.globalAlpha = flip < 0 ? .72 : 1; c.fillStyle = TINT[b.tint]; c.beginPath();
+      if (b.gold) c.rect(-r * .7, -r * .42, r * 1.4, r * .84); else { c.moveTo(-r, 0); c.quadraticCurveTo(-r * .2, -r, r, -r * .25); c.lineTo(r * .78, 0); c.lineTo(r, r * .25); c.quadraticCurveTo(-r * .2, r, -r, 0); }
+      c.fill(); c.restore();
+    });
+    return bits.length;
+  };
+  const ripen = async who => {
+    const first = String(who || "").trim().split(/\s+/)[0].slice(0, 16); $("#ripeh").replaceChildren(...(first ? ["Thank you,", document.createElement("br"), first + "!"] : ["Thank you!"]));
+    const t = tree.getBoundingClientRect(), y = scrollY; ripe.showModal(); scrollTo({ top: y, behavior: "instant" });
+    if (calm) return;
+    const r = plum.getBoundingClientRect(), dx = clamp(t.left + t.width * .5, 40, innerWidth - 40) - (r.left + r.width / 2), dy = clamp(t.top + t.height * .4, 40, innerHeight - 40) - (r.top + r.height / 2);
+    plum.animate([{ transform: `translate(${dx}px, ${dy}px) scale(.05)`, transformOrigin: "50% 50%", easing: "cubic-bezier(.3, 0, .5, 1)" }, { transform: `translate(${dx}px, ${dy}px) scale(.13) rotate(-9deg)`, transformOrigin: "50% 50%", offset: .3, easing: "cubic-bezier(.5, 0, .3, 1)" }, { transform: "scale(1.07, 1.02) rotate(3deg)", transformOrigin: "50% 50%", offset: .72 }, { transform: "scale(.98, 1.01) rotate(-1deg)", transformOrigin: "50% 50%", offset: .87 }, { transform: "none", transformOrigin: "50% 50%" }], { duration: 1250 });
+    $$(".pit > *", ripe).forEach((el, i) => el.animate([{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }], { duration: 500, delay: 880 + i * 110, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }));
+    const mid = [innerWidth / 2, innerHeight * .55], big = Math.min(1500, 700 + innerWidth * .6), few = phone.matches ? .55 : 1; setTimeout(() => ripe.open && burst(...mid, 150 * few, big), 820);
+    [1500, 2100, 2800].forEach((ms, i) => setTimeout(() => { if (!ripe.open) return; burst(innerWidth * (i % 2 ? .1 : .9), innerHeight * .75, 45 * few, big * .8); if (i === 2) burst(innerWidth * .1, innerHeight * .75, 45 * few, big * .8); }, ms));
+  };
+  $("img", plum).addEventListener("click", e => burst(e.clientX, e.clientY, 40, 700)); $("button", ripe).addEventListener("click", () => ripe.close());
+  ripe.addEventListener("click", e => { if (e.target === ripe) ripe.close(); }); ripe.addEventListener("close", () => { bits = []; });
+  // while it is open the page behind stays exactly where it was
+  ["wheel", "touchmove"].forEach(t => ripe.addEventListener(t, e => e.preventDefault(), { passive: false })); ripe.addEventListener("keydown", e => { if (/^(Arrow|Page|Home|End)/.test(e.key) || (e.key === " " && e.target.tagName !== "BUTTON")) e.preventDefault(); });
   form.addEventListener("submit", async e => {
     e.preventDefault(); if (!form.checkValidity()) return form.reportValidity();
     const d = new FormData(form); if (d.get("botcheck")) return;
@@ -136,7 +170,7 @@
         body: JSON.stringify({ access_key: FORM_KEY, subject: "New website enquiry: " + d.get("biz"), from_name: "Plumtree Web site", replyto: d.get("email"), name: d.get("name"), email: d.get("email"), business: d.get("biz"), town: d.get("town"), what_they_do: d.get("what"), package: d.get("plan") || "not picked", botcheck: "" }) });
       const j = await r.json(); if (!j.success) throw Error(j.message);
       if (window.fbq) fbq("track", "Lead");
-      party = 1; fields.forEach(f => { f.value = ""; f.classList.remove("ok"); }); aim(); if (W) W.spin(5); note.textContent = "Thanks, it's sent. Your free homepage demo, or a reply, will be in your inbox within 24 hours.";
+      party = 1; fields.forEach(f => { f.value = ""; f.classList.remove("ok"); }); aim(); if (W) W.spin(5); note.textContent = "Sent. Look in your inbox within 24 hours."; ripen(d.get("name"));
     } catch (err) { note.innerHTML = `That didn't send. Please email ${MAIL} instead, sorry about that.`; } finally { btn.disabled = false; }
   });
 
